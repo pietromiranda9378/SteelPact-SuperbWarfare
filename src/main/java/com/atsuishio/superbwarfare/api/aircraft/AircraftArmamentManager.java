@@ -2705,6 +2705,7 @@ public final class AircraftArmamentManager {
             }
          }
       }
+      return false;
    }
 
    @JvmStatic
@@ -5062,7 +5063,9 @@ public final class AircraftArmamentManager {
                   throw var29;
                }
 
-               var27.whenComplete((_a0, _a1) -> AircraftArmamentManager.designateAsync$lambda$202(level, stabilizeOnly, lease, player, generation, vehicle, podMode, equipmentRevision, range, hold, origin, direction, stabilizeRequest, (VehicleLaserRangefinder.LaserReturn)_a0, (Throwable)_a1));
+               final double _rng = range;
+               final Vec3 _dir = direction;
+               var27.whenComplete((_a0, _a1) -> AircraftArmamentManager.designateAsync$lambda$202(level, stabilizeOnly, lease, player, generation, vehicle, podMode, equipmentRevision, _rng, hold, origin, _dir, stabilizeRequest, (VehicleLaserRangefinder.LaserReturn)_a0, (Throwable)_a1));
             }
          }
       }

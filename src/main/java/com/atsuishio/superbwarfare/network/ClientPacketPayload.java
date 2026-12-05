@@ -73,7 +73,7 @@ public abstract non-sealed class ClientPacketPayload extends PacketPayload {
          && lambda.getFunctionalInterfaceMethodSignature().equals("()V")
          && lambda.getImplClass().equals("com/atsuishio/superbwarfare/network/ClientPacketPayload")
          && lambda.getImplMethodSignature().equals("(Lcom/atsuishio/superbwarfare/network/PacketPayload;Ljava/util/function/Supplier;)V")) {
-         return () -> ClientPacketPayload.handleInternal$lambda$3$lambda$2$lambda$1(message, context);
+         return (DistExecutor.SafeRunnable) () -> ClientPacketPayload.handleInternal$lambda$3$lambda$2$lambda$1((PacketPayload)lambda.getCapturedArg(0), (java.util.function.Supplier)lambda.getCapturedArg(1));
       } else {
          throw (Throwable)(new IllegalArgumentException("Invalid lambda deserialization"));
       }

@@ -120,12 +120,13 @@ public final class AircraftWheelSupportService {
                   correction = (List)destination$iv$iv;
                   $i$f$filter = 0;
                   Iterator iterator$iv = correction.iterator();
+                  AircraftWheelGeometry.Wheel _pivoted = null;
                   if (!iterator$iv.hasNext()) {
-                     var10000 = null;
+                     _pivoted = null;
                   } else {
                      Object _acc$iv = iterator$iv.next();
                      if (!iterator$iv.hasNext()) {
-                        var10000 = ((AircraftTerrainContact)_acc$iv);
+                        _pivoted = (AircraftWheelGeometry.Wheel)_acc$iv;
                      } else {
                         AircraftWheelGeometry.Wheel it = (AircraftWheelGeometry.Wheel)_acc$iv;
                         int $i$a$_minByOrNull_AircraftWheelSupportService$pivotOnMainGear$anchor$2 = 0;
@@ -142,11 +143,11 @@ public final class AircraftWheelSupportService {
                            }
                         } while (iterator$iv.hasNext());
 
-                        var10000 = ((AircraftTerrainContact)_acc$iv);
+                        _pivoted = (AircraftWheelGeometry.Wheel)_acc$iv;
                      }
                   }
 
-                  AircraftWheelGeometry.Wheel pivoted = (AircraftWheelGeometry.Wheel)var10000;
+                  AircraftWheelGeometry.Wheel pivoted = _pivoted;
                   if (pivoted != null) {
                      Vec3 var27 = pivoted.getLocalSupport();
                      if (var27 != null) {
@@ -468,7 +469,7 @@ public final class AircraftWheelSupportService {
             var113 = null;
          }
 
-         var107.mainSupportPitch = var113;
+         ((AircraftWheelSupportService)var107).mainSupportPitch = (Float)var113;
          Level var109 = this.vehicle.level();
          Intrinsics.checkNotNullExpressionValue(var109, "level(...)");
          if (EliteDiagnostics.isEnabled(var109) && (plan.getDeltaPitch() != 0.0 || !emitted.isEmpty() || this.vehicle.tickCount % 20 == 0)) {

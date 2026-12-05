@@ -160,7 +160,7 @@ public final class ServerImpactLookahead {
                var10006 = var19;
                var10007 = var20;
                if (var21 != null) {
-                  var36 = (Comparable)var21;
+                  var36 = var21.toString();
                   break label38;
                }
             }
@@ -844,7 +844,7 @@ public final class ServerImpactLookahead {
       if ($blocks != null) {
          ServerImpactLookahead var12 = var10000;
          int $i$a$_let_ServerImpactLookahead$predict$1$1 = 0;
-         Function1 var19 = _a0 -> ServerImpactLookahead.predict$lambda$10$lambda$9$lambda$8($usedCache, $round, $level, $work, clip, _a0);
+         Function1 var19 = _a0 -> ServerImpactLookahead.predict$lambda$10$lambda$9$lambda$8($usedCache, $round, $level, $work, $blocks, (ClipContext)_a0);
          var10000 = var12;
          var10001 = $level;
          var10002 = $round;

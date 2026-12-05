@@ -435,7 +435,7 @@ public final class VehicleAimController {
                                  VehicleLaserRangefinder.INSTANCE.measure(level, this.vehicle, ray.getOrigin(), ray.getDirection(), 8192.0)
                               );
                            Executor serverExecutor = _a0 -> VehicleAimController.beginFcsZero$lambda$4(level, _a0);
-                           CompletableFuture var22 = measurement.thenApplyAsync(_a0 -> VehicleAimController.beginFcsZero$lambda$5(this, controller, epoch, requestSequence, context, level, snapshot, ray, muzzle, base, (Double)_a0), serverExecutor);
+                           CompletableFuture var22 = measurement.thenApplyAsync(_a0 -> VehicleAimController.beginFcsZero$lambda$5(this, controller, epochx, requestSequence, context, level, snapshot, ray, var10, base, (Double)_a0), serverExecutor);
                            Intrinsics.checkNotNullExpressionValue(var22, "thenApplyAsync(...)");
                            return var22;
                         }
@@ -941,10 +941,11 @@ public final class VehicleAimController {
       Iterable $this$firstOrNull$iv = var10000;
       int $i$f$firstOrNull = 0;
       Iterator var5 = $this$firstOrNull$iv.iterator();
+      VehicleAimSnapshot _found = null;
 
       while (true) {
          if (!var5.hasNext()) {
-            var10000 = null;
+            _found = null;
             break;
          }
 
@@ -952,12 +953,12 @@ public final class VehicleAimController {
          VehicleAimSnapshot it = (VehicleAimSnapshot)element$iv;
          int $i$a$_firstOrNull_VehicleAimController$snapshot$1 = 0;
          if (it.getSeatIndex() == seatIndex && it.getSelectedWeaponIndex() == weaponIndex) {
-            var10000 = (Collection)element$iv;
+            _found = it;
             break;
          }
       }
 
-      return (VehicleAimSnapshot)var10000;
+      return _found;
    }
 
    @Nullable

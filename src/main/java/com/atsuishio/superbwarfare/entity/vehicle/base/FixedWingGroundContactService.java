@@ -110,7 +110,7 @@ public final class FixedWingGroundContactService {
          $this$beginMove_u24lambda_u242.gear = CollectionsKt.emptyList();
       } else {
          boolean var31 = false;
-         Object var15 = null;
+         Double var15 = null;
          label82: {
             var15 = var29;
             if (this.previousPoseTick == this.vehicle.tickCount - 1) {
@@ -385,7 +385,7 @@ public final class FixedWingGroundContactService {
             clippedX = null;
          }
 
-         var80.previousBodies = clippedX;
+         ((FixedWingGroundContactService)var80).previousBodies = clippedX;
          this.previousPosition = this.vehicle.position();
          this.previousPoseTick = this.vehicle.tickCount;
          boolean clippedXx = Math.abs(requested.x - resolved.x) > 1.0E-7;

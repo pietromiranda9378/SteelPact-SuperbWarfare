@@ -93,15 +93,15 @@ public final class VehicleCollisionResponseService {
                            AABB otherBounds = var19.calculateCombinedAABBOptimized(other);
                            if (otherBounds.expandTowards(other.getDeltaMovement())
                               .intersects(bounds.expandTowards(this.vehicle.getDeltaMovement()).inflate(0.05))) {
-                              var10000 = (Long)own;
-                              if (own == null) {
+                              List _ownParts = (List)own;
+                              if (_ownParts == null) {
                                  List relative = VehicleEntityContacts.INSTANCE.parts(this.vehicle);
                                  int $i$a$_also_VehicleCollisionResponseService$tick$ownParts$1 = 0;
                                  own = relative;
-                                 var10000 = relative;
+                                 _ownParts = relative;
                               }
 
-                              List ownParts = var10000;
+                              List ownParts = _ownParts;
                               if (ownParts.isEmpty()) {
                                  return;
                               }

@@ -59,10 +59,8 @@ public abstract class Prop<DATA extends DefaultDataSupplier<DEFAULT_DATA>, DEFAU
       }
 
       String var17;
-      Prop var10000;
       label39: {
          List var10001 = (List)destination$iv$iv;
-         var10000 = this;
          SerialName var16 = (SerialName)CollectionsKt.singleOrNull(var10001);
          if (var16 != null) {
             var17 = var16.value();
@@ -83,12 +81,11 @@ public abstract class Prop<DATA extends DefaultDataSupplier<DEFAULT_DATA>, DEFAU
          }
 
          List var18 = (List)destination$iv$ivx;
-         var10000 = this;
          SerializedName var19 = (SerializedName)CollectionsKt.singleOrNull(var18);
          var17 = var19 != null ? var19.value() : this.prop.getName();
       }
 
-      var10000.serializationName = var17;
+      this.serializationName = var17;
       props.add(this);
    }
 
@@ -130,7 +127,7 @@ public abstract class Prop<DATA extends DefaultDataSupplier<DEFAULT_DATA>, DEFAU
 
    public final RESULT deserialize(@NotNull JsonElement element) {
       Intrinsics.checkNotNullParameter(element, "element");
-      return (RESULT)this.transform.invoke(Json.Default.decodeFromJsonElement((DeserializationStrategy)this.getSerializer(), element));
+      return (RESULT)this.transform.invoke((FIELD)Json.Default.decodeFromJsonElement((DeserializationStrategy)this.getSerializer(), element));
    }
 
    private static final KSerializer serializer_delegate$lambda$0(Prop this$0) {

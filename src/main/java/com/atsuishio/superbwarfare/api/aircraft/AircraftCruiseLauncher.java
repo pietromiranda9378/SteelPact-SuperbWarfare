@@ -117,7 +117,7 @@ public final class AircraftCruiseLauncher {
          double tnt = ExternalMunitionBlasts.storeCharge(store);
          Level var43 = vehicle.level();
          Intrinsics.checkNotNullExpressionValue(var43, "level(...)");
-         boolean launched = ExternalMunitionBlasts.<Boolean>launch(var43, tnt, () -> AircraftCruiseLauncher.launch$lambda$7$lambda$6(this_runCatching, vehicle, player, start, heading, gps, profile));
+         boolean launched = ExternalMunitionBlasts.<Boolean>launch(var43, tnt, () -> AircraftCruiseLauncher.launch$lambda$7$lambda$6(this, vehicle, player, start, heading, gps, profile));
          if (launched && gpsStorex) {
             if (gpsPoint != null) {
                AircraftBombTargeting.consumeGpsTarget(vehicle, gpsPoint);
@@ -126,26 +126,14 @@ public final class AircraftCruiseLauncher {
             }
          }
 
-         $this$launch_u24lambda_u247 = (AircraftCruiseLauncher)((Object)(launched));
+         return launched;
       } catch (Throwable var26) {
-         $this$launch_u24lambda_u247 = (AircraftCruiseLauncher)((Object)(ResultKt.createFailure(var26)));
-      }
-
-      Throwable _thr44 = (($this$launch_u24lambda_u247) instanceof kotlin.Result.Failure ? ((kotlin.Result.Failure)($this$launch_u24lambda_u247)).exception : null);
-      Object _res44 = false;
-      if (_thr44 == null) {
-         _res44 = $this$launch_u24lambda_u247;
-      } else {
-         Throwable _err7 = _thr44;
-         int $i$a$_getOrElse_AircraftCruiseLauncher$launch$2 = 0;
-         if ($this$launch_u24lambda_u247 instanceof AircraftCruiseLauncher.OutOfReach) {
-            throw new IllegalArgumentException($this$launch_u24lambda_u247.getMessage());
+         if (var26 instanceof AircraftCruiseLauncher.OutOfReach) {
+            throw new IllegalArgumentException(var26.getMessage());
          }
 
-         _res44 = false;
+         return false;
       }
-
-      return (Boolean)_res44;
    }
 
    // $VF: synthetic method

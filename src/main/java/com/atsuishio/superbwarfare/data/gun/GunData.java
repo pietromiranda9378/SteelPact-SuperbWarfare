@@ -536,7 +536,7 @@ public final class GunData implements DefaultDataSupplier<DefaultGunData> {
                   Object var18 = var41;
                   ProjectileBeltRound var19 = var40;
                   ProjectileBeltResolutionStatus var20 = var39;
-                  return new ProjectileBeltResolution(var20, var19, (GunData)var18, var17, var16, var15, var14, (DefaultConstructorMarker)var13);
+                  return new ProjectileBeltResolution(var20, var19, (GunData)var18, var17, var16, 0);
                } else {
                   GunData var37 = null;
                   label41: {
@@ -577,7 +577,7 @@ public final class GunData implements DefaultDataSupplier<DefaultGunData> {
                   ProjectileBeltRound var27 = var10001;
                   ProjectileBeltResolutionStatus var28 = var38;
                   return new ProjectileBeltResolution(
-                     var28, var27, var26, var25, (ProjectileBeltResolutionFailure)var24, slot, var22, (DefaultConstructorMarker)var21
+                     var28, var27, var26, var25, null, slot
                   );
                }
             }

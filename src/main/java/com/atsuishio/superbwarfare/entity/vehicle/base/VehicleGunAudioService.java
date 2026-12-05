@@ -109,23 +109,7 @@ public final class VehicleGunAudioService {
                      SoundEvent sound;
                      float radius;
                      String channel;
-                     LivingEntity var42;
-                     label107: {
-                        Intrinsics.checkNotNullExpressionValue(var41, "next(...)");
-                        Triple var19 = (Triple)var41;
-                        sound = (SoundEvent)var19.component1();
-                        radius = ((Number)var19.component2()).floatValue();
-                        channel = (String)var19.component3();
-                        var42 = (LivingEntity)listener;
-                        if ((LivingEntity)listener != null) {
-                           var42 = var42.getUUID();
-                           if (var42 != null) {
-                              break label107;
-                           }
-                        }
-
-                        var42 = "<none>";
-                     }
+                     Object var42 = listener != null && ((LivingEntity)listener).getUUID() != null ? ((LivingEntity)listener).getUUID() : "<none>";
 
                      VehicleWeaponAudioDiagnostics.recordServer(
                         this.vehicle,
