@@ -125,16 +125,17 @@ public final class AircraftDamageEffects {
       int $i$f$getOrPut = 0;
       Object value$iv = $this$getOrPut$iv.get(vehicle);
       Object var10000;
+      Map _diedMap;
       if (value$iv == null) {
          int $i$a$_getOrPut_AircraftDamageEffects$engines$died$1 = 0;
-         Object answer$iv = new HashMap();
+         Map answer$iv = new HashMap();
          $this$getOrPut$iv.put(vehicle, answer$iv);
-         var10000 = (ClientLevel)answer$iv;
+         _diedMap = answer$iv;
       } else {
-         var10000 = (ClientLevel)value$iv;
+         _diedMap = (Map)value$iv;
       }
 
-      Map died = (Map)var10000;
+      Map died = _diedMap;
       Iterator var22 = layout.getEngines().iterator();
       $i$f$getOrPut = 0;
 
@@ -163,12 +164,10 @@ public final class AircraftDamageEffects {
             long since = ((Number)var10000).longValue();
             if (tick - since < 100L) {
                Vector3d out = frame.transformDirection(new Vector3d(engine.getDirection().x, engine.getDirection().y, engine.getDirection().z));
-               var10000 = mc.level;
-               Intrinsics.checkNotNull(mc.level);
-               var10000.addParticle((ParticleOptions)ParticleTypes.FLAME, point.x, point.y, point.z, out.x * 0.35, out.y * 0.35, out.z * 0.35);
-               var10000 = mc.level;
-               Intrinsics.checkNotNull(mc.level);
-               var10000.addParticle((ParticleOptions)ParticleTypes.LAVA, point.x, point.y, point.z, 0.0, 0.0, 0.0);
+               ClientLevel _lvl = mc.level;
+               Intrinsics.checkNotNull(_lvl);
+               _lvl.addParticle((ParticleOptions)ParticleTypes.FLAME, point.x, point.y, point.z, out.x * 0.35, out.y * 0.35, out.z * 0.35);
+               _lvl.addParticle((ParticleOptions)ParticleTypes.LAVA, point.x, point.y, point.z, 0.0, 0.0, 0.0);
                used += 2;
             }
          } else {
@@ -181,9 +180,9 @@ public final class AircraftDamageEffects {
             ParticleOptions particle = (ParticleOptions)var27.component1();
             int period = ((Number)var27.component2()).intValue();
             if (tick % period == 0L) {
-               var10000 = mc.level;
-               Intrinsics.checkNotNull(mc.level);
-               var10000.addAlwaysVisibleParticle(particle, true, point.x, point.y, point.z, 0.0, 0.01, 0.0);
+               ClientLevel _lvl2 = mc.level;
+               Intrinsics.checkNotNull(_lvl2);
+               _lvl2.addAlwaysVisibleParticle(particle, true, point.x, point.y, point.z, 0.0, 0.01, 0.0);
                used++;
             }
          }

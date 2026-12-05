@@ -1073,8 +1073,8 @@ public final class StressDiagnostics {
                         if (result.isAccepted()) {
                            int var25 = current.getAccepted();
                            current.setAccepted(var25 + 1);
-                           var10000 = ForgeRegistries.ENTITY_TYPES.getKey(vehicle.getType());
-                           String type = (var10000 != null ? var10000.getPath() : null) + "/" + name;
+                           ResourceLocation _rlKey = ForgeRegistries.ENTITY_TYPES.getKey(vehicle.getType());
+                           String type = (_rlKey != null ? _rlKey.getPath() : null) + "/" + name;
                            Integer var37 = current.getFiredByType().merge(type, 1, Integer::sum);
                         } else {
                            Integer var38 = current.getRejected().merge(result.getReason().toString(), 1, Integer::sum);
@@ -1304,7 +1304,7 @@ public final class StressDiagnostics {
             $this$sortedByDescending$iv = var10003;
             $i$f$map = 0;
             $this$sortedByDescending$iv = CollectionsKt.sortedWith(
-               $this$sortedByDescending$iv, (Comparator<Entry<String, double[]>>)(_a, _b) -> Double.compare(_b.getValue()[0], _a.getValue()[0])
+               $this$sortedByDescending$iv, (java.util.Comparator<Entry<String, double[]>>)(_a, _b) -> Double.compare(_b.getValue()[0], _a.getValue()[0])
             );
             var19 = "warHits";
             var18 = 14;

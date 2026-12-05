@@ -104,19 +104,14 @@ public final class ProjectileVisualFlights {
       Iterator iterator = this.active.values().iterator();
 
       while (iterator.hasNext()) {
-         ProjectileVisualFlights.Flight f;
-         LoadedProjectileFlight var10000 = (LoadedProjectileFlight)iterator.next();
-         Intrinsics.checkNotNullExpressionValue(var10000, "next(...)");
-         f = (ProjectileVisualFlights.Flight)var10000;
+         ProjectileVisualFlights.Flight f = (ProjectileVisualFlights.Flight)iterator.next();
+         Intrinsics.checkNotNullExpressionValue(f, "next(...)");
          Vec3 previous = f.getPosition();
          label74:
          if (!(previous.y < floorY)) {
-            if (f.getContact() != null) {
-               var10000 = f.getContact();
-               Intrinsics.checkNotNull(var10000);
-               if (((Vec3)var10000).y < floorY) {
-                  break label74;
-               }
+            Vec3 _contact = f.getContact();
+            if (_contact != null && _contact.y < floorY) {
+               break label74;
             }
 
             Vec3 displayedVelocity = f.getVelocity();
@@ -124,7 +119,7 @@ public final class ProjectileVisualFlights {
                Vec3 startVelocity = f.getVelocity();
                Vec3 motion = f.displacement();
                Vec3 next = previous.add(motion);
-               var10000 = LoadedProjectileFlight.INSTANCE;
+               LoadedProjectileFlight var10000 = LoadedProjectileFlight.INSTANCE;
                Intrinsics.checkNotNull(next);
                Vec3 floorPoint = var10000.floorPoint(previous, next, floor);
                if (f.getMayExtend()) {

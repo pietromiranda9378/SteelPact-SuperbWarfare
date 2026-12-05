@@ -98,9 +98,8 @@ public final class AirlinerFailures {
          Iterator var17 = var21;
 
          while (var17.hasNext()) {
-            var10000 = (AircraftDamageLayout)var17.next();
-            Intrinsics.checkNotNullExpressionValue(var10000, "next(...)");
-            AirlinerFailures.Message m = (AirlinerFailures.Message)var10000;
+            AirlinerFailures.Message m = (AirlinerFailures.Message)var17.next();
+            Intrinsics.checkNotNullExpressionValue(m, "next(...)");
             if (m.getLevel() == AirlinerFailures.Level.WARNING && now >= m.getAt() && state.getSounded().add(m.getText())) {
                Minecraft.getInstance().getSoundManager().play((SoundInstance)SimpleSoundInstance.forUI(ALERT, 1.0F, 0.9F));
             }
@@ -228,9 +227,10 @@ public final class AirlinerFailures {
          }
       }
 
-      var var10000 = (List)destination$iv$iv;
-      Comparator var12 = new AirlinerFailures$shown$$inlined$compareBy$1();
-      return CollectionsKt.sortedWith(var10000, new AirlinerFailures$shown$$inlined$thenByDescending$1(var12));
+      java.util.List<AirlinerFailures.Message> _filtered = (java.util.List<AirlinerFailures.Message>)destination$iv$iv;
+      java.util.Comparator<AirlinerFailures.Message> var12 = java.util.Comparator.<AirlinerFailures.Message>comparingInt(m -> m.getLevel().ordinal())
+         .thenComparing(m -> m.getAt(), java.util.Comparator.reverseOrder());
+      return CollectionsKt.sortedWith(_filtered, var12);
    }
 
    // $VF: synthetic method

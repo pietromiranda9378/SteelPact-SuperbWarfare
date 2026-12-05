@@ -173,9 +173,9 @@ public final class FarVehicleRenderer {
                   if (!vehicles) {
                      var10000 = CollectionsKt.emptyList();
                   } else {
-                     Sequence effects = CollectionsKt.asSequence(FarVehicleClient.INSTANCE.getStore().values());
+                     Sequence<FarVehicleStore.Entry> effects = CollectionsKt.asSequence(FarVehicleClient.INSTANCE.getStore().values());
                      int $i$f$sortedBy = 0;
-                     var10000 = SequencesKt.toList(SequencesKt.sortedWith(effects, new FarVehicleRenderer$render$$inlined$sortedBy$1(origin)));
+                     var10000 = SequencesKt.toList(SequencesKt.sortedWith(effects, java.util.Comparator.comparingDouble(it -> it.getCurrent().distanceSquared(origin.x, origin.y, origin.z))));
                   }
 
                   List entries = var10000;
@@ -298,7 +298,8 @@ public final class FarVehicleRenderer {
                         Object var10002 = FarVehicleRenderConfig.MAX_VEHICLES.get();
                         Intrinsics.checkNotNullExpressionValue(var10002, "get(...)");
 
-                        for (Triple var86 : this.drawOrder$superbwarfare(var10001, ((Number)var10002).intValue(), _a0 -> FarVehicleRenderer.render$lambda$6(origin, ((Triple)_a0)))) {
+                        for (Object _ordObj : this.drawOrder$superbwarfare(var10001, ((Number)var10002).intValue(), _a0 -> FarVehicleRenderer.render$lambda$6(origin, ((Triple)_a0)))) {
+                           Triple var86 = (Triple)_ordObj;
                            FarVehicleStore.Entry entry = (FarVehicleStore.Entry)var86.component1();
                            VehicleEntity vehiclex = (VehicleEntity)var86.component2();
 
@@ -360,7 +361,7 @@ public final class FarVehicleRenderer {
       int $i$f$sortedBy = 0;
       return CollectionsKt.asReversed(
          CollectionsKt.take(
-            CollectionsKt.sortedWith($this$sortedBy$iv, new FarVehicleRenderer$drawOrder$$inlined$sortedBy$1(distanceSquared)),
+            CollectionsKt.sortedWith($this$sortedBy$iv, (java.util.Comparator<T>)(_a, _b) -> kotlin.comparisons.ComparisonsKt.compareValues((Comparable)distanceSquared.invoke(_a), (Comparable)distanceSquared.invoke(_b))),
             RangesKt.coerceAtLeast(limit, 0)
          )
       );

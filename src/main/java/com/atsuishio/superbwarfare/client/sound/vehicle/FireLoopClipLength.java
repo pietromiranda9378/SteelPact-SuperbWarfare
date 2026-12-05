@@ -65,11 +65,7 @@ public final class FireLoopClipLength {
 
    private final double measure(ResourceLocation id) {
       Minecraft mc = Minecraft.getInstance();
-      FireLoopClipLength var3 = this;
-
-      Object $this$measure_u24lambda_u244;
       try {
-         $this$measure_u24lambda_u244 = var3;
          int $i$a$_runCatching_FireLoopClipLength$measure$1 = 0;
          WeighedSoundEvents var10000 = mc.getSoundManager().getSoundEvent(id);
          Sound sound = var10000 != null ? var10000.getSound(RandomSource.create()) : null;
@@ -114,21 +110,10 @@ public final class FireLoopClipLength {
             var39 = Double.NaN;
          }
 
-         $this$measure_u24lambda_u244 = (FireLoopClipLength)((Object)(var39));
+         return var39;
       } catch (Throwable var33) {
-         $this$measure_u24lambda_u244 = (FireLoopClipLength)((Object)(ResultKt.createFailure(var33)));
+         Mod.LOGGER.debug("Fire loop: could not measure {}: {}", id, var33.toString());
+         return Double.NaN;
       }
-
-      Throwable var41 = (($this$measure_u24lambda_u244) instanceof kotlin.Result.Failure ? ((kotlin.Result.Failure)($this$measure_u24lambda_u244)).exception : null);
-      if (var41 == null) {
-         var41 = $this$measure_u24lambda_u244;
-      } else {
-         $this$measure_u24lambda_u244 = var41;
-         int $i$a$_getOrElse_FireLoopClipLength$measure$2 = 0;
-         Mod.LOGGER.debug("Fire loop: could not measure {}: {}", id, $this$measure_u24lambda_u244.toString());
-         var41 = Double.NaN;
-      }
-
-      return ((Number)var41).doubleValue();
    }
 }

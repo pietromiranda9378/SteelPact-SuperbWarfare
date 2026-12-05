@@ -86,7 +86,7 @@ public final class RenderContext {
 
    private static Object getW$delegate(RenderContext var0) {
       return Reflection.mutableProperty0(
-         (MutablePropertyReference0)(new MutablePropertyReference0Impl(this, RenderContext.class, "screenWidth", "getScreenWidth()I", 0))
+         (MutablePropertyReference0)(new MutablePropertyReference0Impl(var0, RenderContext.class, "screenWidth", "getScreenWidth()I", 0))
       );
    }
 
@@ -96,7 +96,7 @@ public final class RenderContext {
 
    private static Object getH$delegate(RenderContext var0) {
       return Reflection.mutableProperty0(
-         (MutablePropertyReference0)(new MutablePropertyReference0Impl(this, RenderContext.class, "screenHeight", "getScreenHeight()I", 0))
+         (MutablePropertyReference0)(new MutablePropertyReference0Impl(var0, RenderContext.class, "screenHeight", "getScreenHeight()I", 0))
       );
    }
 
@@ -136,7 +136,7 @@ public final class RenderContext {
 
    private static Object getDeltaFrame$delegate(RenderContext var0) {
       return Reflection.mutableProperty0(
-         (MutablePropertyReference0)(new MutablePropertyReference0Impl(this, RenderContext.class, "partialTick", "getPartialTick()F", 0))
+         (MutablePropertyReference0)(new MutablePropertyReference0Impl(var0, RenderContext.class, "partialTick", "getPartialTick()F", 0))
       );
    }
 }

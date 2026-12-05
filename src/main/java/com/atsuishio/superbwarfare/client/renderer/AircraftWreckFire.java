@@ -328,10 +328,10 @@ public final class AircraftWreckFire {
       int $i$f$map = 0;
       var destination$iv$iv = new ArrayList(CollectionsKt.collectionSizeOrDefault($this$map$iv, 10));
       int $i$f$mapTo = 0;
-      Object initial$iv = $this$map$iv.iterator();
+      java.util.Iterator _itCorner = $this$map$iv.iterator();
 
-      while (initial$iv.hasNext()) {
-         int item$iv$iv = ((IntIterator)initial$iv).nextInt();
+      while (_itCorner.hasNext()) {
+         int item$iv$iv = ((IntIterator)_itCorner).nextInt();
          int $i$a$_map_AircraftWreckFire$belly$corners$1 = 0;
          Vector3d point = transform.transformPosition(
             new Vector3d(
@@ -373,9 +373,8 @@ public final class AircraftWreckFire {
 
          List touching = (List)destination$iv$ivx;
          Iterable var29 = touching;
-         initial$iv = Vec3.ZERO;
          int $i$f$fold = 0;
-         Object accumulator$iv = initial$iv;
+         Vec3 accumulator$iv = Vec3.ZERO;
 
          for (Object element$iv : var29) {
             Vec3 var46 = (Vec3)element$iv;

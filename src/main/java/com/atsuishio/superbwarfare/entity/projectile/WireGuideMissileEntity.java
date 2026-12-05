@@ -578,8 +578,7 @@ public class WireGuideMissileEntity extends MissileProjectile implements BasicGe
                && super.tickCount > 0
                && (physical != null ? laserPointMode : laserPointMode || tvMode || topAttackMode || owner != null && vehicle instanceof VehicleEntity)) {
                boolean acceptedPhysicalGuidance = false;
-               Object toVec = null;
-               toVec = this.getDeltaMovement().subtract((Vec3)guidedInheritedMotion);
+               Vec3 toVec = this.getDeltaMovement().subtract((Vec3)guidedInheritedMotion);
                double relativeSpeedx = toVec.length();
                Vec3 var146;
                if (topAttackMode) {
@@ -841,20 +840,11 @@ public class WireGuideMissileEntity extends MissileProjectile implements BasicGe
                      int $i$a$_let_WireGuideMissileEntity$tick$10 = 0;
                      toVec = it;
                      if (!this.lost && !this.lostTarget && !this.distracted) {
-                        WireGuideMissileEntity var104 = this;
-
-                        Object $this$tick_u24lambda_u2418_u24lambda_u2417;
                         try {
-                           $this$tick_u24lambda_u2418_u24lambda_u2417 = var104;
-                           int $i$a$_runCatching_WireGuideMissileEntity$tick$10$1 = 0;
-                           $this$tick_u24lambda_u2418_u24lambda_u2417 = (UUID.fromString($this$tick_u24lambda_u2418_u24lambda_u2417.getTargetUUID()));
+                           this.actualGuidanceTargetUUID = UUID.fromString(this.getTargetUUID());
                         } catch (Throwable var55) {
-                           $this$tick_u24lambda_u2418_u24lambda_u2417 = (ResultKt.createFailure(var55));
+                           this.actualGuidanceTargetUUID = null;
                         }
-
-                        this.actualGuidanceTargetUUID = (UUID)(
-                           (($this$tick_u24lambda_u2418_u24lambda_u2417) instanceof kotlin.Result.Failure) ? null : $this$tick_u24lambda_u2418_u24lambda_u2417
-                        );
                      }
                   } else {
                      Object var160 = null;
@@ -931,7 +921,7 @@ public class WireGuideMissileEntity extends MissileProjectile implements BasicGe
 
                   Pair saclosAirLead = var152;
                   if (saclosAirLead != null) {
-                     toVec = saclosAirLead.getFirst();
+                     toVec = (Vec3)saclosAirLead.getFirst();
                      this.actualGuidanceTargetUUID = (UUID)saclosAirLead.getSecond();
                   } else {
                      Vec3 var155 = this.position();
@@ -1054,7 +1044,7 @@ public class WireGuideMissileEntity extends MissileProjectile implements BasicGe
       } else if (this.gliding()) {
          var10000 = 0.008F;
       } else if (this.guidedPropulsionPhase() == GuidedPropulsionPhase.EJECTION) {
-         Object var1 = null;
+         GuidedPropulsionProfile var1 = null;
          label22: {
             if (this.propulsionState != null) {
                var1 = this.propulsionState.getProfile();

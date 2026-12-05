@@ -95,7 +95,7 @@ public final class SpatialAudioPlayer {
 
       for (int ix = 0; ix < 3; ix++) {
          if (!present[ix] && out[ix] != 0.0) {
-            int var18 = 0;
+            Integer var18 = 0;
             int[] $this$firstOrNull$iv = order[ix];
             int $i$f$firstOrNull = 0;
             int var8 = 0;
@@ -213,13 +213,22 @@ public final class SpatialAudioPlayer {
                            if (!(volume < 0.012F)) {
                               int $i$f$queueClientWorkIfDelayed = 0;
                               if (delayx > 0) {
-                                 Mod.Companion
-                                    .queueClientWork(
-                                       delayx,
-                                       new SpatialAudioPlayer$handle$$inlined$queueClientWorkIfDelayed$1(
-                                          level, category, sound, pos, volume, message, velocityx, mixx
-                                       )
-                                    );
+                                 final ClientLevel _lvl = level;
+                                 final SpatialAudio.Category _cat = category;
+                                 final ResourceLocation _snd = sound;
+                                 final Vec3 _pos = pos;
+                                 final float _vol = volume;
+                                 final SpatialAudioMessage _msg = message;
+                                 final Vec3 _vel = velocityx;
+                                 final VehicleAudioMix.Category _mix = mixx;
+                                 Mod.Companion.queueClientWork(
+                                    delayx,
+                                    () -> {
+                                       if (Minecraft.getInstance().level == _lvl) {
+                                          access$play(INSTANCE, _cat, _snd, _pos, _vol, _msg.getPitch(), _vel, false, _msg, _mix);
+                                       }
+                                    }
+                                 );
                               } else {
                                  int $i$a$_queueClientWorkIfDelayed_SpatialAudioPlayer$handle$1 = 0;
                                  if (Minecraft.getInstance().level == level) {
