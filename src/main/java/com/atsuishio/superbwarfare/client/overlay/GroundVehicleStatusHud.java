@@ -117,7 +117,7 @@ public final class GroundVehicleStatusHud {
          $this$filter$iv = (List)destination$iv$iv;
          $i$f$filter = 0;
 
-         for (VehicleModuleHudMarker marker : CollectionsKt.sortedWith($this$filter$iv, new GroundVehicleStatusHud$render$$inlined$sortedByDescending$1(hull))) {
+         for (VehicleModuleHudMarker marker : CollectionsKt.sortedWith((List<VehicleModuleHudMarker>)$this$filter$iv, java.util.Comparator.<VehicleModuleHudMarker>comparingDouble(it -> VehicleModuleFootprints.INSTANCE.area(it, hull)).reversed())) {
             VehicleModuleHudDamage state = VehicleModuleHudDamage.Companion.from(marker.getHealth());
             VehicleModuleFootprints.INSTANCE.draw(g, marker, hull, state.getFill(), state.getOutline(), state.getDestroyed());
             Pair var58 = VehicleModuleFootprints.INSTANCE.centre(marker, hull);
@@ -213,9 +213,8 @@ public final class GroundVehicleStatusHud {
          Iterator var60 = var80;
 
          while (var60.hasNext()) {
-            var80 = (Iterator)var60.next();
-            Intrinsics.checkNotNullExpressionValue(var80, "next(...)");
-            Triple var63 = (Triple)var80;
+            Triple var63 = (Triple)var60.next();
+            Intrinsics.checkNotNullExpressionValue(var63, "next(...)");
             String text = (String)var63.component1();
             double xx = ((Number)var63.component2()).doubleValue();
             double yxx = ((Number)var63.component3()).doubleValue();

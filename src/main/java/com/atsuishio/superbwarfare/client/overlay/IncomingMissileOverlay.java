@@ -138,9 +138,8 @@ public final class IncomingMissileOverlay extends CommonOverlay {
                Iterator var28 = var41;
 
                while (var28.hasNext()) {
-                  var10000 = (VehicleEntity)var28.next();
-                  Intrinsics.checkNotNullExpressionValue(var10000, "next(...)");
-                  IncomingMissileOverlay.Button button = (IncomingMissileOverlay.Button)var10000;
+                  IncomingMissileOverlay.Button button = (IncomingMissileOverlay.Button)var28.next();
+                  Intrinsics.checkNotNullExpressionValue(button, "next(...)");
                   cells.add(TuplesKt.to(font.width(button.getText() + " " + button.getStatus()) + 6, button));
                }
 
@@ -165,9 +164,8 @@ public final class IncomingMissileOverlay extends CommonOverlay {
                Iterator var38 = var43;
 
                while (var38.hasNext()) {
-                  var10000 = (VehicleEntity)var38.next();
-                  Intrinsics.checkNotNullExpressionValue(var10000, "next(...)");
-                  Pair var39 = (Pair)var10000;
+                  Pair var39 = (Pair)var38.next();
+                  Intrinsics.checkNotNullExpressionValue(var39, "next(...)");
                   int width = ((Number)var39.component1()).intValue();
                   IncomingMissileOverlay.Button button = (IncomingMissileOverlay.Button)var39.component2();
                   g.fill(x, top, x + width, top + height, -1944378320);

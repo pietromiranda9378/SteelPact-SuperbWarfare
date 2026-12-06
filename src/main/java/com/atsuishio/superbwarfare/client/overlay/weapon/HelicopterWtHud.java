@@ -517,6 +517,7 @@ public final class HelicopterWtHud {
             int $i$f$firstOrNull = 0;
             Iterator font = $this$firstOrNull$iv.iterator();
 
+            VehicleWeaponHudSystem _prim = null;
             while (true) {
                if (font.hasNext()) {
                   Object element$iv = font.next();
@@ -526,22 +527,23 @@ public final class HelicopterWtHud {
                      continue;
                   }
 
-                  var10000 = (VehicleWeaponHudSnapshot)element$iv;
+                  _prim = it;
                   break;
                }
 
-               var10000 = null;
+               _prim = null;
                break;
             }
 
-            VehicleWeaponHudSystem primary = (VehicleWeaponHudSystem)var10000;
+            VehicleWeaponHudSystem primary = _prim;
             Iterable $this$firstOrNull$ivx = snapshot.getSystems();
             int $i$f$firstOrNullx = 0;
             Iterator var21 = $this$firstOrNull$ivx.iterator();
+            VehicleWeaponHudSystem _sec = null;
 
             while (true) {
                if (!var21.hasNext()) {
-                  var10000 = null;
+                  _sec = null;
                   break;
                }
 
@@ -549,12 +551,12 @@ public final class HelicopterWtHud {
                VehicleWeaponHudSystem it = (VehicleWeaponHudSystem)element$iv;
                int $i$a$_firstOrNull_HelicopterWtHud$weaponName$secondary$1 = 0;
                if (it.getSecondary() && !it.getPrimary()) {
-                  var10000 = (VehicleWeaponHudSnapshot)element$iv;
+                  _sec = it;
                   break;
                }
             }
 
-            VehicleWeaponHudSystem secondary = (VehicleWeaponHudSystem)var10000;
+            VehicleWeaponHudSystem secondary = _sec;
             StringBuilder var19 = new StringBuilder();
             int $i$a$_buildString_HelicopterWtHud$weaponName$text$1 = 0;
             if (secondary != null) {

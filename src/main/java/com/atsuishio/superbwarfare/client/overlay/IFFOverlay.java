@@ -195,7 +195,7 @@ public final class IFFOverlay extends CommonOverlay {
       Level level = $this$render.getPlayer().level();
       PoseStack poseStack = $this$render.getGuiGraphics().pose();
       poseStack.pushPose();
-      CuriosApi.getCuriosInventory((LivingEntity)$this$render.getPlayer()).ifPresent(_a0 -> IFFOverlay.render$lambda$10(level, this_render, poseStack, (ICuriosItemHandler)_a0));
+      CuriosApi.getCuriosInventory((LivingEntity)$this$render.getPlayer()).ifPresent(_a0 -> IFFOverlay.render$lambda$10(level, $this$render, poseStack, (ICuriosItemHandler)_a0));
       poseStack.popPose();
    }
 
@@ -561,7 +561,7 @@ public final class IFFOverlay extends CommonOverlay {
    private static final Unit render$lambda$10(Level $level, RenderContext $this_render, PoseStack $poseStack, ICuriosItemHandler c) {
       Intrinsics.checkNotNullParameter($this_render, "$this_render");
       Intrinsics.checkNotNullParameter(c, "c");
-      c.findFirstCurio((Item)ModItems.IFF.get()).ifPresent(_a0 -> IFFOverlay.render$lambda$10$lambda$8(level, this_render, poseStack, (SlotResult)_a0));
+      c.findFirstCurio((Item)ModItems.IFF.get()).ifPresent(_a0 -> IFFOverlay.render$lambda$10$lambda$8($level, $this_render, $poseStack, (SlotResult)_a0));
       return Unit.INSTANCE;
    }
 

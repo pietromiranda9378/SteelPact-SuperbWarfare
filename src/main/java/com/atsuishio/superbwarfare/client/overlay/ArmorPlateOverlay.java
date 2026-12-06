@@ -58,13 +58,13 @@ public final class ArmorPlateOverlay extends CommonOverlay {
                }
 
                int var13 = armorLevel;
-               CompoundTag var10001 = (CompoundTag)MiscConfig.ARMOR_POINT_PER_LEVEL.get();
+               Integer var10001 = (Integer)MiscConfig.ARMOR_POINT_PER_LEVEL.get();
                Intrinsics.checkNotNullExpressionValue(var10001, "get(...)");
-               int max = var13 * ((Number)var10001).intValue();
+               int max = var13 * var10001.intValue();
                double var14 = 60;
-               var10001 = stack.getTag();
-               Intrinsics.checkNotNull(var10001);
-               double amount = var14 * (var10001.getDouble("ArmorPlate") / max);
+               CompoundTag _tag = stack.getTag();
+               Intrinsics.checkNotNull(_tag);
+               double amount = var14 * (_tag.getDouble("ArmorPlate") / max);
                byte var9 = 2;
                ResourceLocation var15;
                if (armorLevel != null && armorLevel == var9) {

@@ -173,7 +173,48 @@ public final class SoundClientMessage extends ClientPacketPayload {
                int delay$iv = (int)(distance / 17);
                int $i$f$queueClientWorkIfDelayed = 0;
                if (delay$iv > 0) {
-                  Mod.Companion.queueClientWork(delay$iv, new SoundClientMessage$handler$$inlined$queueClientWorkIfDelayed$1(player, this, sound));
+                  final LocalPlayer _player = player;
+                  final SoundEvent _sound = sound;
+                  Mod.Companion.queueClientWork(delay$iv, () -> {
+                     if (Minecraft.getInstance().level == _player.level()) {
+                        if (this.getSourceEntity() == null) {
+                           _player.level()
+                              .playSound((Player)_player, this.getX(), this.getY(), this.getZ(), _sound, SoundSource.BLOCKS, this.getRadius(), this.getPitch());
+                        } else {
+                           SoundManager var21 = Minecraft.getInstance().getSoundManager();
+                           ResourceLocation var9 = _sound.getLocation();
+                           SoundSource var10 = SoundSource.BLOCKS;
+                           float var11 = this.getRadius();
+                           float var12 = this.getPitch();
+                           RandomSource var13 = RandomSource.create();
+                           Attenuation var14 = Attenuation.LINEAR;
+                           double var15 = this.getX();
+                           double var17 = this.getY();
+                           double var19 = this.getZ();
+                           var21.play((SoundInstance)(new AttributedSimpleSound(var9, var10, var11, var12, var13, false, 0, var14, var15, var17, var19) {
+                              @Override
+                              public UUID eliteSourceEntity() {
+                                 return SoundClientMessage.this.getSourceEntity();
+                              }
+
+                              @Override
+                              public String eliteWeapon() {
+                                 return SoundClientMessage.this.getSourceWeapon();
+                              }
+
+                              @Override
+                              public String eliteChannel() {
+                                 String var10000x = SoundClientMessage.this.getChannel();
+                                 if (var10000x == null) {
+                                    var10000x = "vehicle_sound";
+                                 }
+
+                                 return var10000x;
+                              }
+                           }));
+                        }
+                     }
+                  });
                } else {
                   int $i$a$_queueClientWorkIfDelayed_SoundClientMessage$handler$1 = 0;
                   if (Minecraft.getInstance().level == player.level()) {
@@ -656,7 +697,7 @@ public final class SoundClientMessage extends ClientPacketPayload {
 
    private static abstract class AttributedSimpleSound extends net.minecraft.client.resources.sounds.SimpleSoundInstance implements AttributedVehicleSound {
       AttributedSimpleSound(ResourceLocation loc, SoundSource src, float vol, float pitch, RandomSource rng, boolean loop, int delay, Attenuation att, double x, double y, double z) {
-         super(loc, src, vol, pitch, rng, loop, delay, att, x, y, z);
+         super(loc, src, vol, pitch, rng, loop, delay, att, x, y, z, false);
       }
    }
 }

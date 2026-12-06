@@ -28,13 +28,13 @@ public abstract class VisiblePopulationMixin<T extends EntityAccess> implements 
    public Iterable<Entity> sbw$populationCandidates() {
       if (this.sbw$population == null) {
          if (this.byId.size() < 256) {
-            return this.getAllEntities();
+            return (Iterable<Entity>)(Iterable<?>)this.getAllEntities();
          }
 
          this.sbw$population = new VisibleEntitySubset<>(this.byId, VisiblePopulation::include);
       }
 
-      return this.sbw$population.values();
+      return (Iterable<Entity>)(Iterable<?>)this.sbw$population.values();
    }
 
    @Redirect(

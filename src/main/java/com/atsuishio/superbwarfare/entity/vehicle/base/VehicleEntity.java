@@ -8947,7 +8947,7 @@ public abstract class VehicleEntity extends Entity implements VehiclePropertyMod
                         if (hullStation) {
                            yield aim;
                         } else if (providerBacked) {
-                           yield local
+                           VehicleAimPresentationSample _s = local
                               ? VehicleAimController.resolveLatestClientChannelPresentation$superbwarfare$default(
                                  this.vehicleAimController,
                                  VehicleAimChannel.TURRET,
@@ -8961,22 +8961,21 @@ public abstract class VehicleEntity extends Entity implements VehiclePropertyMod
                                  null
                               )
                               : this.vehicleAimController.resolveClientChannelPresentationAt$superbwarfare(VehicleAimChannel.TURRET, aim.getSourceServerTick());
-                           if (var95 == null) {
-                              yield heldAim
-                                 ? VehicleAimController.resolveLatestClientChannelPresentation$superbwarfare$default(
-                                    this.vehicleAimController,
-                                    VehicleAimChannel.TURRET,
-                                    partialTicks,
-                                    presentedChassis.getPresentationServerTick(),
-                                    0.0F,
-                                    0.0F,
-                                    0.0F,
-                                    0.0F,
-                                    120,
-                                    null
-                                 )
-                                 : null;
+                           if (_s == null && heldAim) {
+                              _s = VehicleAimController.resolveLatestClientChannelPresentation$superbwarfare$default(
+                                 this.vehicleAimController,
+                                 VehicleAimChannel.TURRET,
+                                 partialTicks,
+                                 presentedChassis.getPresentationServerTick(),
+                                 0.0F,
+                                 0.0F,
+                                 0.0F,
+                                 0.0F,
+                                 120,
+                                 null
+                              );
                            }
+                           yield _s;
                         } else {
                            yield VehicleAimController.resolveLatestClientChannelPresentation$superbwarfare$default(
                               this.vehicleAimController,

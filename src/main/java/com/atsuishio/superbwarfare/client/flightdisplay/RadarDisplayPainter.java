@@ -53,10 +53,10 @@ public final class RadarDisplayPainter {
          s$iv.rect(x - 1.5F, 70.0F, x + 1.5F, 432.0F, p.getGreen() & 16777215 | -1610612736);
          s$iv.rect(x - 9.0F, 70.0F, x + 9.0F, 432.0F, p.getGreen() & 16777215 | 570425344);
          s$iv.draw();
-         Iterable $this$sortedBy$iv = s.getContacts();
+         Iterable<RadarDisplayState.Contact> $this$sortedBy$iv = s.getContacts();
          int $i$f$sortedBy = 0;
 
-         for (RadarDisplayState.Contact c : CollectionsKt.sortedWith($this$sortedBy$iv, new RadarDisplayPainter$paint$$inlined$sortedBy$1())) {
+         for (RadarDisplayState.Contact c : CollectionsKt.sortedWith($this$sortedBy$iv, java.util.Comparator.comparing(RadarDisplayState.Contact::getLocked))) {
             this.contactBScope(g, c, s, p, theme);
          }
       }
@@ -154,10 +154,10 @@ public final class RadarDisplayPainter {
       }
 
       if (s.getStatus() == RadarDisplayState.Status.ACTIVE) {
-         Iterable $this$sortedBy$iv = s.getContacts();
+         Iterable<RadarDisplayState.Contact> $this$sortedBy$iv = s.getContacts();
          int $i$f$sortedBy = 0;
 
-         for (RadarDisplayState.Contact c : CollectionsKt.sortedWith($this$sortedBy$iv, new RadarDisplayPainter$paintPpi$$inlined$sortedBy$1())) {
+         for (RadarDisplayState.Contact c : CollectionsKt.sortedWith($this$sortedBy$iv, java.util.Comparator.comparing(RadarDisplayState.Contact::getLocked))) {
             double a = Math.toRadians(c.getBearing());
             float rr = RangesKt.coerceIn((float)(c.getRange() / s.getRangeScale() * (rad - 8.0F)), 10.0F, rad - 8.0F);
             float xx = cx + (float)Math.sin(a) * rr;

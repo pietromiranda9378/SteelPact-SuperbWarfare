@@ -154,9 +154,8 @@ public final class JettisonedParts {
                Iterator var4 = var10000;
 
                while (var4.hasNext()) {
-                  var10000 = (Iterator)var4.next();
-                  Intrinsics.checkNotNullExpressionValue(var10000, "next(...)");
-                  JettisonedParts.Part part = (JettisonedParts.Part)var10000;
+                  JettisonedParts.Part part = (JettisonedParts.Part)var4.next();
+                  Intrinsics.checkNotNullExpressionValue(part, "next(...)");
                   AircraftDebrisMotion motion = part.getMotion();
                   motion.tick((_a0, _a1) -> JettisonedParts.tick$lambda$5(motion, _a0, _a1), surface);
                }
@@ -180,9 +179,8 @@ public final class JettisonedParts {
             Iterator var7 = var10000;
 
             while (var7.hasNext()) {
-               var10000 = (Iterator)var7.next();
-               Intrinsics.checkNotNullExpressionValue(var10000, "next(...)");
-               JettisonedParts.Part part = (JettisonedParts.Part)var10000;
+               JettisonedParts.Part part = (JettisonedParts.Part)var7.next();
+               Intrinsics.checkNotNullExpressionValue(part, "next(...)");
                AircraftDebrisMotion motion = part.getMotion();
                Vec3 position = motion.getPreviousPosition().lerp(motion.getPosition(), event.getPartialTick());
                if (!(position.distanceToSqr(camera) > 262144.0) && event.getFrustum().isVisible(new AABB(position, position).inflate(part.getRadius()))) {

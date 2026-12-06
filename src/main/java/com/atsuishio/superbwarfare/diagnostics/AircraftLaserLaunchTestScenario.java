@@ -810,9 +810,10 @@ public final class AircraftLaserLaunchTestScenario {
                            $i$f$filterIsInstance = 0;
                            Iterator var75 = var69.iterator();
 
+                           WireGuideMissileEntity _mslFound = null;
                            while (true) {
                               if (!var75.hasNext()) {
-                                 var10000 = null;
+                                 _mslFound = null;
                                  break;
                               }
 
@@ -821,12 +822,12 @@ public final class AircraftLaserLaunchTestScenario {
                               int $i$a$_firstOrNull_AircraftLaserLaunchTestScenario$Run$begin$11 = 0;
                               if (it.getPersistentData().hasUUID("BvpLaserAircraft")
                                  && Intrinsics.areEqual(it.getPersistentData().getUUID("BvpLaserAircraft"), vehicle.getUUID())) {
-                                 var10000 = _elem_819;
+                                 _mslFound = it;
                                  break;
                               }
                            }
 
-                           this.missile = (WireGuideMissileEntity)var10000;
+                           this.missile = _mslFound;
                            result.addProperty("MissileSpawned", this.missile != null);
                            JsonObject var102 = result;
                            String var104 = "ProfileMatched";

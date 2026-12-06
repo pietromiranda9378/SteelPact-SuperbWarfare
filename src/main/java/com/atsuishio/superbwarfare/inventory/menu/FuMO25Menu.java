@@ -160,9 +160,9 @@ public class FuMO25Menu extends EnergyMenu {
    public ItemStack quickMoveStack(@NotNull Player pPlayer, int pIndex) {
       Intrinsics.checkNotNullParameter(pPlayer, "pPlayer");
       ItemStack itemstack = ItemStack.EMPTY;
-      ItemStack var10000 = (ItemStack)super.slots.get(pIndex);
-      Intrinsics.checkNotNullExpressionValue(var10000, "get(...)");
-      Slot slot = (Slot)var10000;
+      Slot slot = (Slot)super.slots.get(pIndex);
+      Intrinsics.checkNotNullExpressionValue(slot, "get(...)");
+      ItemStack var10000;
       if (slot.hasItem()) {
          ItemStack itemstack1 = slot.getItem();
          itemstack = itemstack1.copy();

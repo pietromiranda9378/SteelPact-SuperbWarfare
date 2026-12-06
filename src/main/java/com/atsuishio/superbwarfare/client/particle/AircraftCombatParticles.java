@@ -51,6 +51,7 @@ public final class AircraftCombatParticles {
             Object key$iv = particle.getClass();
             int $i$f$getOrPut = 0;
             Object value$iv = $this$getOrPut$iv.get(key$iv);
+            Method method;
             if (value$iv == null) {
                int $i$a$_getOrPut_AircraftCombatParticles$emit$method$1 = 0;
 
@@ -64,12 +65,10 @@ public final class AircraftCombatParticles {
                }
 
                $this$getOrPut$iv.put(key$iv, var12);
-               var10000 = var12;
+               method = var12;
             } else {
-               var10000 = (Particle)value$iv;
+               method = (Method)value$iv;
             }
-
-            Method method = (Method)var10000;
             if (method != null) {
                try {
                   Object[] var16 = new Object[]{diameter};

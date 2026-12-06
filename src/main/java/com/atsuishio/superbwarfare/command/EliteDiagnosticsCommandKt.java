@@ -37,27 +37,18 @@ public final class EliteDiagnosticsCommandKt {
    }
 
    private static final int ELITE_DIAGNOSTICS_COMMAND$lambda$4(CommandContext it) {
-      Object var2;
+      String _msg;
       try {
          int $i$a$_runCatching_EliteDiagnosticsCommandKt$ELITE_DIAGNOSTICS_COMMAND$2$message$1 = 0;
          EliteDiagnostics var10000 = EliteDiagnostics.INSTANCE;
          MinecraftServer var10001 = ((CommandSourceStack)it.getSource()).getServer();
          Intrinsics.checkNotNullExpressionValue(var10001, "getServer(...)");
-         var2 = ((Object)(var10000.start(var10001)));
+         _msg = var10000.start(var10001);
       } catch (Throwable var5) {
-         var2 = ((Object)(ResultKt.createFailure(var5)));
+         _msg = "Elite diagnostics could not start: " + var5.getMessage();
       }
 
-      Throwable var7 = ((var2) instanceof kotlin.Result.Failure ? ((kotlin.Result.Failure)(var2)).exception : null);
-      if (var7 == null) {
-         var7 = (Throwable)var2;
-      } else {
-         Throwable error = var7;
-         int $i$a$_getOrElse_EliteDiagnosticsCommandKt$ELITE_DIAGNOSTICS_COMMAND$2$message$2 = 0;
-         var7 = "Elite diagnostics could not start: " + error.getMessage();
-      }
-
-      String message = (String)var7;
+      String message = _msg;
       ((CommandSourceStack)it.getSource()).sendSuccess(() -> EliteDiagnosticsCommandKt.ELITE_DIAGNOSTICS_COMMAND$lambda$4$lambda$3(message), false);
       return 1;
    }

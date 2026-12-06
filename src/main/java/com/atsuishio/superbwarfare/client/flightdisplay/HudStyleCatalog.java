@@ -316,25 +316,24 @@ public final class HudStyleCatalog {
       }
 
       static {
-         Object[] $this$associateBy$iv = values();
+         HudStyleCatalog.GunsightStyle[] $this$associateBy$iv = values();
          int $i$f$associateBy = 0;
          int capacity$iv = RangesKt.coerceAtLeast(MapsKt.mapCapacity($this$associateBy$iv.length), 16);
-         Collection destination$iv$iv = $this$associateBy$iv;
          Map destination$iv$ivx = new LinkedHashMap(capacity$iv);
          int $i$f$associateByTo = 0;
          int var6 = 0;
 
          for (int element$iv$iv = $this$associateBy$iv.length; var6 < element$iv$iv; var6++) {
-            Object element$iv$ivx = ((Object[])destination$iv$iv)[var6];
+            HudStyleCatalog.GunsightStyle element$iv$ivx = $this$associateBy$iv[var6];
             int $i$a$_associateBy_HudStyleCatalog$GunsightStyle$Companion$BY_NAME$1 = 0;
-            destination$iv$ivx.put(((HudStyleCatalog.GunsightStyle)element$iv$ivx).name(), element$iv$ivx);
+            destination$iv$ivx.put(element$iv$ivx.name(), element$iv$ivx);
          }
 
          BY_NAME = destination$iv$ivx;
          $this$associateBy$iv = values();
          $i$f$associateBy = 0;
          Object var14 = $this$associateBy$iv;
-         destination$iv$iv = new ArrayList();
+         Collection destination$iv$iv = new ArrayList();
          int $i$f$filterNotTo = 0;
          $i$f$associateByTo = 0;
 

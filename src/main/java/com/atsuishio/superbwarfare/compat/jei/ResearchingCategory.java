@@ -121,19 +121,19 @@ public final class ResearchingCategory implements IRecipeCategory<ResearchingRec
          );
       }
 
-      int color = recipe.getColor();
+      int _col = recipe.getColor();
 
-      int colorU = switch (color) {
+      int _colU = switch (_col) {
          case 1, 3 -> 139;
          default -> 176;
       };
 
-      int colorVx = switch (color) {
+      int _colVx = switch (_col) {
          case 1, 2 -> 0;
          default -> 25;
       };
-      if (color != 0) {
-         guiGraphics.blit(TEXTURE, 50, 28, colorU, colorVx, 36, 24, 256, 128);
+      if (_col != 0) {
+         guiGraphics.blit(TEXTURE, 50, 28, _colU, _colVx, 36, 24, 256, 128);
       }
    }
 

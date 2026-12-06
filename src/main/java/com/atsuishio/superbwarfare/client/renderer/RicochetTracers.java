@@ -97,9 +97,8 @@ public final class RicochetTracers {
                Iterator var4 = var10000;
 
                while (var4.hasNext()) {
-                  var10000 = (Iterator)var4.next();
-                  Intrinsics.checkNotNullExpressionValue(var10000, "next(...)");
-                  RicochetTracers.Tracer t = (RicochetTracers.Tracer)var10000;
+                  RicochetTracers.Tracer t = (RicochetTracers.Tracer)var4.next();
+                  Intrinsics.checkNotNullExpressionValue(t, "next(...)");
                   t.setPrevious(t.getPosition());
                   Vec3 next = t.getPosition().add(t.getVelocity());
                   BlockHitResult hit = level.clip(new ClipContext(t.getPosition(), next, Block.COLLIDER, Fluid.NONE, (Entity)mc.player));
@@ -138,9 +137,8 @@ public final class RicochetTracers {
             Iterator var8 = var16;
 
             while (var8.hasNext()) {
-               var10000 = (BedrockModel)var8.next();
-               Intrinsics.checkNotNullExpressionValue(var10000, "next(...)");
-               RicochetTracers.Tracer t = (RicochetTracers.Tracer)var10000;
+               RicochetTracers.Tracer t = (RicochetTracers.Tracer)var8.next();
+               Intrinsics.checkNotNullExpressionValue(t, "next(...)");
                Vec3 position = t.getPrevious().lerp(t.getPosition(), event.getPartialTick());
                if (!(position.distanceToSqr(camera) > 262144.0) && event.getFrustum().isVisible(new AABB(position, position).inflate(2.0))) {
                   double speed = t.getVelocity().length();

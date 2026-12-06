@@ -211,7 +211,7 @@ public final class SbwJEIPlugin implements IModPlugin {
       public final boolean showRecipes(@NotNull ItemStack itemStack) {
          Intrinsics.checkNotNullParameter(itemStack, "itemStack");
          boolean[] var3 = new boolean[]{false};
-         this.getJeiRuntime().ifPresent(_a0 -> SbwJEIPlugin.Companion.showRecipes$lambda$2(itemStack, result, (IJeiRuntime)_a0));
+         this.getJeiRuntime().ifPresent(_a0 -> SbwJEIPlugin.Companion.showRecipes$lambda$2(itemStack, var3, (IJeiRuntime)_a0));
          return var3[0];
       }
 
@@ -234,7 +234,7 @@ public final class SbwJEIPlugin implements IModPlugin {
          Intrinsics.checkNotNullParameter($itemStack, "$itemStack");
          Intrinsics.checkNotNullParameter($result, "$result");
          Intrinsics.checkNotNullParameter(jeiRuntime, "jeiRuntime");
-         jeiRuntime.getIngredientManager().getIngredientTypeChecked($itemStack).ifPresent(_a0 -> SbwJEIPlugin.Companion.showRecipes$lambda$2$lambda$0(jeiRuntime, itemStack, result, (IIngredientType)_a0));
+         jeiRuntime.getIngredientManager().getIngredientTypeChecked($itemStack).ifPresent(_a0 -> SbwJEIPlugin.Companion.showRecipes$lambda$2$lambda$0(jeiRuntime, $itemStack, $result, (IIngredientType)_a0));
          return Unit.INSTANCE;
       }
 

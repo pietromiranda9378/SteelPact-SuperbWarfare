@@ -102,9 +102,9 @@ public final class DroneFireMessage extends ServerPacketPayload {
                true
             );
             Player var14 = (Player)player;
-            var10001 = (String)ModSounds.CANNON_ZOOM_IN.get();
-            Intrinsics.checkNotNullExpressionValue(var10001, "get(...)");
-            SoundToolKt.playLocalSound(var14, (SoundEvent)var10001, 2.0F, 1.0F);
+            SoundEvent _snd = (SoundEvent)ModSounds.CANNON_ZOOM_IN.get();
+            Intrinsics.checkNotNullExpressionValue(_snd, "get(...)");
+            SoundToolKt.playLocalSound(var14, _snd, 2.0F, 1.0F);
             Item item = offStackx.getItem();
             if (item instanceof ArtilleryIndicatorItem) {
                ((ArtilleryIndicatorItem)item).setTarget(offStackx, (Player)player);

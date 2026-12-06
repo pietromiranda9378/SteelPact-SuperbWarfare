@@ -434,17 +434,18 @@ public class AutoAimableEntity extends GeoVehicleEntity implements OwnableEntity
       Intrinsics.checkNotNull(target);
       RoundManager.addTargets(var10000, box, target, null, Entity.class);
       Intrinsics.checkNotNullExpressionValue(target, "let(...)");
-      Iterable $this$sortedBy$iv = target;
+      Iterable<Entity> $this$sortedBy$iv = target;
       int $i$f$sortedBy = 0;
-      Iterable var19 = CollectionsKt.sortedWith($this$sortedBy$iv, new AutoAimableEntity$seekNearLivingEntity$$inlined$sortedBy$1(pos));
+      Iterable var19 = CollectionsKt.sortedWith($this$sortedBy$iv, java.util.Comparator.comparingDouble(it -> it.distanceToSqr(pos)));
       Iterator var20 = var19.iterator();
 
+      Entity _seekResult = null;
       while (true) {
          boolean var24 = false;
          Object var21 = null;
          Entity _seekFound;
          if (!var20.hasNext()) {
-            _seekFound = null;
+            _seekResult = null;
             break;
          }
 
@@ -475,12 +476,12 @@ public class AutoAimableEntity extends GeoVehicleEntity implements OwnableEntity
          }
 
          if (var24) {
-            var10000 = (Level)var21;
+            _seekResult = (Entity)var21;
             break;
          }
       }
 
-      return (Entity)var10000;
+      return _seekResult;
    }
 
    public boolean isThreateningEntity(@NotNull Entity target, double size, @NotNull Vec3 pos) {

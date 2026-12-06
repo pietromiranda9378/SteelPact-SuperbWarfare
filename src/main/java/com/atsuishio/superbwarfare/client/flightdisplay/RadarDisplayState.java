@@ -559,7 +559,7 @@ public final class RadarDisplayState {
             var95++;
          }
 
-         double maxScale = var141 != null ? var141 : ArraysKt.last(RadarDisplayState.SCALES);
+         double maxScale = var141 != null ? ((Number)var141).doubleValue() : ArraysKt.last(RadarDisplayState.SCALES);
          Float var96 = vehicle.getResolvedChassisYaw(partialTick);
          float it = var96.floatValue();
          int $i$a$_takeIf_RadarDisplayState$Companion$sample$yaw$1 = 0;
@@ -768,7 +768,7 @@ public final class RadarDisplayState {
                   var121++;
                }
 
-               var154 = var153 != null ? var153 : maxScale;
+               var154 = var153 != null ? ((Number)var153).doubleValue() : maxScale;
             }
 
             double scale = var154;

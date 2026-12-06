@@ -93,13 +93,14 @@ public final class GroundVehicleHullHud {
          Map $this$getOrPut$iv = cache;
          int $i$f$getOrPut = 0;
          Object value$iv = $this$getOrPut$iv.get(source);
+         GroundVehicleHullHud.Entry entry;
          if (value$iv == null) {
             int $i$a$_getOrPut_GroundVehicleHullHud$draw$entry$1 = 0;
             if (cache.size() >= 64) {
                Iterator oldest = cache.entrySet().iterator();
-               var10000 = (ResourceLocation)oldest.next();
-               Intrinsics.checkNotNullExpressionValue(var10000, "next(...)");
-               Map.Entry value = (Map.Entry)var10000;
+               Object _oldestNext = oldest.next();
+               Intrinsics.checkNotNullExpressionValue(_oldestNext, "next(...)");
+               Map.Entry value = (Map.Entry)_oldestNext;
                GroundVehicleHullHud var25 = INSTANCE;
                Object var10001 = value.getValue();
                Intrinsics.checkNotNullExpressionValue(var10001, "<get-value>(...)");
@@ -110,14 +111,12 @@ public final class GroundVehicleHullHud {
             ResourceManager resources = minecraft.getResourceManager();
             CompletableFuture var10002 = CompletableFuture.supplyAsync(() -> GroundVehicleHullHud.draw$lambda$6$lambda$5(resources, source), Util.backgroundExecutor());
             Intrinsics.checkNotNullExpressionValue(var10002, "supplyAsync(...)");
-            Object answer$iv = new GroundVehicleHullHud.Entry(var10002, null, 2, null);
+            GroundVehicleHullHud.Entry answer$iv = new GroundVehicleHullHud.Entry(var10002, null, 2, null);
             $this$getOrPut$iv.put(source, answer$iv);
-            var10000 = (ResourceLocation)answer$iv;
+            entry = answer$iv;
          } else {
-            var10000 = (ResourceLocation)value$iv;
+            entry = (GroundVehicleHullHud.Entry)value$iv;
          }
-
-         GroundVehicleHullHud.Entry entry = (GroundVehicleHullHud.Entry)var10000;
          VehicleHullRaster.Image var27 = entry.getFuture().getNow(null);
          if (var27 == null) {
             return null;
@@ -135,9 +134,9 @@ public final class GroundVehicleHullHud {
                   }
                }
 
-               value$iv = new DynamicTexture(image);
-               value$iv.setFilter(true, false);
-               entry.setTexture(minecraft.textureManager.register("vehicle_hud_hull", (DynamicTexture)value$iv));
+               DynamicTexture _dynTex = new DynamicTexture(image);
+               _dynTex.setFilter(true, false);
+               entry.setTexture(minecraft.textureManager.register("vehicle_hud_hull", _dynTex));
             }
 
             g.flush();

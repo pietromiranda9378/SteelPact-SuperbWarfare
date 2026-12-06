@@ -96,11 +96,11 @@ public final class VehicleGunnerSightClient {
    ) {
       Object var25 = null;
       Double var27 = 0.0;
-      VehicleGeometricZeroDistanceClient.ActiveFcsView lasedRange = VehicleGeometricZeroDistanceClient.activeFcsState(player);
+      VehicleGeometricZeroDistanceClient.ActiveFcsView _fcsView = VehicleGeometricZeroDistanceClient.activeFcsState(player);
       VehicleGeometricZeroDistanceClient.ActiveFcsView var10000;
-      if (lasedRange != null) {
+      if (_fcsView != null) {
          int $i$a$_takeIf_VehicleGunnerSightClient$desiredAim$fcs$1 = 0;
-         var10000 = lasedRange.getStatus() == VehicleGeometricZeroWireStatus.SOLUTION ? lasedRange : null;
+         var10000 = _fcsView.getStatus() == VehicleGeometricZeroWireStatus.SOLUTION ? _fcsView : null;
       } else {
          var10000 = null;
       }
@@ -122,8 +122,9 @@ public final class VehicleGunnerSightClient {
          var25 = null;
       }
 
+      Double lasedRange;
       label61: {
-         lasedRange = ((ActiveFcsView)var25);
+         lasedRange = (Double)var25;
          if (fcs != null) {
             Double var26 = fcs.getElevationOffsetDegrees();
             if (var26 != null) {
