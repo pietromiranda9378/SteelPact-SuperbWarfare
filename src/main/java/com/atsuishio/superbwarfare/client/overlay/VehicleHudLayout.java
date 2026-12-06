@@ -64,9 +64,13 @@ public final class VehicleHudLayout extends SimplePreparableReloadListener<JsonE
    @NotNull
    private static final ResourceLocation layoutResource = new ResourceLocation("superbwarfare", "hud/vehicle_ground_layout.json");
    @NotNull
-   private static final List<String> requiredZones;
+   private static final List<String> requiredZones = CollectionsKt.listOf(new String[]{
+      "upper_left", "upper_center", "upper_right", "middle_left", "middle_center", "middle_right", "lower_left", "lower_center", "lower_right"
+   });
    @NotNull
-   private static final List<String> requiredElements;
+   private static final List<String> requiredElements = CollectionsKt.listOf(new String[]{
+      "info1", "info2", "module_status", "orientation", "speed", "ammo", "reload", "selection", "zero", "selected_ammo", "zoom", "decoy"
+   });
    @NotNull
    private static final VehicleHudLayout.Snapshot defaultSnapshot = new VehicleHudLayout.Snapshot(INSTANCE.defaultZones(), INSTANCE.defaultAssignments());
    @NotNull
@@ -573,14 +577,7 @@ public final class VehicleHudLayout extends SimplePreparableReloadListener<JsonE
       return MapsKt.linkedMapOf(var1);
    }
 
-   static {
-      String[] var0 = new String[]{
-         "upper_left", "upper_center", "upper_right", "middle_left", "middle_center", "middle_right", "lower_left", "lower_center", "lower_right"
-      };
-      requiredZones = CollectionsKt.listOf(var0);
-      var0 = new String[]{"info1", "info2", "module_status", "orientation", "speed", "ammo", "reload", "selection", "zero", "selected_ammo", "zoom", "decoy"};
-      requiredElements = CollectionsKt.listOf(var0);
-   }
+
 
          public static final class ScaledLayout {
       @JvmField
