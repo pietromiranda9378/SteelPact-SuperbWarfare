@@ -355,7 +355,7 @@ public class CannonShellEntity extends FastThrowableProjectile implements BasicG
             List resultEntities = TraceTool.getEntitiesAlongVector(level, pos, this.getDeltaMovement(), CannonShellEntity::onHitEntity$lambda$12);
             double resistance = 1.0;
 
-            for (TraceTool.RayTraceResultEntity rayTraceResultEntity : (java.util.List<TraceTool.RayTraceResultEntity>)(resultEntities)) {
+            for (TraceTool.RayTraceResultEntity rayTraceResultEntity : (java.lang.Iterable<TraceTool.RayTraceResultEntity>)(resultEntities)) {
                if (rayTraceResultEntity.entity != null) {
                   resistance *= 0.95;
                   Entity target = rayTraceResultEntity.entity;

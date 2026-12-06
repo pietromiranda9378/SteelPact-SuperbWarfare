@@ -532,7 +532,7 @@ public class CustomExplosion extends Explosion {
             : new LinkedHashMap();
          boolean hit = false;
 
-         for (Entity entity : (java.util.List<Entity>)(list)) {
+         for (Entity entity : (java.lang.Iterable<Entity>)(list)) {
             boolean ignoresExplosion = entity.ignoreExplosion();
             if (diagnostics && entity instanceof VehicleEntity) {
                AABB bounds = ((VehicleEntity)entity).getBoundingBox();
@@ -873,7 +873,7 @@ public class CustomExplosion extends Explosion {
       double heShellInfantry = heShell ? 1.3 : 1.0;
       BlastRadii infantryRadii = heShell ? radii.copy(radii.getFireball(), Math.min(radii.getSevere() * 1.25, radii.getModerate()), radii.getModerate()) : radii;
 
-      for (Entity entity : (java.util.List<Entity>)(list)) {
+      for (Entity entity : (java.lang.Iterable<Entity>)(list)) {
          if (!entity.ignoreExplosion()) {
             AABB box = entity.getBoundingBox();
             double distance = entity instanceof VehicleEntity && munitionBlast

@@ -630,7 +630,7 @@ public final class RoundManager {
          if (!entity.isRemoved() && (entity.getId() + phase) % 4L == 0L) {
             int range = this.trackingRange(level, entity);
 
-            for (ServerPlayer player : (java.util.List<ServerPlayer>)(players)) {
+            for (ServerPlayer player : (java.lang.Iterable<ServerPlayer>)(players)) {
                Intrinsics.checkNotNull(player);
                boolean want = this.wants(round, player, range);
                boolean has = round.getSeenBy().contains(player);

@@ -672,7 +672,7 @@ public final class AircraftDebrisMotion {
             double patchZ = 0.0;
             double patchY = Double.NEGATIVE_INFINITY;
 
-            for (Vec3 o : (java.util.List<Vec3>)(offsets)) {
+            for (Vec3 o : (java.lang.Iterable<Vec3>)(offsets)) {
                if (!(o.y > low + 1.05)) {
                   Double var10000 = surface.below(new Vec3(this.position.x + o.x, top, this.position.z + o.z), depth);
                   if (var10000 != null) {

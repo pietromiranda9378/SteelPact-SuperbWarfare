@@ -258,7 +258,7 @@ public final class VehicleMotionUtils {
                      .toList();
                }
 
-               for (Entity entity : (java.util.List<Entity>)(entities)) {
+               for (Entity entity : (java.lang.Iterable<Entity>)(entities)) {
                   VehicleEntityContacts.Contact var23;
                   if (vehicle.usesAircraftPhysicalCollision$superbwarfare()) {
                      VehicleEntityContacts var10000 = VehicleEntityContacts.INSTANCE;
@@ -337,7 +337,7 @@ public final class VehicleMotionUtils {
          Vector3d min = new Vector3d(Double.MAX_VALUE, Double.MAX_VALUE, Double.MAX_VALUE);
          Vector3d max = new Vector3d(-Double.MAX_VALUE, -Double.MAX_VALUE, -Double.MAX_VALUE);
 
-         for (OBB obb : (java.util.List<OBB>)(obbListx)) {
+         for (OBB obb : (java.lang.Iterable<OBB>)(obbListx)) {
             Vector3d[] vertices = obb.getVertices();
             int var8 = 0;
 

@@ -592,11 +592,11 @@ public final class FlightDisplays {
       this.resetInteractiveState$superbwarfare();
       AirlinerDisplayPainter.INSTANCE.resetState();
 
-      for (FlightDisplays.LiveSlot slot : (java.util.List<FlightDisplays.LiveSlot>)(oldLive)) {
+      for (FlightDisplays.LiveSlot slot : (java.lang.Iterable<FlightDisplays.LiveSlot>)(oldLive)) {
          this.disposeTarget(slot.getTarget(), slot.getTexture());
       }
 
-      for (FlightDisplays.StillSlot slot : (java.util.List<FlightDisplays.StillSlot>)(oldStill)) {
+      for (FlightDisplays.StillSlot slot : (java.lang.Iterable<FlightDisplays.StillSlot>)(oldStill)) {
          this.disposeTarget(slot.getTarget(), slot.getTexture());
       }
    }
@@ -728,7 +728,7 @@ public final class FlightDisplays {
                List pending = CollectionsKt.toList(stillRequested);
                stillRequested.clear();
 
-               for (FlightDisplays.RenderSpec spec : (java.util.List<FlightDisplays.RenderSpec>)(pending)) {
+               for (FlightDisplays.RenderSpec spec : (java.lang.Iterable<FlightDisplays.RenderSpec>)(pending)) {
                   if (!stillSpecToSlot.containsKey(spec)) {
                      try {
                         FlightDisplays.StillSlot slot = this.prepareStillSlot(spec);

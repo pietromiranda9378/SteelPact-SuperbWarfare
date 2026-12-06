@@ -369,7 +369,7 @@ public final class VehicleWeaponScheduler {
          DefaultVehicleData definition = this.vehicle.computed();
          List fixedBank = VehicleFixedGunBanks.INSTANCE.bankSnapshot(origin);
 
-         for (ResolvedVehicleWeaponSchedule resolved : (java.util.List<ResolvedVehicleWeaponSchedule>)(expanded)) {
+         for (ResolvedVehicleWeaponSchedule resolved : (java.lang.Iterable<ResolvedVehicleWeaponSchedule>)(expanded)) {
             VehicleWeaponScheduler.ScheduleKey key = this.scheduleKey(resolved.getSelection());
             if (!this.activeTriggers.containsKey(key)) {
                this.activeTriggers.put(key, new VehicleWeaponScheduler.ActiveTrigger(resolved, intent, origin, slot, definition, fixedBank));

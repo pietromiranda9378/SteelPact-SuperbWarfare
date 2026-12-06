@@ -58,7 +58,7 @@ public class WheelChairEntity extends GeoVehicleEntity {
       if (!list.isEmpty()) {
          boolean flag = !this.level().isClientSide && !(this.getControllingPassenger() instanceof Player);
 
-         for (Entity entity : (java.util.List<Entity>)(list)) {
+         for (Entity entity : (java.lang.Iterable<Entity>)(list)) {
             if (!entity.hasPassenger(this) && flag && !entity.isPassenger()) {
                Intrinsics.checkNotNull(entity);
                if (this.hasEnoughSpaceFor(entity)

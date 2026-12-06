@@ -294,7 +294,7 @@ public class MediumRocketEntity extends FastThrowableProjectile implements Basic
                List resultEntities = TraceTool.getEntitiesAlongVector(level, pos, this.getDeltaMovement(), MediumRocketEntity::onHitEntity$lambda$9);
                double resistance = 1.0;
 
-               for (TraceTool.RayTraceResultEntity rayTraceResultEntity : (java.util.List<TraceTool.RayTraceResultEntity>)(resultEntities)) {
+               for (TraceTool.RayTraceResultEntity rayTraceResultEntity : (java.lang.Iterable<TraceTool.RayTraceResultEntity>)(resultEntities)) {
                   if (rayTraceResultEntity.entity != null) {
                      resistance *= 0.95;
                      Entity target = rayTraceResultEntity.entity;

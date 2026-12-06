@@ -124,7 +124,7 @@ public final class FuMO25Screen extends AbstractContainerScreen<FuMO25Menu> {
                int centerX = i + 81;
                int centerY = j + 84;
 
-               for (Entity entity : (java.util.List<Entity>)(entities)) {
+               for (Entity entity : (java.lang.Iterable<Entity>)(entities)) {
                   double moveX = (entity.getX() - posx.getX()) / range * 74;
                   double moveZ = (entity.getZ() - posx.getZ()) / range * 74;
                   RenderHelper.preciseBlit(guiGraphics, TEXTURE, (float)(centerX + moveX), (float)(centerY + moveZ), 233.0F, 167.0F, 4.0F, 4.0F, 358.0F, 328.0F);
@@ -250,7 +250,7 @@ public final class FuMO25Screen extends AbstractContainerScreen<FuMO25Menu> {
                   int centerX = i + 81;
                   int centerY = j + 84;
 
-                  for (Entity entity : (java.util.List<Entity>)(entities)) {
+                  for (Entity entity : (java.lang.Iterable<Entity>)(entities)) {
                      double moveX = (entity.getX() - posx.getX()) / range * 74;
                      double moveZ = (entity.getZ() - posx.getZ()) / range * 74;
                      double var20 = centerX + moveX;

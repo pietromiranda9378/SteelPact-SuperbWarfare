@@ -228,14 +228,14 @@ public final class AircraftLoadoutFraming {
          int $i$a$_buildList_AircraftLoadoutFraming$wingTarget$framingPoints$1 = 0;
          _builderList.addAll(wingMounts);
 
-         for (Vec3 m : (java.util.List<Vec3>)(wingMounts)) {
+         for (Vec3 m : (java.lang.Iterable<Vec3>)(wingMounts)) {
             $this$wingTarget_u24lambda_u2410.add(m.add(0.0, -0.65, 0.0));
          }
 
          $this$wingTarget_u24lambda_u2410.addAll(wingBoxCorners);
          $this$wingTarget_u24lambda_u2410.addAll(centerlineMounts);
 
-         for (Vec3 m : (java.util.List<Vec3>)(centerlineMounts)) {
+         for (Vec3 m : (java.lang.Iterable<Vec3>)(centerlineMounts)) {
             $this$wingTarget_u24lambda_u2410.add(m.add(0.0, -0.65, 0.0));
          }
 

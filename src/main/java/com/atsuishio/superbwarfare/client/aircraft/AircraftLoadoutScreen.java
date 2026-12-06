@@ -2449,7 +2449,7 @@ public final class AircraftLoadoutScreen extends Screen {
          int tx = drawerX + 6;
          $i$f$mapTo = drawerX + drawerW - 6;
 
-         for (AircraftLoadoutTab t : (java.util.List<AircraftLoadoutTab>)(presentTabs)) {
+         for (AircraftLoadoutTab t : (java.lang.Iterable<AircraftLoadoutTab>)(presentTabs)) {
             int tw = super.font.width(t.getLabel()) + 10;
             if (tx + tw > $i$f$mapTo && tx > drawerX + 6) {
                var68 += 16;
@@ -2511,7 +2511,7 @@ public final class AircraftLoadoutScreen extends Screen {
          int sx = drawerX + 6;
          $i$f$filterTo = drawerX + drawerW - 6;
 
-         for (AircraftTargetingSubTab st : (java.util.List<AircraftTargetingSubTab>)(presentSubTabs)) {
+         for (AircraftTargetingSubTab st : (java.lang.Iterable<AircraftTargetingSubTab>)(presentSubTabs)) {
             int sw = super.font.width(st.getLabel()) + 10;
             if (sx + sw > $i$f$filterTo && sx > drawerX + 6) {
                var69 += 15;
@@ -3082,7 +3082,7 @@ public final class AircraftLoadoutScreen extends Screen {
             double stationSweep = AircraftMountPresentation.sweepFraction(wingMass, partial);
             double stationSpeed = !Double.isInfinite(stationSweep) && !Double.isNaN(stationSweep) ? 0.0 : AircraftMountPresentation.speed(wingMass, partial);
 
-            for (AircraftLoadoutHotbar.Station station : (java.util.List<AircraftLoadoutHotbar.Station>)(stations)) {
+            for (AircraftLoadoutHotbar.Station station : (java.lang.Iterable<AircraftLoadoutHotbar.Station>)(stations)) {
                AircraftMountView mount = station.getMount();
                Vec3 local = !Double.isInfinite(stationSweep) && !Double.isNaN(stationSweep)
                   ? mount.positionAtFraction(station.getPositionIndex(), stationSweep)
@@ -3312,7 +3312,7 @@ public final class AircraftLoadoutScreen extends Screen {
             int subX = x + 6;
             int subRow = 0;
 
-            for (AircraftTargetingSubTab stx : (java.util.List<AircraftTargetingSubTab>)(presentSubTabs)) {
+            for (AircraftTargetingSubTab stx : (java.lang.Iterable<AircraftTargetingSubTab>)(presentSubTabs)) {
                int sw = super.font.width(stx.getLabel()) + 8;
                if (subX + sw > x + pw - 6 && subX > x + 6) {
                   subRow++;

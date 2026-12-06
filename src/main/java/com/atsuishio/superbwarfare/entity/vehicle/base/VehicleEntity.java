@@ -5579,14 +5579,14 @@ public abstract class VehicleEntity extends Entity implements VehiclePropertyMod
       } else {
          double total = 0.0;
 
-         for (OBB box : (java.util.List<OBB>)(boxes)) {
+         for (OBB box : (java.lang.Iterable<OBB>)(boxes)) {
             total += box.extents().x * box.extents().y * box.extents().z;
          }
 
          double pick = super.random.nextDouble() * total;
          OBB chosen = (OBB)boxes.get(0);
 
-         for (OBB box : (java.util.List<OBB>)(boxes)) {
+         for (OBB box : (java.lang.Iterable<OBB>)(boxes)) {
             pick -= box.extents().x * box.extents().y * box.extents().z;
             if (pick <= 0.0) {
                chosen = box;
@@ -10483,7 +10483,7 @@ public abstract class VehicleEntity extends Entity implements VehiclePropertyMod
          while (var14.hasNext()) {
             Pose entityPose = (Pose)var14.next();
 
-            for (Vec3 vec3d2 : (java.util.List<Vec3>)(list)) {
+            for (Vec3 vec3d2 : (java.lang.Iterable<Vec3>)(list)) {
                if (DismountHelper.canDismountTo((CollisionGetter)this.level(), vec3d2, passenger, entityPose)) {
                   passenger.setPose(entityPose);
                   return vec3d2;

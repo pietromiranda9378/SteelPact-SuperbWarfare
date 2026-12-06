@@ -1388,7 +1388,7 @@ public class ProjectileEntity
          .getEntities((Entity)this, this.getBoundingBox().expandTowards(this.getDeltaMovement()).inflate(this.beast ? 3 : 1), PROJECTILE_TARGETS);
       double closestDistance = Double.MAX_VALUE;
 
-      for (Entity entity : (java.util.List<Entity>)(entities)) {
+      for (Entity entity : (java.lang.Iterable<Entity>)(entities)) {
          if (!Intrinsics.areEqual(entity, this.getShooter())) {
             if (this.getShooter() != null) {
                Entity var10001 = this.getShooter();

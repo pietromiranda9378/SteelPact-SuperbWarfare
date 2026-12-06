@@ -126,7 +126,7 @@ public class MortarShellEntity extends FastThrowableProjectile implements BasicG
          this.potion = PotionUtils.getPotion(pStack);
          List collection = PotionUtils.getCustomEffects(pStack);
          if (!collection.isEmpty()) {
-            for (MobEffectInstance instance : (java.util.List<MobEffectInstance>)(collection)) {
+            for (MobEffectInstance instance : (java.lang.Iterable<MobEffectInstance>)(collection)) {
                this.effects.add(new MobEffectInstance(instance));
             }
          }

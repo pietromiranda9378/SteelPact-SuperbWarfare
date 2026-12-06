@@ -216,7 +216,7 @@ public final class AircraftGunTurrets {
 
             JsonObject nativeVal = mount.getAsJsonObject("NativeWeaponIds");
 
-            for (String fit : (java.util.List<String>)(fits)) {
+            for (String fit : (java.lang.Iterable<String>)(fits)) {
                if (nativeVal != null ? !nativeVal.has(fit) : true) {
                   $i$f$filterTo = 0;
                   String var56 = "Turret fit " + fit + " on " + id + " names no guns in NativeWeaponIds.";

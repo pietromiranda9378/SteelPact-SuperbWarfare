@@ -224,7 +224,7 @@ public final class BlastRadiusDebug {
                BufferSource buffers = mc.renderBuffers().bufferSource();
                VertexConsumer lines = buffers.getBuffer(RenderType.lines());
 
-               for (BlastRadiusDebug.Blast b : (java.util.List<BlastRadiusDebug.Blast>)(list)) {
+               for (BlastRadiusDebug.Blast b : (java.lang.Iterable<BlastRadiusDebug.Blast>)(list)) {
                   pose.pushPose();
                   pose.translate(b.getPosition().x - camera.x, b.getPosition().y - camera.y, b.getPosition().z - camera.z);
                   Intrinsics.checkNotNull(lines);

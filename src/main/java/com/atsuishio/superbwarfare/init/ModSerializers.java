@@ -208,7 +208,7 @@ public final class ModSerializers {
          int start = buf.writerIndex();
          buf.writeVarInt(list.size());
 
-         for (List sl : (java.util.List<List>)(list)) {
+         for (List sl : (java.lang.Iterable<List>)(list)) {
             if (sl.size() > 512) {
                int $i$a$_require_ModSerializers$SHORT_LIST_LIST_SERIALIZER$1$1$2 = 0;
                String var14 = "Nested short entity-data row is too large";

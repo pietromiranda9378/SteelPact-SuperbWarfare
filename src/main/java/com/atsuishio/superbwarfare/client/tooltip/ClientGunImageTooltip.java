@@ -215,7 +215,7 @@ public class ClientGunImageTooltip implements ClientTooltipComponent {
       for (Perk.Type type : Perk.Type.getEntries()) {
          List list = this.data.perk.getInstances(type);
          if (!list.isEmpty()) {
-            for (PerkInstance perkInstance : (java.util.List<PerkInstance>)(list)) {
+            for (PerkInstance perkInstance : (java.lang.Iterable<PerkInstance>)(list)) {
                upgradePoint -= perkInstance.level() - 1;
             }
          }
@@ -328,7 +328,7 @@ public class ClientGunImageTooltip implements ClientTooltipComponent {
       for (Perk.Type type : Perk.Type.getEntries()) {
          List list = this.data.perk.getInstances(type);
          if (!list.isEmpty()) {
-            for (PerkInstance perkInstance : (java.util.List<PerkInstance>)(list)) {
+            for (PerkInstance perkInstance : (java.lang.Iterable<PerkInstance>)(list)) {
                if (++count <= 5) {
                   xOffset += 20;
                   Object var10000 = perkInstance.perk().getItem().get();
@@ -423,7 +423,7 @@ public class ClientGunImageTooltip implements ClientTooltipComponent {
          for (Perk.Type type : Perk.Type.getEntries()) {
             List list = this.data.perk.getInstances(type);
             if (!list.isEmpty()) {
-               for (PerkInstance perkInstance : (java.util.List<PerkInstance>)(list)) {
+               for (PerkInstance perkInstance : (java.lang.Iterable<PerkInstance>)(list)) {
                   String id = perkInstance.perk().getDescriptionId();
                   MutableComponent ammoDesComponent = Component.translatable("des.superbwarfare." + id).withStyle(ChatFormatting.GRAY);
                   width = Math.max(width, font.width((FormattedText)ammoDesComponent));

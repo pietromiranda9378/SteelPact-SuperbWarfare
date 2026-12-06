@@ -393,7 +393,7 @@ public final class AircraftTargetingPods {
             Intrinsics.checkNotNull(copy);
 
             for (JsonObject mount : var35.mounts(copy)) {
-               for (Entry var29 : (java.util.List<Entry>)(offeredx)) {
+               for (Entry var29 : (java.lang.Iterable<Entry>)(offeredx)) {
                   ResourceLocation id = (ResourceLocation)var29.getKey();
                   JsonObject store = (JsonObject)var29.getValue();
                   if (this.offeredOn(store, mount)) {

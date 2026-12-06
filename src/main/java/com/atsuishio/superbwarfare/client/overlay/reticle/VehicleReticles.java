@@ -286,7 +286,7 @@ public final class VehicleReticles {
             $i$f$filterTo = var29++;
             List weapons = (List)var26.next();
 
-            for (String weapon : (java.util.List<String>)(weapons)) {
+            for (String weapon : (java.lang.Iterable<String>)(weapons)) {
                if (state.resolve(vehicle.getId(), $i$f$filterTo, weapon) == null) {
                   problems.add(vehicle.getId() + " (" + vehicle.getType() + ") seat " + $i$f$filterTo + " weapon '" + weapon + "' has no reticle family");
                }

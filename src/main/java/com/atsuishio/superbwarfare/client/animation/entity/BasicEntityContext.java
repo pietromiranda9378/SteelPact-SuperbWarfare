@@ -37,7 +37,7 @@ public class BasicEntityContext<T extends Entity> {
       List ani = BedrockModelLoader.getAnimations(location);
       Intrinsics.checkNotNull(ani);
 
-      for (BedrockAnimation entry : (java.util.List<BedrockAnimation>)(ani)) {
+      for (BedrockAnimation entry : (java.lang.Iterable<BedrockAnimation>)(ani)) {
          this.animations.put(entry.getName(), entry);
       }
    }

@@ -121,7 +121,7 @@ public final class SoundTool {
       List players = serverLevel.getPlayers(_a0 -> SoundTool.playDistantSound$lambda$0(pos, radius, (ServerPlayer)_a0));
       NetworkTelemetry.recordSystemWork$default(NetworkTelemetry.INSTANCE, "fx.sound_fanout", players.size(), players.size(), 0, 0, 0L, 56, null);
 
-      for (ServerPlayer serverPlayer : (java.util.List<ServerPlayer>)(players)) {
+      for (ServerPlayer serverPlayer : (java.lang.Iterable<ServerPlayer>)(players)) {
          Intrinsics.checkNotNull(serverPlayer);
          Player var10000 = (Player)serverPlayer;
          ResourceLocation var10003 = soundEvent.getLocation();

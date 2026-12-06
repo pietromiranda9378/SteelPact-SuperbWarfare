@@ -270,7 +270,7 @@ public final class FarVehicleStore {
                      if (CollectionsKt.toSet((List)destination$iv$ivxx).size() == complete.size()) {
                         LinkedHashMap next = new LinkedHashMap();
 
-                        for (FarVehicleSnapshot snapshot : (java.util.List<FarVehicleSnapshot>)(complete)) {
+                        for (FarVehicleSnapshot snapshot : (java.lang.Iterable<FarVehicleSnapshot>)(complete)) {
                            FarVehicleSnapshot previous = null;
                            FarVehicleStore.Entry existingEntry = this.entries.get(snapshot.getId());
                            boolean discontinuity = existingEntry == null

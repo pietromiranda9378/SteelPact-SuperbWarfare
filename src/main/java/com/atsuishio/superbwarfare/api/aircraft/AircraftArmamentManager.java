@@ -429,7 +429,7 @@ public final class AircraftArmamentManager {
                   CompoundTag firedTag = state.getCompound("Fired");
                   CompoundTag paidTag = state.getCompound("Paid");
 
-                  for (String mountId : (java.util.List<String>)(toDrop)) {
+                  for (String mountId : (java.lang.Iterable<String>)(toDrop)) {
                      selTag.remove(mountId);
                      countsTag.remove(mountId);
                      firedTag.remove(mountId);
@@ -4080,7 +4080,7 @@ public final class AircraftArmamentManager {
             }
          }
 
-         for (String keyx : (java.util.List<String>)(turrets)) {
+         for (String keyx : (java.lang.Iterable<String>)(turrets)) {
             if (!nbt.contains(keyx)) {
                $i$f$associateByTo = 0;
                String var50 = "Choose a fit for " + ((JsonObject)MapsKt.getValue(available, keyx)).get("Name").getAsString() + ".";
@@ -5570,7 +5570,7 @@ public final class AircraftArmamentManager {
       var59.addProperty("LockTicks", 0);
       JsonObject var54 = var59;
 
-      for (Pair var65 : (java.util.List<Pair>)(activex)) {
+      for (Pair var65 : (java.lang.Iterable<Pair>)(activex)) {
          String weaponxx = (String)var65.component1();
          JsonObject storexx = (JsonObject)var65.component2();
          int itx = this.lockDriverSeat(vehicle, weaponxx);

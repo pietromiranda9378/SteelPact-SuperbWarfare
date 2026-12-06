@@ -417,7 +417,7 @@ public final class AircraftWheelSupportKernel {
                );
                if (target.getComplete() && target.getPoint() != null) {
                   label329:
-                  for (AircraftWheelSupportKernel.Contact main : (java.util.List<AircraftWheelSupportKernel.Contact>)(mains)) {
+                  for (AircraftWheelSupportKernel.Contact main : (java.lang.Iterable<AircraftWheelSupportKernel.Contact>)(mains)) {
                      Object anchor = null;
                      anchor = main.getWheel().getLocalSupport();
                      double delta = 0.0;

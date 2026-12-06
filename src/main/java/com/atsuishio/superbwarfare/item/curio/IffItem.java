@@ -109,7 +109,7 @@ public class IffItem extends Item implements ICurioItem {
                      List entities = SequencesKt.toList(SequencesKt.filter(CollectionsKt.asSequence(var11), _a0 -> IffItem.Companion.onIFFItemServerTick$lambda$0((Entity)_a0)));
                      List players = server.getPlayerList().getPlayers();
 
-                     for (ServerPlayer player : (java.util.List<ServerPlayer>)(players)) {
+                     for (ServerPlayer player : (java.lang.Iterable<ServerPlayer>)(players)) {
                         if (player.isAlive()) {
                            CuriosApi.getCuriosInventory((LivingEntity)player).ifPresent(_a0 -> IffItem.Companion.onIFFItemServerTick$lambda$5(entities, player, level, players, scanStarted, (ICuriosItemHandler)_a0));
                         }

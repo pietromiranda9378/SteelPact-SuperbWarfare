@@ -246,7 +246,7 @@ public final class HighRateAmmoHud {
          long total = 0L;
          boolean highRate = false;
 
-         for (String member : (java.util.List<String>)($members)) {
+         for (String member : (java.lang.Iterable<String>)($members)) {
             long rpm = vehicle$lambda$1$rate(names, $vehicle, $player, member);
             if (rpm > 1800L) {
                highRate = true;

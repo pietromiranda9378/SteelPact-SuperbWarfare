@@ -72,7 +72,7 @@ public final class HandsomeFrameOverlay extends CommonOverlay {
                Entity nearestEntity = SeekTool.seekLivingEntity((Entity)$this$render.getPlayer(), 32 + 8 * (level - 1), 30.0);
                Entity targetEntity = ClientEventHandler.lockedEntity;
 
-               for (Entity e : (java.util.List<Entity>)(allEntities)) {
+               for (Entity e : (java.lang.Iterable<Entity>)(allEntities)) {
                   Vec3 pos = new Vec3(
                      Mth.lerp($this$render.getPartialTick(), e.xo, e.getX()),
                      Mth.lerp($this$render.getPartialTick(), e.yo + e.getEyeHeight(), e.getEyeY()),

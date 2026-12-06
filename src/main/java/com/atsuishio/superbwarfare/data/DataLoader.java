@@ -358,7 +358,7 @@ public final class DataLoader {
 
          for (ServerPlayer playerx : player != null ? CollectionsKt.listOf(player) : event.getPlayerList().getPlayers()) {
             if (!server.isSingleplayerOwner(playerx.getGameProfile())) {
-               for (DataSyncMessage packet : (java.util.List<DataSyncMessage>)(packets)) {
+               for (DataSyncMessage packet : (java.lang.Iterable<DataSyncMessage>)(packets)) {
                   MinecraftUtil.sendPacket((Player)playerx, packet);
                }
             }

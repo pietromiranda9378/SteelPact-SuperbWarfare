@@ -103,7 +103,7 @@ public final class VehicleSettings {
                var8 = new VehicleSettings.Status.Ready(store);
             }
          } else {
-            for (VehicleSettings.ObsoleteFile old : (java.util.List<VehicleSettings.ObsoleteFile>)(obsoletex)) {
+            for (VehicleSettings.ObsoleteFile old : (java.lang.Iterable<VehicleSettings.ObsoleteFile>)(obsoletex)) {
                Mod.LOGGER
                   .error(
                      "Vehicle Settings: found the old file config/{}: {} Vehicle sound levels are NOT applied until it is discarded in Options > Vehicle Settings.",

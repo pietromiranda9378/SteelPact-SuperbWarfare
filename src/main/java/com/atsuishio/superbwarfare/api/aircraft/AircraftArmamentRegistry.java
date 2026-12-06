@@ -2303,7 +2303,7 @@ public final class AircraftArmamentRegistry {
                                  throw new IllegalArgumentException(var487.toString());
                               }
 
-                              for (String name : (java.util.List<String>)(names)) {
+                              for (String name : (java.lang.Iterable<String>)(names)) {
                                  int var495 = name.length();
                                  if (1 <= var495 ? var495 >= 129 : true) {
                                     String var506 = "Failed requirement.";

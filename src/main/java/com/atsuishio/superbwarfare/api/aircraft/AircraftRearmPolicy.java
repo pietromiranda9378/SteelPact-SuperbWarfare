@@ -426,7 +426,7 @@ public final class AircraftRearmPolicy {
       } else {
          LinkedHashMap totalRequired = new LinkedHashMap();
 
-         for (AircraftRearmPolicy.DemandLine line : (java.util.List<AircraftRearmPolicy.DemandLine>)(activeLines)) {
+         for (AircraftRearmPolicy.DemandLine line : (java.lang.Iterable<AircraftRearmPolicy.DemandLine>)(activeLines)) {
             String var10000 = line.getAmmoItemId();
             if (var10000 != null) {
                String item = var10000;
@@ -474,7 +474,7 @@ public final class AircraftRearmPolicy {
          LinkedHashMap consume = new LinkedHashMap();
          boolean anyProgress = false;
 
-         for (AircraftRearmPolicy.DemandLine linex : (java.util.List<AircraftRearmPolicy.DemandLine>)(activeLines)) {
+         for (AircraftRearmPolicy.DemandLine linex : (java.lang.Iterable<AircraftRearmPolicy.DemandLine>)(activeLines)) {
             String item = linex.getAmmoItemId();
             if (item != null && linex.getItemsNeeded() != 0) {
                int freeUnits = Math.min(linex.getUnitsMissing(), RangesKt.coerceAtLeast(linex.getFreeVirtualUnits(), 0));

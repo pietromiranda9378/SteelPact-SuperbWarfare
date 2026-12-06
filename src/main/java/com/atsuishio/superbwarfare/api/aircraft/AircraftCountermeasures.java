@@ -576,7 +576,7 @@ public final class AircraftCountermeasures {
       int incomingFlags = 0;
       JsonArray rwrEntries = new JsonArray();
 
-      for (CompoundTag tag : (java.util.List<CompoundTag>)(rawThreats)) {
+      for (CompoundTag tag : (java.lang.Iterable<CompoundTag>)(rawThreats)) {
          String kind = tag.getString("Kind");
          String mode = tag.getString("Mode");
          boolean pitbull = tag.getBoolean("ActivePitbull");

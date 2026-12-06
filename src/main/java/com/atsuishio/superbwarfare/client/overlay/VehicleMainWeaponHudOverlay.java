@@ -299,7 +299,7 @@ public final class VehicleMainWeaponHudOverlay extends CommonOverlay {
                      List var10000 = entities;
                      Intrinsics.checkNotNull(entities);
 
-                     for (Entity e : (java.util.List<Entity>)(var10000)) {
+                     for (Entity e : (java.lang.Iterable<Entity>)(var10000)) {
                         if (!e.getType().is(ModTags.EntityTypes.DECOY)) {
                            Vec3 pos3 = VectorTool.lerpGetEntityBoundingBoxCenter(e, $this$render.getPartialTick());
                            Entity decoy = TraceTool.findLookDecoy(

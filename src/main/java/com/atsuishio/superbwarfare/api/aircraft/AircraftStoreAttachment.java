@@ -1005,8 +1005,8 @@ public final class AircraftStoreAttachment {
 
          Set allowed = CollectionsKt.toSet((List)destination$iv$iv);
 
-         for (List list : (java.util.List<List>)(lists)) {
-            for (AircraftStoreAttachment.Station station : (java.util.List<AircraftStoreAttachment.Station>)(list)) {
+         for (List list : (java.lang.Iterable<List>)(lists)) {
+            for (AircraftStoreAttachment.Station station : (java.lang.Iterable<AircraftStoreAttachment.Station>)(list)) {
                Set var55 = station.getStores();
                if (var55 == null) {
                   var55 = SetsKt.emptySet();

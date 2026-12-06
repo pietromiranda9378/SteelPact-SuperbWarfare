@@ -546,7 +546,7 @@ public final class CockpitGauges {
       Intrinsics.checkNotNullParameter(g, "g");
       GaugePainter.Style style = INSTANCE.styleOf($vehicle);
 
-      for (GaugePainter.Kind kind : (java.util.List<GaugePainter.Kind>)($kinds)) {
+      for (GaugePainter.Kind kind : (java.lang.Iterable<GaugePainter.Kind>)($kinds)) {
          CockpitGauges this_$iv = INSTANCE;
          int index$iv = INSTANCE.liveCell(kind);
          int $i$f$cell = 0;

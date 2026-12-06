@@ -162,7 +162,7 @@ public final class JavelinHudOverlay extends CommonOverlay {
                   .buildSeekWeapon(data.get(GunProp.CAN_GUIDED_BY_RADAR));
                Entity nearestEntity = ClientEventHandler.nearestEntity;
                if (ClientEventHandler.guideType == 0) {
-                  for (Entity e : (java.util.List<Entity>)(entities)) {
+                  for (Entity e : (java.lang.Iterable<Entity>)(entities)) {
                      Intrinsics.checkNotNull(e);
                      Vec3 pos = VectorTool.lerpGetEntityBoundingBoxCenter(e, $this$render.getPartialTick());
                      Vec3 point = VectorToolKt.worldToScreen(pos);

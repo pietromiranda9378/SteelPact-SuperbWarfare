@@ -355,7 +355,7 @@ public final class ClientRamWarning {
 
                         Path targetx = root.resolve("natives-" + copied.size());
 
-                        for (Path file : (java.util.List<Path>)(var49)) {
+                        for (Path file : (java.lang.Iterable<Path>)(var49)) {
                            if (++count > 256) {
                               int $i$a$_check_ClientRamWarning$preserveNatives$paths$1$4 = 0;
                               String var60 = "Native library set is too large";
