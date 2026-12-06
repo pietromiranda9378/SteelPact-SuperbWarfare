@@ -4,7 +4,30 @@
 
 ## Introdução
 
-Edição **SPVP (SteelPactVehiclesPack)** baseada no mod militar **SuperbWarfare** para Minecraft Forge 1.20.1, com código-fonte aberto, melhorias de compatibilidade e suporte completo ao pacote de veículos e armamentos do SteelPact.
+O **SteelPact-SuperbWarfare** é o fork oficial do **SPVP (SteelPactVehiclesPack)** baseado no mod militar **SuperbWarfare** para Minecraft Forge 1.20.1, com foco em combate veicular avançado, aviônica moderna, balística de longa distância e compatibilidade aprimorada.
+
+## Diferenças em relação ao SuperbWarfare padrão
+
+Esta fork adiciona e expande diversos sistemas sobre o SuperbWarfare `0.8.9-1.20`:
+
+- **Mira estilo War Thunder e Controle de Tiro (FCS):**
+  - Mira por mouse (*Mouse Aim*) para aeronaves de asa fixa (`FixedWingMouseAimController`) e câmera de cockpit dedicada (`FixedWingCockpitCamera`);
+  - Sistema de mira desacoplada com indicador de *lead*, zero geométrico por telêmetro laser e alinhamento independente da torre (`VehicleAimController`, `VehicleAimLead`, `VehicleGeometricZeroDistanceTransport`);
+  - **CCIP** (ponto de impacto calculado continuamente) para bombas e armamentos de ataque ao solo (`VehicleCcipPresentation`, `AircraftBombTargeting`).
+- **Sistema de Cintos de Munição (*Belt System*):**
+  - Configuração e seleção de cintos de munição por veículo diretamente em interface própria (`VehicleBeltScreen`, `ProjectileBelt`), com suporte a projéteis traçantes e recarga por depleção (`DepletionReload`).
+- **Armamentos, Pilões e Contramedidas Aéreas:**
+  - Tela de loadout para gerenciamento de pilões, casulos (*pods*) de armas e ECM (`AircraftLoadoutScreen`, `AircraftPylonRacks`, `AircraftEcmPods`, `StoresDisplayPainter`);
+  - Sistema cinemático de contramedidas (**Flares** e **Chaff**) com modos *Single*, *Salvo*, *Periodic Auto* e *Mixed*, integrado a RWR/MAW (`AircraftCountermeasures`);
+  - Lançadores dedicados para mísseis ar-ar/ar-superfície, mísseis de cruzeiro e baterias SAM terrestres (`AircraftMissileLauncher`, `AircraftCruiseLauncher`, `GroundSamLauncher`);
+  - Mostradores de cockpit em tempo real (`CockpitGauges`, `CockpitHudPainter`) e retículas configuráveis por veículo (`VehicleReticles`).
+- **Terreno Distante (*Far Terrain*) e Balística de Longo Alcance:**
+  - Renderização de malhas de terreno à distância (`FarTerrainMeshes`) e simulação/reprodução suavizada de projéteis de longo alcance (`RoundManager`, `FlightRoundReplay`, `FarProjectilePlayback`);
+  - Desmembramento e física de destroços de aeronaves (`AircraftWreckBreakup`, `AircraftDebrisMotion`) e colisões em convés (`DeckCollisions`).
+- **Áudio Espacial, Efeitos Visuais e Estabilidade:**
+  - Áudio dinâmico para veículos distantes, loops de disparo contínuo e compatibilidade de barreira sônica (`DistantVehicleAudio`, `VehicleAudioController`, `VehicleGunAudioService`, `SoundBarrierCompat`);
+  - Shaders e iluminação dinâmica para explosões e pós-combustores (`BlastShaders`, `BlastEffects`, `FxLights`);
+  - Compatibilidade automática com **Radium / Lithium** (`MixinPlugin`) e aviso inicial de 8 GB mínimos de RAM desativado por padrão (`RamWarningPolicy`).
 
 ## Guia de Instalação
 
@@ -12,13 +35,11 @@ Edição **SPVP (SteelPactVehiclesPack)** baseada no mod militar **SuperbWarfare
 2. Instale o **Minecraft Forge 47.2.0** ou superior;
 3. Instale o mod **Curios API 5.4.2-1.20.1** ou superior;
 4. Instale o mod **GeckoLib 4.4.6-1.20.1** ou superior;
-5. Coloque o arquivo `.jar` do mod (e o núcleo do **SPVP** correspondente) na pasta `mods`.
+5. Coloque o arquivo `.jar` deste mod (junto com o núcleo do **SPVP**) na pasta `mods`.
 
-## Integrações e Melhorias do SPVP
+## Integrações
 
-- **Cloth Config (opcional):** instale a versão **11.1.106-1.20.1** ou superior para ajustar configurações dentro do jogo;
-- **Compatibilidade com Radium / Lithium:** desativação automática dos mixins conflitantes de rastreamento de entidades quando Radium ou Lithium estão presentes;
-- **Aviso de memória RAM:** o alerta inicial de 8 GB mínimos de RAM vem desativado por padrão (`hide_low_memory_warning=true`).
+- **Cloth Config (opcional):** instale a versão **11.1.106-1.20.1** ou superior para ajustar configurações dentro do jogo.
 
 ## Compilação a partir do Código-Fonte
 
