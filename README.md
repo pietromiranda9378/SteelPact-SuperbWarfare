@@ -1,44 +1,44 @@
-# SuperbWarfare / 卓越前线
+# SteelPact-SuperbWarfare — SPVP (SteelPactVehiclesPack)
 
-**[中文](./README.md)** | [English](./README-en.md)
+**[Português](./README.md)** | [English](./README-en.md)
 
-## 介绍
+## Introdução
 
-“卓越”的武装主题 Minecraft Mod。
+Edição **SPVP (SteelPactVehiclesPack)** baseada no mod militar **SuperbWarfare** para Minecraft Forge 1.20.1, com código-fonte aberto, melhorias de compatibilidade e suporte completo ao pacote de veículos e armamentos do SteelPact.
 
-## 安装教程
+## Guia de Instalação
 
-1.  确保使用的Minecraft版本为 1.20.1；
-2.  确保你为Minecraft安装了 47.2.0 及以上版本的 Forge；
-3.  确保安装了 5.4.2-1.20.1 版本及以上的 Curios Api 模组；
-4.  确保安装了 4.4.6-1.20.1 版本及以上的 Geckolib 模组；(0.8.0前要求4.4.4)
-5.  将模组jar文件放进mods文件夹。
+1. Certifique-se de estar usando o **Minecraft 1.20.1**;
+2. Instale o **Minecraft Forge 47.2.0** ou superior;
+3. Instale o mod **Curios API 5.4.2-1.20.1** ou superior;
+4. Instale o mod **GeckoLib 4.4.6-1.20.1** ou superior;
+5. Coloque o arquivo `.jar` do mod (e o núcleo do **SPVP** correspondente) na pasta `mods`.
 
-## 游玩教程
+## Integrações e Melhorias do SPVP
 
-[查看本视频](https://www.bilibili.com/video/BV1RPfaYiELB/)
+- **Cloth Config (opcional):** instale a versão **11.1.106-1.20.1** ou superior para ajustar configurações dentro do jogo;
+- **Compatibilidade com Radium / Lithium:** desativação automática dos mixins conflitantes de rastreamento de entidades quando Radium ou Lithium estão presentes;
+- **Aviso de memória RAM:** o alerta inicial de 8 GB mínimos de RAM vem desativado por padrão (`hide_low_memory_warning=true`).
 
-## 联动
+## Compilação a partir do Código-Fonte
 
-安装 11.1.106-1.20.1 版本及以上的 Cloth Config 模组，即可在游戏内调整配置。
+Requer **JDK 17**:
 
-## 协议
+```powershell
+.\gradlew.bat compileKotlin compileJava jar reobfJar
+```
 
-本模组的代码部分使用 GPL-3.0 协议进行开源。
+O arquivo `.jar` final será gerado em `build/libs/`.
 
-模型、贴图等资源，除特殊标注外的，均归制作组所有，禁止在未获得制作组授权的情况下使用。
+## Licença
 
-## 相关链接
+- A parte de **código** deste mod é open-source sob a licença **GPL-3.0**.
+- Modelos, texturas e demais recursos pertencem aos respectivos autores originais (SuperbWarfare / SteelPactVehiclesPack).
 
-QQ群: 460300219
+## Links
 
-[CurseForge](https://www.curseforge.com/minecraft/mc-mods/superb-warfare)
-
-[Modrinth](https://modrinth.com/mod/superb-warfare)
-
-[Github](https://github.com/Mercurows/SuperbWarfare)
-
-[Gitee](https://gitee.com/atsuishio/SuperbWarfare)
-
-
-[Discord](https://discord.gg/g7RVnHFDh9)
+- [Repositório SteelPact-SuperbWarfare (GitHub)](https://github.com/pietromiranda9378/SteelPact-SuperbWarfare)
+- [SuperbWarfare Original (GitHub)](https://github.com/Mercurows/SuperbWarfare)
+- [CurseForge (SuperbWarfare)](https://www.curseforge.com/minecraft/mc-mods/superb-warfare)
+- [Modrinth (SuperbWarfare)](https://modrinth.com/mod/superb-warfare)
+- [Discord (SuperbWarfare)](https://discord.gg/g7RVnHFDh9)
