@@ -87,7 +87,7 @@ public abstract class EntityKineticBulletMixin extends Projectile implements Pro
    }
 
    @Redirect(
-      method = {"tick()V", "tick()V"},
+      method = {"m_8119_()V", "tick()V"},
       at = @At(value = "FIELD", target = "Lcom/tacz/guns/entity/EntityKineticBullet;life:I"),
       remap = false,
       require = 1,
