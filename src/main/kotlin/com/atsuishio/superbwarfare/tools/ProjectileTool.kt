@@ -1,8 +1,11 @@
 package com.atsuishio.superbwarfare.tools
 
+import com.atsuishio.superbwarfare.api.projectile.ProjectileProfiles
 import com.atsuishio.superbwarfare.config.server.ExplosionConfig
 import com.atsuishio.superbwarfare.init.ModDamageTypes
 import com.atsuishio.superbwarfare.tools.ProjectileTool.causeCustomExplode
+import com.atsuishio.superbwarfare.tools.blast.ProjectileExplosionEffects
+import com.atsuishio.superbwarfare.tools.blast.TntBlast
 import net.minecraft.server.level.ServerLevel
 import net.minecraft.world.damagesource.DamageSource
 import net.minecraft.world.entity.Entity
@@ -63,16 +66,23 @@ object ProjectileTool {
             .explode()
 
         val pos = projectile.position().add(projectile.deltaMovement.scale(0.5))
-
-        if (projectile.level() is ServerLevel) {
-            projectile.level().explode(
-                source?.entity,
-                pos.x,
-                pos.y,
-                pos.z,
-                0.5f * radius,
-                if (ExplosionConfig.EXPLOSION_DESTROY.get()) Level.ExplosionInteraction.BLOCK else Level.ExplosionInteraction.NONE
-            )
+        val level = projectile.level()
+        if (level is ServerLevel && !TntBlast.active(projectile)) {
+            ProjectileExplosionEffects.scoped(level, projectile) {
+                QuietExplosion.explode(
+                    level,
+                    source?.entity,
+                    pos.x,
+                    pos.y,
+                    pos.z,
+                    0.5f * radius,
+                    if (ExplosionConfig.explosionsBreakBlocks() && !ProjectileProfiles.suppressesVehicleBlockDamage(projectile)) {
+                        Level.ExplosionInteraction.BLOCK
+                    } else {
+                        Level.ExplosionInteraction.NONE
+                    }
+                )
+            }
         }
 
         projectile.discard()

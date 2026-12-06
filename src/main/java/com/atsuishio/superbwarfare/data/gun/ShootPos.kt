@@ -26,6 +26,14 @@ class ShootPos {
     @SerialName("Directions")
     var directions: java.util.ArrayList<StringOrVec3> = arrayListOf(StringOrVec3("Default"))
 
+    @SerializedName("MuzzleAttachments")
+    @SerialName("MuzzleAttachments")
+    var muzzleAttachments: java.util.ArrayList<String> = arrayListOf()
+
+    @SerializedName("MuzzleDirectionAttachments")
+    @SerialName("MuzzleDirectionAttachments")
+    var muzzleDirectionAttachments: java.util.ArrayList<String> = arrayListOf()
+
     @SerializedName("ShootPositionForHud")
     @SerialName("ShootPositionForHud")
     var shootPositionForHud: SerializedVec3? = null
@@ -33,6 +41,14 @@ class ShootPos {
     @SerializedName("ShootDirectionForHud")
     @SerialName("ShootDirectionForHud")
     var shootDirectionForHud: StringOrVec3? = null
+
+    @SerializedName("HudOriginAttachment")
+    @SerialName("HudOriginAttachment")
+    var hudOriginAttachment: String? = null
+
+    @SerializedName("HudDirectionAttachment")
+    @SerialName("HudDirectionAttachment")
+    var hudDirectionAttachment: String? = null
 
     @SerializedName("BoundUpWithAmmoAmount")
     @SerialName("BoundUpWithAmmoAmount")
@@ -43,7 +59,31 @@ class ShootPos {
     @SerialName("ViewPosition")
     var viewPosition: SerializedVec3? = null
 
+    @SerializedName("ViewAttachment")
+    @SerialName("ViewAttachment")
+    var viewAttachment: String? = null
+
     @SerializedName("ViewDirection")
     @SerialName("ViewDirection")
     var viewDirection: StringOrVec3? = null
+
+    @SerializedName("ViewDirectionAttachment")
+    @SerialName("ViewDirectionAttachment")
+    var viewDirectionAttachment: String? = null
+
+    @SerializedName("SeekAttachment")
+    @SerialName("SeekAttachment")
+    var seekAttachment: String? = null
+
+    @SerializedName("SeekDirectionAttachment")
+    @SerialName("SeekDirectionAttachment")
+    var seekDirectionAttachment: String? = null
+
+    @SerializedName("EffectAttachments")
+    @SerialName("EffectAttachments")
+    var effectAttachments: java.util.ArrayList<String> = arrayListOf()
+
+    @SerializedName("EffectDirectionAttachments")
+    @SerialName("EffectDirectionAttachments")
+    var effectDirectionAttachments: java.util.ArrayList<String> = arrayListOf()
 }

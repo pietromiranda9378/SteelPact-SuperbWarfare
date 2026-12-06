@@ -1,0 +1,199 @@
+package com.atsuishio.superbwarfare.client.renderer.item;
+
+import com.atsuishio.superbwarfare.client.animation.AnimationHelper;
+import com.atsuishio.superbwarfare.client.model.item.LungeMineModel;
+import com.atsuishio.superbwarfare.item.LungeMine;
+import com.atsuishio.superbwarfare.tools.MinecraftUtil;
+import com.mojang.blaze3d.vertex.PoseStack;
+import com.mojang.blaze3d.vertex.VertexConsumer;
+import kotlin.jvm.internal.Intrinsics;
+import net.minecraft.client.player.LocalPlayer;
+import net.minecraft.client.renderer.MultiBufferSource;
+import net.minecraft.client.renderer.RenderType;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemDisplayContext;
+import net.minecraft.world.item.ItemStack;
+import org.jetbrains.annotations.NotNull;
+import org.jetbrains.annotations.Nullable;
+import software.bernie.geckolib.cache.object.BakedGeoModel;
+import software.bernie.geckolib.cache.object.GeoBone;
+import software.bernie.geckolib.core.animatable.GeoAnimatable;
+import software.bernie.geckolib.renderer.GeoItemRenderer;
+
+public class LungeMineRenderer extends GeoItemRenderer<LungeMine> {
+   private boolean renderArms;
+   @Nullable
+   private MultiBufferSource currentBuffer;
+   @Nullable
+   private RenderType renderType;
+   @Nullable
+   private ItemDisplayContext transformType;
+   @Nullable
+   private LungeMine animatable;
+
+   public LungeMineRenderer() {
+      super(new LungeMineModel());
+   }
+
+   @NotNull
+   public RenderType getRenderType(
+      @Nullable LungeMine animatable, @Nullable ResourceLocation texture, @Nullable MultiBufferSource bufferSource, float partialTick
+   ) {
+      RenderType var10000 = RenderType.entityTranslucent(this.getTextureLocation(animatable));
+      Intrinsics.checkNotNullExpressionValue(var10000, "entityTranslucent(...)");
+      return var10000;
+   }
+
+   protected final boolean getRenderArms() {
+      return this.renderArms;
+   }
+
+   protected final void setRenderArms(boolean var1) {
+      this.renderArms = var1;
+   }
+
+   @Nullable
+   protected final MultiBufferSource getCurrentBuffer() {
+      return this.currentBuffer;
+   }
+
+   protected final void setCurrentBuffer(@Nullable MultiBufferSource var1) {
+      this.currentBuffer = var1;
+   }
+
+   @Nullable
+   protected final RenderType getRenderType() {
+      return this.renderType;
+   }
+
+   protected final void setRenderType(@Nullable RenderType var1) {
+      this.renderType = var1;
+   }
+
+   @Nullable
+   public final ItemDisplayContext getTransformType() {
+      return this.transformType;
+   }
+
+   public final void setTransformType(@Nullable ItemDisplayContext var1) {
+      this.transformType = var1;
+   }
+
+   @Nullable
+   public LungeMine getAnimatable() {
+      return this.animatable;
+   }
+
+   protected final void setAnimatable(@Nullable LungeMine var1) {
+      this.animatable = var1;
+   }
+
+   @Override
+   public void renderByItem(
+      @NotNull ItemStack stack,
+      @NotNull ItemDisplayContext transformType,
+      @NotNull PoseStack matrixStack,
+      @NotNull MultiBufferSource bufferIn,
+      int combinedLightIn,
+      int packedOverlay
+   ) {
+      Intrinsics.checkNotNullParameter(stack, "stack");
+      Intrinsics.checkNotNullParameter(transformType, "transformType");
+      Intrinsics.checkNotNullParameter(matrixStack, "matrixStack");
+      Intrinsics.checkNotNullParameter(bufferIn, "bufferIn");
+      this.transformType = transformType;
+      if (this.animatable != null) {
+         LungeMine var10000 = this.animatable;
+         Intrinsics.checkNotNull(this.animatable);
+         var10000.getTransformType(transformType);
+      }
+
+      super.renderByItem(stack, transformType, matrixStack, bufferIn, combinedLightIn, packedOverlay);
+   }
+
+   public void actuallyRender(
+      @Nullable PoseStack matrixStackIn,
+      @Nullable LungeMine animatable,
+      @Nullable BakedGeoModel model,
+      @Nullable RenderType type,
+      @Nullable MultiBufferSource renderTypeBuffer,
+      @Nullable VertexConsumer vertexBuilder,
+      boolean isRenderer,
+      float partialTicks,
+      int packedLightIn,
+      int packedOverlayIn,
+      float red,
+      float green,
+      float blue,
+      float alpha
+   ) {
+      this.currentBuffer = renderTypeBuffer;
+      this.renderType = type;
+      this.animatable = animatable;
+      super.actuallyRender(
+         matrixStackIn,
+         animatable,
+         model,
+         type,
+         renderTypeBuffer,
+         vertexBuilder,
+         isRenderer,
+         partialTicks,
+         packedLightIn,
+         packedOverlayIn,
+         red,
+         green,
+         blue,
+         alpha
+      );
+      if (this.renderArms) {
+         this.renderArms = false;
+      }
+   }
+
+   public void renderRecursively(
+      @Nullable PoseStack stack,
+      @Nullable LungeMine animatable,
+      @NotNull GeoBone bone,
+      @Nullable RenderType type,
+      @Nullable MultiBufferSource buffer,
+      @Nullable VertexConsumer bufferIn,
+      boolean isReRender,
+      float partialTick,
+      int packedLightIn,
+      int packedOverlayIn,
+      float red,
+      float green,
+      float blue,
+      float alpha
+   ) {
+      Intrinsics.checkNotNullParameter(bone, "bone");
+      String name = bone.getName();
+      boolean renderingArms = false;
+      if (!Intrinsics.areEqual(name, "Lefthand") && !Intrinsics.areEqual(name, "Righthand")) {
+         bone.setHidden(false);
+      } else {
+         bone.setHidden(true);
+         renderingArms = true;
+      }
+
+      LocalPlayer var10000 = MinecraftUtil.getLocalPlayer();
+      if (var10000 != null) {
+         LocalPlayer player = var10000;
+         ItemDisplayContext var18 = this.transformType;
+         Intrinsics.checkNotNull(this.transformType);
+         if (var18.firstPerson() && renderingArms) {
+            AnimationHelper.renderArms(player, super.renderPerspective, stack, name, bone, buffer, type, packedLightIn, false);
+         }
+
+         super.renderRecursively(
+            stack, animatable, bone, type, buffer, bufferIn, isReRender, partialTick, packedLightIn, packedOverlayIn, red, green, blue, alpha
+         );
+      }
+   }
+
+
+
+
+}

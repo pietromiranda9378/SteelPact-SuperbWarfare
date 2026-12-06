@@ -15,7 +15,6 @@ object CompatHolder {
     const val CLOTH_CONFIG: String = "cloth_config"
     const val COLD_SWEAT: String = "cold_sweat"
     const val REALCAMERA: String = "realcamera"
-    const val NET_MUSIC: String = "netmusic"
 
     @SubscribeEvent
     fun onInterModEnqueue(event: InterModEnqueueEvent) {

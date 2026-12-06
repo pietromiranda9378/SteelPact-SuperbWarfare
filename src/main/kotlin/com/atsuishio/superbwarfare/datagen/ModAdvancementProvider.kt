@@ -1,6 +1,5 @@
 package com.atsuishio.superbwarfare.datagen
 
-import com.atsuishio.superbwarfare.Mod.Companion.loc
 import com.atsuishio.superbwarfare.advancement.criteria.OttoSprintTrigger
 import com.atsuishio.superbwarfare.advancement.criteria.RPGMeleeExplosionTrigger
 import com.atsuishio.superbwarfare.init.ModItems
@@ -24,7 +23,6 @@ class ModAdvancementProvider(private val packOutput: PackOutput, private val exi
         val mainRoot = advancement("root") {
             it.icon(ModItems.TASER.get()).type(ModAdvancement.Type.SILENT)
                 .awardedForFree()
-                .rewardLootTable(loc("grant_manual"))
         }
         val bestFriend = advancement("best_friend") {
             it.icon(ModItems.CLAYMORE_MINE.get())

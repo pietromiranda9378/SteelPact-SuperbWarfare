@@ -22,6 +22,8 @@ import net.minecraftforge.common.util.LazyOptional
 import net.minecraftforge.energy.IEnergyStorage
 
 open class VehicleGun : GunItem(Properties()) {
+    override fun getDefaultData(data: GunData): DefaultGunData = defaultDataFor(data.id)
+
     override fun modifyProperty(modifier: PMC<GunData, DefaultGunData>) {
         if (modifier[GunProp.AUTO_RELOAD] == null) {
             modifier[GunProp.AUTO_RELOAD] = true
@@ -37,16 +39,20 @@ open class VehicleGun : GunItem(Properties()) {
 
     override fun enableShootTimer() = true
 
+    override fun isOpenBolt(data: GunData): Boolean = data.get(GunProp.BELT_FED)
+
     override fun canShoot(data: GunData, shooter: Entity?): Boolean {
         if (shooter !is VehicleEntity) return false
+        if (!shooter.isVehicleActionFireAllowed()) return false
 
         return data.get(GunProp.PROJECTILE_AMOUNT) > 0
-                && !data.overHeat.get()
-                && data.get(GunProp.HEAT_PER_SHOOT) <= (100 + data.get(GunProp.HEAT_PER_SHOOT) - data.heat.get())
+                && (!data.get(GunProp.OVERHEAT_ENABLED)
+                || shooter.isTankMountedHeavyMachineGun(data)
+                || (!data.overHeat.get() && data.get(GunProp.HEAT_PER_SHOOT) <= (100 + data.get(GunProp.HEAT_PER_SHOOT) - data.heat.get())))
                 && !data.reloading()
                 && !data.charging()
                 && !data.bolt.needed.get()
-                && shooter.getAmmo(data) >= data.get(GunProp.AMMO_COST_PER_SHOOT)
+                && data.currentAvailableAmmo(shooter.getAmmoSupplier()) >= data.get(GunProp.AMMO_COST_PER_SHOOT)
     }
 
     override fun getEnergyProvider(data: GunData, ammoSupplier: Entity?): LazyOptional<IEnergyStorage> {
@@ -101,5 +107,15 @@ open class VehicleGun : GunItem(Properties()) {
     }
 
     override fun playFireSounds(data: GunData, shooter: Entity?, zoom: Boolean) {
+    }
+
+    override fun nativeFireSoundOwnsListener(data: GunData, shooter: Entity?): Boolean = false
+
+    companion object {
+        private val CARRIER_ITEM = "superbwarfare:vehicle_gun"
+
+        @JvmStatic
+        fun defaultDataFor(id: String): DefaultGunData =
+            if (id == CARRIER_ITEM) DefaultGunData() else GunData.getDefault(id)
     }
 }

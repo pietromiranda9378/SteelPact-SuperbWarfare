@@ -110,8 +110,6 @@ class ModBlockTagProvider(
                 BlockTags.SIGNS, BlockTags.LOGS, BlockTags.PLANKS, BlockTags.SAPLINGS
             )
             .add(Blocks.LANTERN, Blocks.SOUL_LANTERN, Blocks.CHAIN)
-        this.tag(ModTags.Blocks.AUTO_LANDING)
-            .add(ModBlocks.CHARGING_STATION.get(), ModBlocks.CREATIVE_CHARGING_STATION.get())
         this.tag(ModTags.Blocks.VEHICLE_PASS_THROUGH)
             .addTag(BlockTags.SWORD_EFFICIENT)
 

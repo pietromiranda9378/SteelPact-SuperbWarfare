@@ -97,6 +97,9 @@ public class DroneAttachmentData implements IDBasedData<DroneAttachmentData> {
     @SerializedName("ExplosionRadius")
     public float explosionRadius = 0;
 
+    @SerializedName("TntEquivalentKg")
+    public float tntEquivalentKg = 0;
+
     // display settings
 
     @SerializedName("Scale")

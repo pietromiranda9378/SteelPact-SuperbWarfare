@@ -9,8 +9,8 @@ import net.minecraft.util.Mth;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.state.BlockBehaviour.BlockStateBase;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.block.state.BlockBehaviour.BlockStateBase;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.EntityCollisionContext;
 import net.minecraft.world.phys.shapes.Shapes;
@@ -23,27 +23,34 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
 @Mixin(BlockStateBase.class)
 public abstract class BlockStateMixin {
+   @Shadow
+   public abstract Block getBlock();
 
-	@Shadow public abstract Block getBlock();
+   @Shadow
+   protected abstract BlockState asState();
 
-	@Shadow protected abstract BlockState asState();
+   @Inject(
+      at = @At("HEAD"),
+      method = "getCollisionShape(Lnet/minecraft/world/level/BlockGetter;Lnet/minecraft/core/BlockPos;Lnet/minecraft/world/phys/shapes/CollisionContext;)Lnet/minecraft/world/phys/shapes/VoxelShape;",
+      cancellable = true
+   )
+   private void getCollisionShape(BlockGetter worldIn, BlockPos pos, CollisionContext context, CallbackInfoReturnable<VoxelShape> ci) {
+      Entity entity = null;
+      if (context instanceof EntityCollisionContext) {
+         entity = ((EntityCollisionContext)context).getEntity();
+      }
 
-	@Inject(at = @At("HEAD"), method = "getCollisionShape(Lnet/minecraft/world/level/BlockGetter;Lnet/minecraft/core/BlockPos;Lnet/minecraft/world/phys/shapes/CollisionContext;)Lnet/minecraft/world/phys/shapes/VoxelShape;", cancellable = true)
-	private void getCollisionShape(BlockGetter worldIn, BlockPos pos, CollisionContext context, CallbackInfoReturnable<VoxelShape> ci) {
-		Entity entity = null;
-		if (context instanceof EntityCollisionContext) {
-			entity = ((EntityCollisionContext) context).getEntity();
-		}
-		if (entity instanceof VehicleEntity vehicle) {
-			BlockState state = vehicle.level().getBlockState(pos);
+      if (entity instanceof VehicleEntity vehicle) {
+         BlockState state = worldIn.getBlockState(pos);
+         if (state.is(ModTags.Blocks.VEHICLE_PASS_THROUGH) && !state.is(BlockTags.MINEABLE_WITH_AXE)) {
+            ci.setReturnValue(Shapes.empty());
+         }
 
-			if (state.is(ModTags.Blocks.VEHICLE_PASS_THROUGH) && !state.is(BlockTags.MINEABLE_WITH_AXE)) {
-				ci.setReturnValue(Shapes.empty());
-			}
-
-			if (state.is(ModBlocks.DRAGON_TEETH.get())) {
-				ci.setReturnValue(this.getBlock().getCollisionShape(this.asState(), worldIn, pos, context).move(0, Mth.clamp(vehicle.getBbHeight() - 0.25, 0, 1), 0));
-			}
-		}
-	}
+         if (state.is((Block)ModBlocks.DRAGON_TEETH.get())) {
+            ci.setReturnValue(
+               this.getBlock().getCollisionShape(this.asState(), worldIn, pos, context).move(0.0, Mth.clamp(vehicle.getBbHeight() - 0.25, 0.0, 1.0), 0.0)
+            );
+         }
+      }
+   }
 }

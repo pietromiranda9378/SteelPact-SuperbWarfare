@@ -6,6 +6,7 @@ import com.atsuishio.superbwarfare.perk.PerkInstance
 import com.atsuishio.superbwarfare.tools.CustomExplosion
 import com.atsuishio.superbwarfare.tools.DamageTypeTool
 import com.atsuishio.superbwarfare.tools.ParticleTool
+import com.atsuishio.superbwarfare.tools.blast.TntBlast
 import net.minecraft.world.damagesource.DamageSource
 import net.minecraft.world.entity.Entity
 import net.minecraft.world.entity.player.Player
@@ -28,14 +29,15 @@ object Firefly : Perk("firefly", Type.DAMAGE) {
                     return
                 } ?: return
 
-        CustomExplosion.Builder(target)
+        CustomExplosion.Builder(attacker)
             .damage(6 + instance.level * 2f)
             .radius(2 + instance.level * 0.5f)
-            .directSource(attacker)
             .source(null)
+            .position(target.position().add(0.0, target.eyeHeight * 0.5, 0.0))
             .keepBlock()
             .fireTime(3 + instance.level / 3)
             .withParticleType(ParticleTool.ParticleType.SMALL)
+            .tntEquivalent(TntBlast.tableCharge("superbwarfare:perk/firefly"))
             .explode()
     }
 }

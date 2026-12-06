@@ -1,6 +1,6 @@
 package com.atsuishio.superbwarfare.item.container
 
-import com.atsuishio.superbwarfare.Mod.Companion.loc
+import com.atsuishio.superbwarfare.Mod
 import com.atsuishio.superbwarfare.client.renderer.item.SmallContainerBlockItemRenderer
 import com.atsuishio.superbwarfare.init.ModBlockEntities
 import com.atsuishio.superbwarfare.init.ModBlocks
@@ -64,8 +64,8 @@ class SmallContainerBlockItem : BlockItem(ModBlocks.SMALL_CONTAINER.get(), Prope
     companion object {
         @JvmField
         val SMALL_CONTAINERS: MutableList<() -> ItemStack> = mutableListOf(
-            { createInstance(loc("containers/blueprints")) },
-            { createInstance(loc("containers/common")) }
+            { createInstance(Mod.loc("containers/blueprints")) },
+            { createInstance(Mod.loc("containers/common")) }
         )
 
         @JvmOverloads

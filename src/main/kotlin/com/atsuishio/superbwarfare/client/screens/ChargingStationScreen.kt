@@ -1,10 +1,10 @@
 package com.atsuishio.superbwarfare.client.screens
 
-import com.atsuishio.superbwarfare.Mod.Companion.loc
+import com.atsuishio.superbwarfare.Mod
 import com.atsuishio.superbwarfare.block.entity.ChargingStationBlockEntity
 import com.atsuishio.superbwarfare.inventory.menu.ChargingStationMenu
 import com.atsuishio.superbwarfare.network.message.send.ShowChargingRangeMessage
-import com.atsuishio.superbwarfare.tools.sendPacketToServer
+import com.atsuishio.superbwarfare.tools.MinecraftUtil.sendPacketToServer
 import net.minecraft.client.gui.GuiGraphics
 import net.minecraft.client.gui.components.AbstractButton
 import net.minecraft.client.gui.narration.NarrationElementOutput
@@ -117,6 +117,6 @@ class ChargingStationScreen(pMenu: ChargingStationMenu, pPlayerInventory: Invent
     }
 
     companion object {
-        private val TEXTURE = loc("textures/gui/charging_station.png")
+        private val TEXTURE = Mod.loc("textures/gui/charging_station.png")
     }
 }

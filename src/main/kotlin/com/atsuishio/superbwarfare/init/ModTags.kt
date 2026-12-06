@@ -128,10 +128,6 @@ object ModTags {
         @JvmField
         val CANNON_SHOT_CAN_DESTROY = modBlockTag("cannon_shot_can_destroy")
 
-        // 辅助降落可识别的方块
-        @JvmField
-        val AUTO_LANDING = modBlockTag("auto_landing")
-
         // 载具可以穿过的方块
         @JvmField
         val VEHICLE_PASS_THROUGH = modBlockTag("vehicle_pass_through")

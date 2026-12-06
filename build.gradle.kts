@@ -247,6 +247,7 @@ mixin {
 }
 
 tasks.named<ProcessResources>("processResources") {
+    duplicatesStrategy = DuplicatesStrategy.EXCLUDE
     val replaceProperties = mapOf(
         "minecraft_version" to project.property("minecraft_version"),
         "minecraft_version_range" to project.property("minecraft_version_range"),
@@ -287,6 +288,9 @@ java {
 
 tasks.withType<JavaCompile> {
     options.encoding = "UTF-8"
+    if (project.hasProperty("maxerrs")) {
+        options.compilerArgs.addAll(listOf("-Xmaxerrs", project.property("maxerrs").toString()))
+    }
 }
 
 // 让 idea 主动下载前置库的源码和 Javadoc

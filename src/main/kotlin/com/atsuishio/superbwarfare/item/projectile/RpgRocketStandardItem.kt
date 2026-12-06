@@ -6,6 +6,7 @@ import com.atsuishio.superbwarfare.init.ModEntities
 import com.atsuishio.superbwarfare.init.ModSounds
 import com.atsuishio.superbwarfare.item.DispenserLaunchable
 import com.atsuishio.superbwarfare.tools.ParticleTool
+import com.atsuishio.superbwarfare.tools.QuietExplosion
 import com.google.common.collect.HashMultimap
 import com.google.common.collect.Multimap
 import net.minecraft.core.BlockSource
@@ -48,8 +49,8 @@ open class RpgRocketStandardItem : Item(Properties().stacksTo(16)), DispenserLau
     override fun hurtEnemy(stack: ItemStack, entity: LivingEntity, source: LivingEntity): Boolean {
         val level = entity.level()
         if (level is ServerLevel && Random.nextDouble() < 0.25) {
-            level.explode(source, source.x, source.y + 1, source.z, 5f, Level.ExplosionInteraction.NONE)
-            level.explode(null, source.x, source.y + 1, source.z, 5f, Level.ExplosionInteraction.NONE)
+            QuietExplosion.explode(level, source, source.x, source.y + 1, source.z, 5f, Level.ExplosionInteraction.NONE)
+            QuietExplosion.explode(level, null, source.x, source.y + 1, source.z, 5f, Level.ExplosionInteraction.NONE)
 
             if (!source.level().isClientSide()) {
                 ParticleTool.spawnMediumExplosionParticles(source.level(), source.position())

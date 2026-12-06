@@ -24,6 +24,9 @@ class OBBInfo {
     @SerialName("Part")
     var part: OBB.Part = OBB.Part.BODY
 
+    @SerialName("LandingGear")
+    var landingGear: Boolean = false
+
     @Transient
     @kotlinx.serialization.Transient
     private var obb: OBB? = null

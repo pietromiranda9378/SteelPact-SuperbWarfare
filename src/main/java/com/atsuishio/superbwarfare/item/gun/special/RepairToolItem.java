@@ -1,5 +1,6 @@
 package com.atsuishio.superbwarfare.item.gun.special;
 
+import com.atsuishio.superbwarfare.api.aircraft.AircraftSurfaceModules;
 import com.atsuishio.superbwarfare.client.renderer.gun.RepairToolItemRenderer;
 import com.atsuishio.superbwarfare.data.gun.GunData;
 import com.atsuishio.superbwarfare.data.gun.GunProp;
@@ -122,6 +123,7 @@ public class RepairToolItem extends GunGeoItem {
                 }
             } else if (!vehicle.isWreck()) {
                 vehicle.heal(0.5f + 0.0025f * vehicle.getMaxHealth());
+                AircraftSurfaceModules.repairOnGround(vehicle, 0.5f + 0.0025f * vehicle.getMaxHealth());
             } else {
                 vehicle.hurt(ModDamageTypes.causeRepairToolDamage(level.registryAccess(), shooter), 0.5f + 0.0025f * vehicle.getMaxHealth());
             }

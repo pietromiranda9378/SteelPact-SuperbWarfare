@@ -1,0 +1,62 @@
+package com.atsuishio.superbwarfare.capability.energy;
+
+import com.atsuishio.superbwarfare.data.vehicle.VehicleData;
+import com.atsuishio.superbwarfare.entity.vehicle.base.VehicleEntity;
+import kotlin.jvm.internal.Intrinsics;
+import net.minecraft.network.syncher.SynchedEntityData;
+import org.jetbrains.annotations.NotNull;
+
+public class VehicleEnergyStorage extends SyncedEntityEnergyStorage {
+   @NotNull
+   private VehicleEntity vehicle;
+
+   public VehicleEnergyStorage(@NotNull VehicleEntity vehicle) {
+      super(Integer.MAX_VALUE, (SynchedEntityData)(vehicle.getEntityData()), vehicle.getEnergyDataAccessor());
+      Intrinsics.checkNotNullParameter(vehicle, "vehicle");
+      this.vehicle = vehicle;
+   }
+
+   @NotNull
+   protected final VehicleEntity getVehicle() {
+      return this.vehicle;
+   }
+
+   protected final void setVehicle(@NotNull VehicleEntity var1) {
+      Intrinsics.checkNotNullParameter(var1, "value");
+      this.vehicle = var1;
+   }
+
+   @Override
+   public int extractEnergy(int maxExtract, boolean simulate) {
+      if (VehicleData.getDefault(this.vehicle).isDefaultData) {
+         return 0;
+      } else {
+         super.capacity = this.getMaxEnergyStored();
+         super.maxExtract = this.getMaxEnergyStored();
+         return super.extractEnergy(maxExtract, simulate);
+      }
+   }
+
+   @Override
+   public int receiveEnergy(int maxReceive, boolean simulate) {
+      if (VehicleData.getDefault(this.vehicle).isDefaultData) {
+         return 0;
+      } else {
+         super.capacity = this.getMaxEnergyStored();
+         super.maxReceive = this.getMaxEnergyStored();
+         return super.receiveEnergy(maxReceive, simulate);
+      }
+   }
+
+   public boolean canReceive() {
+      return !VehicleData.getDefault(this.vehicle).isDefaultData && super.canReceive() && this.vehicle.computed().getMaxEnergy() > 0;
+   }
+
+   public boolean canExtract() {
+      return !VehicleData.getDefault(this.vehicle).isDefaultData && super.canExtract();
+   }
+
+   public int getMaxEnergyStored() {
+      return this.vehicle.computed().getMaxEnergy();
+   }
+}

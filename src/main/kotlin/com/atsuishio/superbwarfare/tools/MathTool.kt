@@ -313,6 +313,6 @@ object MathTool {
      * 将RGB颜色转换为16进制字符串
      */
     fun toHexString(color: Int): String {
-        return String.format("#%06X", (0xFFFFFF and color))
+        return java.lang.String.format("#%06X", (0xFFFFFF and color))
     }
 }

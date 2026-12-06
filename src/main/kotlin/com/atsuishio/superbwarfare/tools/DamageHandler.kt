@@ -1,5 +1,6 @@
 package com.atsuishio.superbwarfare.tools
 
+import com.atsuishio.superbwarfare.api.vehicle.weapon.VehicleWeaponDamagePolicy
 import com.atsuishio.superbwarfare.config.server.MiscConfig
 import com.atsuishio.superbwarfare.entity.mixin.DamageAccess
 import com.atsuishio.superbwarfare.entity.vehicle.base.VehicleEntity
@@ -29,7 +30,7 @@ fun Entity?.forceHurt(source: DamageSource, damage: Float): Boolean {
 object DamageHandler {
     @JvmStatic
     fun doDamage(entity: Entity, source: DamageSource, damage: Float): Boolean {
-        var damage = damage
+        var damage = VehicleWeaponDamagePolicy.damage(source, damage)
         if (entity.hurt(source, damage)) {
             return true
         } else if (entity is LivingEntity) {

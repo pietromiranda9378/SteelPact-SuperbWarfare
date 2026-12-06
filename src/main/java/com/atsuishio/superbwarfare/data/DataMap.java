@@ -46,6 +46,14 @@ public class DataMap<T> extends HashMap<String, T> {
         return value == null ? supplier.get() : value;
     }
 
+    public T getOrThrow(String key, String kind) {
+        T value = get(key);
+        if (value == null) {
+            throw new MissingSbwDataException(kind, this.directory, key, this.size());
+        }
+        return value;
+    }
+
     @Override
     public boolean containsKey(Object key) {
         if (!this.loadedData.containsKey(directory)) return false;

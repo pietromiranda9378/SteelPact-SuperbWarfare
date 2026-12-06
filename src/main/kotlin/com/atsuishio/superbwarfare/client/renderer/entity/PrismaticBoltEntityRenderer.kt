@@ -1,6 +1,6 @@
 package com.atsuishio.superbwarfare.client.renderer.entity
 
-import com.atsuishio.superbwarfare.Mod.Companion.loc
+import com.atsuishio.superbwarfare.Mod
 import com.atsuishio.superbwarfare.entity.projectile.PrismaticBoltEntity
 import com.mojang.blaze3d.vertex.PoseStack
 import com.mojang.blaze3d.vertex.VertexConsumer
@@ -77,6 +77,6 @@ class PrismaticBoltEntityRenderer(pContext: EntityRendererProvider.Context) :
                 .overlayCoords(OverlayTexture.NO_OVERLAY).uv2(pLightmapUV).normal(pNormal, 0f, 1f, 0f).endVertex()
         }
 
-        val TEXTURE = loc("textures/particle/prismatic_bolt.png")
+        val TEXTURE = Mod.loc("textures/particle/prismatic_bolt.png")
     }
 }

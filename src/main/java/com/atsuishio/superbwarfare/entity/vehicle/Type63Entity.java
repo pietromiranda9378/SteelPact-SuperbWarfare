@@ -1,20 +1,31 @@
 package com.atsuishio.superbwarfare.entity.vehicle;
 
+import com.atsuishio.superbwarfare.api.audio.SpatialAudio;
+import com.atsuishio.superbwarfare.data.gun.GunData;
 import com.atsuishio.superbwarfare.data.gun.GunProp;
 import com.atsuishio.superbwarfare.entity.projectile.MediumRocketEntity;
 import com.atsuishio.superbwarfare.entity.vehicle.base.GeoVehicleEntity;
 import com.atsuishio.superbwarfare.entity.vehicle.utils.VehicleVecUtils;
-import com.atsuishio.superbwarfare.init.*;
+import com.atsuishio.superbwarfare.init.ModDamageTypes;
+import com.atsuishio.superbwarfare.init.ModEntities;
+import com.atsuishio.superbwarfare.init.ModSerializers;
+import com.atsuishio.superbwarfare.init.ModSounds;
+import com.atsuishio.superbwarfare.init.ModTags;
 import com.atsuishio.superbwarfare.item.projectile.MediumRocketItem;
 import com.atsuishio.superbwarfare.tools.OBB;
 import com.atsuishio.superbwarfare.tools.ParticleTool;
 import com.atsuishio.superbwarfare.tools.VectorTool;
+import com.atsuishio.superbwarfare.tools.blast.TntEquivalents;
 import it.unimi.dsi.fastutil.ints.IntArrayList;
+import java.util.ArrayList;
+import java.util.List;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.syncher.EntityDataAccessor;
+import net.minecraft.network.syncher.EntityDataSerializer;
 import net.minecraft.network.syncher.EntityDataSerializers;
 import net.minecraft.network.syncher.SynchedEntityData;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.util.Mth;
 import net.minecraft.world.InteractionHand;
@@ -22,6 +33,7 @@ import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.entity.projectile.ThrowableItemProjectile;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.Level;
@@ -29,449 +41,532 @@ import net.minecraft.world.level.entity.EntityTypeTest;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 import org.jetbrains.annotations.NotNull;
-import org.joml.*;
 import org.joml.Math;
-
-import java.util.ArrayList;
-import java.util.List;
+import org.joml.Matrix4d;
+import org.joml.Quaterniond;
+import org.joml.Vector3d;
+import org.joml.Vector3f;
+import org.joml.Vector4d;
 
 public class Type63Entity extends GeoVehicleEntity {
+   public static final EntityDataAccessor<Float> TARGET_PITCH = SynchedEntityData.defineId(Type63Entity.class, EntityDataSerializers.FLOAT);
+   public static final EntityDataAccessor<Float> TARGET_YAW = SynchedEntityData.defineId(Type63Entity.class, EntityDataSerializers.FLOAT);
+   public static final EntityDataAccessor<Float> BODY_YAW = SynchedEntityData.defineId(Type63Entity.class, EntityDataSerializers.FLOAT);
+   public static final EntityDataAccessor<Float> SHOOT_PITCH = SynchedEntityData.defineId(Type63Entity.class, EntityDataSerializers.FLOAT);
+   public static final EntityDataAccessor<Float> SHOOT_YAW = SynchedEntityData.defineId(Type63Entity.class, EntityDataSerializers.FLOAT);
+   public static final EntityDataAccessor<List<Integer>> LOADED_AMMO = SynchedEntityData.defineId(
+      Type63Entity.class, (EntityDataSerializer)ModSerializers.INT_LIST_SERIALIZER.get()
+   );
+   public OBB[] barrel = new OBB[12];
+   public OBB pitchController;
+   public OBB yawController;
+   public OBB hoe1;
+   public OBB hoe2;
+   public OBB wheel1 = new OBB(OBB.vec3ToVector3d(this.position()), new Vector3d(0.125, 0.390625, 0.390625), new Quaterniond(), OBB.Part.WHEEL_LEFT);
+   public OBB wheel2 = new OBB(OBB.vec3ToVector3d(this.position()), new Vector3d(0.125, 0.390625, 0.390625), new Quaterniond(), OBB.Part.WHEEL_RIGHT);
+   public OBB body1 = new OBB(OBB.vec3ToVector3d(this.position()), new Vector3d(0.4765625, 0.3515625, 0.7578125), new Quaterniond(), OBB.Part.BODY);
+   public OBB body2 = new OBB(OBB.vec3ToVector3d(this.position()), new Vector3d(0.771875F, 0.109375, 0.296875), new Quaterniond(), OBB.Part.BODY);
+   public double interactionTick;
+   public int cooldown;
 
-    public static final EntityDataAccessor<Float> TARGET_PITCH = SynchedEntityData.defineId(Type63Entity.class, EntityDataSerializers.FLOAT);
-    public static final EntityDataAccessor<Float> TARGET_YAW = SynchedEntityData.defineId(Type63Entity.class, EntityDataSerializers.FLOAT);
-    public static final EntityDataAccessor<Float> BODY_YAW = SynchedEntityData.defineId(Type63Entity.class, EntityDataSerializers.FLOAT);
-    public static final EntityDataAccessor<Float> SHOOT_PITCH = SynchedEntityData.defineId(Type63Entity.class, EntityDataSerializers.FLOAT);
-    public static final EntityDataAccessor<Float> SHOOT_YAW = SynchedEntityData.defineId(Type63Entity.class, EntityDataSerializers.FLOAT);
-    public static final EntityDataAccessor<List<Integer>> LOADED_AMMO = SynchedEntityData.defineId(Type63Entity.class, ModSerializers.INT_LIST_SERIALIZER.get());
+   public Type63Entity(EntityType<Type63Entity> type, Level world) {
+      super(type, world);
+      this.barrel[0] = new OBB(OBB.vec3ToVector3d(this.position()), new Vector3d(0.09375, 0.09375, 0.0625), new Quaterniond(), OBB.Part.INTERACTIVE);
+      this.barrel[1] = new OBB(OBB.vec3ToVector3d(this.position()), new Vector3d(0.09375, 0.09375, 0.0625), new Quaterniond(), OBB.Part.INTERACTIVE);
+      this.barrel[2] = new OBB(OBB.vec3ToVector3d(this.position()), new Vector3d(0.09375, 0.09375, 0.0625), new Quaterniond(), OBB.Part.INTERACTIVE);
+      this.barrel[3] = new OBB(OBB.vec3ToVector3d(this.position()), new Vector3d(0.09375, 0.09375, 0.0625), new Quaterniond(), OBB.Part.INTERACTIVE);
+      this.barrel[4] = new OBB(OBB.vec3ToVector3d(this.position()), new Vector3d(0.09375, 0.09375, 0.0625), new Quaterniond(), OBB.Part.INTERACTIVE);
+      this.barrel[5] = new OBB(OBB.vec3ToVector3d(this.position()), new Vector3d(0.09375, 0.09375, 0.0625), new Quaterniond(), OBB.Part.INTERACTIVE);
+      this.barrel[6] = new OBB(OBB.vec3ToVector3d(this.position()), new Vector3d(0.09375, 0.09375, 0.0625), new Quaterniond(), OBB.Part.INTERACTIVE);
+      this.barrel[7] = new OBB(OBB.vec3ToVector3d(this.position()), new Vector3d(0.09375, 0.09375, 0.0625), new Quaterniond(), OBB.Part.INTERACTIVE);
+      this.barrel[8] = new OBB(OBB.vec3ToVector3d(this.position()), new Vector3d(0.09375, 0.09375, 0.0625), new Quaterniond(), OBB.Part.INTERACTIVE);
+      this.barrel[9] = new OBB(OBB.vec3ToVector3d(this.position()), new Vector3d(0.09375, 0.09375, 0.0625), new Quaterniond(), OBB.Part.INTERACTIVE);
+      this.barrel[10] = new OBB(OBB.vec3ToVector3d(this.position()), new Vector3d(0.09375, 0.09375, 0.0625), new Quaterniond(), OBB.Part.INTERACTIVE);
+      this.barrel[11] = new OBB(OBB.vec3ToVector3d(this.position()), new Vector3d(0.09375, 0.09375, 0.0625), new Quaterniond(), OBB.Part.INTERACTIVE);
+      this.pitchController = new OBB(OBB.vec3ToVector3d(this.position()), new Vector3d(0.15625, 0.21875, 0.21875), new Quaterniond(), OBB.Part.INTERACTIVE);
+      this.yawController = new OBB(OBB.vec3ToVector3d(this.position()), new Vector3d(0.125, 0.125, 0.125), new Quaterniond(), OBB.Part.INTERACTIVE);
+      this.hoe1 = new OBB(OBB.vec3ToVector3d(this.position()), new Vector3d(0.125, 0.125, 0.875), new Quaterniond(), OBB.Part.INTERACTIVE);
+      this.hoe2 = new OBB(OBB.vec3ToVector3d(this.position()), new Vector3d(0.125, 0.125, 0.875), new Quaterniond(), OBB.Part.INTERACTIVE);
+   }
 
-    public OBB[] barrel = new OBB[12];
-    public OBB pitchController;
-    public OBB yawController;
-    public OBB hoe1;
-    public OBB hoe2;
-    public OBB wheel1;
-    public OBB wheel2;
-    public OBB body1;
-    public OBB body2;
+   @Override
+   public boolean canBeCollidedWith() {
+      return true;
+   }
 
-    public double interactionTick;
-    public int cooldown;
-
-    public Type63Entity(EntityType<Type63Entity> type, Level world) {
-        super(type, world);
-        this.wheel1 = new OBB(OBB.vec3ToVector3d(this.position()), new Vector3d(0.125f, 0.390625f, 0.390625f), new Quaterniond(), OBB.Part.WHEEL_LEFT);
-        this.wheel2 = new OBB(OBB.vec3ToVector3d(this.position()), new Vector3d(0.125f, 0.390625f, 0.390625f), new Quaterniond(), OBB.Part.WHEEL_RIGHT);
-        this.body1 = new OBB(OBB.vec3ToVector3d(this.position()), new Vector3d(0.4765625f, 0.3515625f, 0.7578125f), new Quaterniond(), OBB.Part.BODY);
-        this.body2 = new OBB(OBB.vec3ToVector3d(this.position()), new Vector3d(0.771875f, 0.109375f, 0.296875f), new Quaterniond(), OBB.Part.BODY);
-
-        this.barrel[0] = new OBB(OBB.vec3ToVector3d(this.position()), new Vector3d(0.09375f, 0.09375f, 0.0625f), new Quaterniond(), OBB.Part.INTERACTIVE);
-        this.barrel[1] = new OBB(OBB.vec3ToVector3d(this.position()), new Vector3d(0.09375f, 0.09375f, 0.0625f), new Quaterniond(), OBB.Part.INTERACTIVE);
-        this.barrel[2] = new OBB(OBB.vec3ToVector3d(this.position()), new Vector3d(0.09375f, 0.09375f, 0.0625f), new Quaterniond(), OBB.Part.INTERACTIVE);
-        this.barrel[3] = new OBB(OBB.vec3ToVector3d(this.position()), new Vector3d(0.09375f, 0.09375f, 0.0625f), new Quaterniond(), OBB.Part.INTERACTIVE);
-        this.barrel[4] = new OBB(OBB.vec3ToVector3d(this.position()), new Vector3d(0.09375f, 0.09375f, 0.0625f), new Quaterniond(), OBB.Part.INTERACTIVE);
-        this.barrel[5] = new OBB(OBB.vec3ToVector3d(this.position()), new Vector3d(0.09375f, 0.09375f, 0.0625f), new Quaterniond(), OBB.Part.INTERACTIVE);
-        this.barrel[6] = new OBB(OBB.vec3ToVector3d(this.position()), new Vector3d(0.09375f, 0.09375f, 0.0625f), new Quaterniond(), OBB.Part.INTERACTIVE);
-        this.barrel[7] = new OBB(OBB.vec3ToVector3d(this.position()), new Vector3d(0.09375f, 0.09375f, 0.0625f), new Quaterniond(), OBB.Part.INTERACTIVE);
-        this.barrel[8] = new OBB(OBB.vec3ToVector3d(this.position()), new Vector3d(0.09375f, 0.09375f, 0.0625f), new Quaterniond(), OBB.Part.INTERACTIVE);
-        this.barrel[9] = new OBB(OBB.vec3ToVector3d(this.position()), new Vector3d(0.09375f, 0.09375f, 0.0625f), new Quaterniond(), OBB.Part.INTERACTIVE);
-        this.barrel[10] = new OBB(OBB.vec3ToVector3d(this.position()), new Vector3d(0.09375f, 0.09375f, 0.0625f), new Quaterniond(), OBB.Part.INTERACTIVE);
-        this.barrel[11] = new OBB(OBB.vec3ToVector3d(this.position()), new Vector3d(0.09375f, 0.09375f, 0.0625f), new Quaterniond(), OBB.Part.INTERACTIVE);
-        this.pitchController = new OBB(OBB.vec3ToVector3d(this.position()), new Vector3d(0.15625f, 0.21875f, 0.21875f), new Quaterniond(), OBB.Part.INTERACTIVE);
-        this.yawController = new OBB(OBB.vec3ToVector3d(this.position()), new Vector3d(0.125f, 0.125f, 0.125f), new Quaterniond(), OBB.Part.INTERACTIVE);
-        this.hoe1 = new OBB(OBB.vec3ToVector3d(this.position()), new Vector3d(0.125f, 0.125f, 0.875f), new Quaterniond(), OBB.Part.INTERACTIVE);
-        this.hoe2 = new OBB(OBB.vec3ToVector3d(this.position()), new Vector3d(0.125f, 0.125f, 0.875f), new Quaterniond(), OBB.Part.INTERACTIVE);
-    }
-
-    @Override
-    public boolean canBeCollidedWith() {
-        return true;
-    }
-
-    @Override
-    public void playerTouch(Player pPlayer) {
-        if (this.position().distanceTo(pPlayer.position()) > 1.4 || pPlayer == this.getFirstPassenger() || pPlayer.position().y > position().y || !pPlayer.isShiftKeyDown())
-            return;
-        if (!this.level().isClientSide
-                && pPlayer.getY() < this.getY() + this.getBbHeight()
-                && pPlayer.getY() + pPlayer.getBbHeight() > this.getY()
-        ) {
+   public void playerTouch(Player pPlayer) {
+      if (!(this.position().distanceTo(pPlayer.position()) > 1.4)
+         && pPlayer != this.getFirstPassenger()
+         && !(pPlayer.position().y > this.position().y)
+         && pPlayer.isShiftKeyDown()) {
+         if (!this.level().isClientSide && pPlayer.getY() < this.getY() + this.getBbHeight() && pPlayer.getY() + pPlayer.getBbHeight() > this.getY()) {
             double entitySize = pPlayer.getBbWidth() * pPlayer.getBbHeight();
             double thisSize = this.getBbWidth() * this.getBbHeight();
-            double f = Math.min(entitySize / thisSize, 2);
-            this.setDeltaMovement(this.getDeltaMovement().add(new Vec3(pPlayer.position().vectorTo(this.position()).toVector3f()).scale(0.5 * f * pPlayer.getDeltaMovement().length())));
+            double f = Math.min(entitySize / thisSize, 2.0);
+            this.setDeltaMovement(
+               this.getDeltaMovement()
+                  .add(new Vec3(pPlayer.position().vectorTo(this.position()).toVector3f()).scale(0.5 * f * pPlayer.getDeltaMovement().length()))
+            );
             this.setYRot(pPlayer.getYHeadRot());
-        }
-    }
+         }
+      }
+   }
 
-    @Override
-    protected void defineSynchedData() {
-        super.defineSynchedData();
-        var list = new IntArrayList();
-        for (int i = 0; i < this.getContainerSize(); i++) {
-            list.add(-1);
-        }
+   @Override
+   protected void defineSynchedData() {
+      super.defineSynchedData();
+      IntArrayList list = new IntArrayList();
 
-        this.entityData.define(TARGET_PITCH, 0f);
-        this.entityData.define(TARGET_YAW, 0f);
-        this.entityData.define(BODY_YAW, 0f);
-        this.entityData.define(SHOOT_PITCH, 0f);
-        this.entityData.define(SHOOT_YAW, 0f);
-        this.entityData.define(LOADED_AMMO, list);
-    }
+      for (int i = 0; i < this.getContainerSize(); i++) {
+         list.add(-1);
+      }
 
-    @Override
-    public void addAdditionalSaveData(@NotNull CompoundTag compound) {
-        super.addAdditionalSaveData(compound);
-        compound.putFloat("Pitch", this.entityData.get(TARGET_PITCH));
-        compound.putFloat("Yaw", this.entityData.get(TARGET_YAW));
-    }
+      this.entityData.define(TARGET_PITCH, 0.0F);
+      this.entityData.define(TARGET_YAW, 0.0F);
+      this.entityData.define(BODY_YAW, 0.0F);
+      this.entityData.define(SHOOT_PITCH, 0.0F);
+      this.entityData.define(SHOOT_YAW, 0.0F);
+      this.entityData.define(LOADED_AMMO, list);
+   }
 
-    @Override
-    public void readAdditionalSaveData(@NotNull CompoundTag compound) {
-        super.readAdditionalSaveData(compound);
-        this.entityData.set(TARGET_PITCH, compound.getFloat("Pitch"));
-        this.entityData.set(TARGET_YAW, compound.getFloat("Yaw"));
-        setChanged();
-    }
+   @Override
+   public void addAdditionalSaveData(@NotNull CompoundTag compound) {
+      super.addAdditionalSaveData(compound);
+      compound.putFloat("Pitch", (Float)this.entityData.get(TARGET_PITCH));
+      compound.putFloat("Yaw", (Float)this.entityData.get(TARGET_YAW));
+   }
 
-    @Override
-    public @NotNull InteractionResult interact(@NotNull Player player, @NotNull InteractionHand hand) {
-        var result = super.interact(player, hand);
-        if (result != InteractionResult.PASS) return result;
+   @Override
+   public void readAdditionalSaveData(@NotNull CompoundTag compound) {
+      super.readAdditionalSaveData(compound);
+      this.entityData.set(TARGET_PITCH, compound.getFloat("Pitch"));
+      this.entityData.set(TARGET_YAW, compound.getFloat("Yaw"));
+      this.setChanged();
+   }
 
-        var stack = player.getMainHandItem();
-        var lookingObb = OBB.getLookingObb(player, player.getEntityReach());
-
-        if (stack.isEmpty()) {
+   @NotNull
+   @Override
+   public InteractionResult interact(@NotNull Player player, @NotNull InteractionHand hand) {
+      InteractionResult result = super.interact(player, hand);
+      if (result != InteractionResult.PASS) {
+         return result;
+      } else {
+         ItemStack stack = player.getMainHandItem();
+         OBB lookingObb = OBB.getLookingObb(player, player.getEntityReach());
+         if (stack.isEmpty()) {
             if (player.isShiftKeyDown()) {
-                if (lookingObb == hoe1) {
-                    if (player.level() instanceof ServerLevel serverLevel) {
-                        entityData.set(BODY_YAW, entityData.get(BODY_YAW) + 0.2f * (float) interactionTick);
-                        interactionTick++;
-                        if (cooldown == 0) {
-                            cooldown = 6;
-                            Vec3 vec3 = OBB.vector3dToVec3(hoe1.center);
-                            serverLevel.playSound(null, vec3.x, vec3.y, vec3.z, ModSounds.WHEEL_VEHICLE_STEP.get(), SoundSource.PLAYERS, 0.5f, random.nextFloat() * 0.05f + 0.975f);
-                        }
-                    }
-                    player.swing(InteractionHand.MAIN_HAND);
-                }
+               if (lookingObb == this.hoe1) {
+                  if (player.level() instanceof ServerLevel serverLevel) {
+                     this.entityData.set(BODY_YAW, (Float)this.entityData.get(BODY_YAW) + 0.2F * (float)this.interactionTick);
+                     this.interactionTick++;
+                     if (this.cooldown == 0) {
+                        this.cooldown = 6;
+                        Vec3 vec3 = OBB.vector3dToVec3(this.hoe1.center);
+                        serverLevel.playSound(
+                           null,
+                           vec3.x,
+                           vec3.y,
+                           vec3.z,
+                           (SoundEvent)ModSounds.WHEEL_VEHICLE_STEP.get(),
+                           SoundSource.PLAYERS,
+                           0.5F,
+                           this.random.nextFloat() * 0.05F + 0.975F
+                        );
+                     }
+                  }
 
-                if (lookingObb == hoe2) {
-                    if (player.level() instanceof ServerLevel serverLevel) {
-                        entityData.set(BODY_YAW, entityData.get(BODY_YAW) - 0.2f * (float) interactionTick);
-                        interactionTick++;
-                        if (cooldown == 0) {
-                            cooldown = 6;
-                            Vec3 vec3 = OBB.vector3dToVec3(hoe1.center);
-                            serverLevel.playSound(null, vec3.x, vec3.y, vec3.z, ModSounds.WHEEL_VEHICLE_STEP.get(), SoundSource.PLAYERS, 0.5f, random.nextFloat() * 0.05f + 0.975f);
-                        }
-                    }
-                    player.swing(InteractionHand.MAIN_HAND);
-                }
+                  player.swing(InteractionHand.MAIN_HAND);
+               }
+
+               if (lookingObb == this.hoe2) {
+                  if (player.level() instanceof ServerLevel serverLevelx) {
+                     this.entityData.set(BODY_YAW, (Float)this.entityData.get(BODY_YAW) - 0.2F * (float)this.interactionTick);
+                     this.interactionTick++;
+                     if (this.cooldown == 0) {
+                        this.cooldown = 6;
+                        Vec3 vec3 = OBB.vector3dToVec3(this.hoe1.center);
+                        serverLevelx.playSound(
+                           null,
+                           vec3.x,
+                           vec3.y,
+                           vec3.z,
+                           (SoundEvent)ModSounds.WHEEL_VEHICLE_STEP.get(),
+                           SoundSource.PLAYERS,
+                           0.5F,
+                           this.random.nextFloat() * 0.05F + 0.975F
+                        );
+                     }
+                  }
+
+                  player.swing(InteractionHand.MAIN_HAND);
+               }
             } else {
-                // 取出炮弹
-                player.swing(InteractionHand.MAIN_HAND);
-
-                if (level() instanceof ServerLevel serverLevel && cooldown == 0) {
-                    for (int i = 0; i < this.barrel.length; i++) {
-                        if (lookingObb == this.barrel[i] && !getItems().get(i).isEmpty()) {
-                            player.addItem(getItems().get(i).copyWithCount(1));
-                            Vec3 vec3 = OBB.vector3dToVec3(this.barrel[i].center);
-                            serverLevel.playSound(null, vec3.x, vec3.y, vec3.z, ModSounds.TYPE_63_RELOAD.get(), SoundSource.PLAYERS, 1f, random.nextFloat() * 0.1f + 0.9f);
-                            cooldown = 5;
-                            getItems().set(i, ItemStack.EMPTY);
-                            setChanged();
-                        }
-                    }
-                }
+               player.swing(InteractionHand.MAIN_HAND);
+               if (this.level() instanceof ServerLevel serverLevelxx && this.cooldown == 0) {
+                  for (int i = 0; i < this.barrel.length; i++) {
+                     if (lookingObb == this.barrel[i] && !((ItemStack)this.getItems().get(i)).isEmpty()) {
+                        player.addItem(((ItemStack)this.getItems().get(i)).copyWithCount(1));
+                        Vec3 vec3 = OBB.vector3dToVec3(this.barrel[i].center);
+                        serverLevelxx.playSound(
+                           null,
+                           vec3.x,
+                           vec3.y,
+                           vec3.z,
+                           (SoundEvent)ModSounds.TYPE_63_RELOAD.get(),
+                           SoundSource.PLAYERS,
+                           1.0F,
+                           this.random.nextFloat() * 0.1F + 0.9F
+                        );
+                        this.cooldown = 5;
+                        this.getItems().set(i, ItemStack.EMPTY);
+                        this.setChanged();
+                     }
+                  }
+               }
             }
 
-            if (lookingObb == yawController) {
-                interactEvent(OBB.vector3dToVec3(yawController.center));
-                entityData.set(TARGET_YAW, Mth.clamp(entityData.get(TARGET_YAW) + (player.isShiftKeyDown() ? -0.02f : 0.02f) * (float) interactionTick, -getTurretMaxYaw(), -getTurretMinYaw()));
-                player.swing(InteractionHand.MAIN_HAND);
+            if (lookingObb == this.yawController) {
+               this.interactEvent(OBB.vector3dToVec3(this.yawController.center));
+               this.entityData
+                  .set(
+                     TARGET_YAW,
+                     Mth.clamp(
+                        (Float)this.entityData.get(TARGET_YAW) + (player.isShiftKeyDown() ? -0.02F : 0.02F) * (float)this.interactionTick,
+                        -this.getTurretMaxYaw(),
+                        -this.getTurretMinYaw()
+                     )
+                  );
+               player.swing(InteractionHand.MAIN_HAND);
             }
 
-            if (lookingObb == pitchController) {
-                interactEvent(OBB.vector3dToVec3(pitchController.center));
-                entityData.set(TARGET_PITCH, Mth.clamp(entityData.get(TARGET_PITCH) + (player.isShiftKeyDown() ? 0.02f : -0.02f) * (float) interactionTick, -getTurretMaxPitch(), -getTurretMinPitch()));
-                player.swing(InteractionHand.MAIN_HAND);
+            if (lookingObb == this.pitchController) {
+               this.interactEvent(OBB.vector3dToVec3(this.pitchController.center));
+               this.entityData
+                  .set(
+                     TARGET_PITCH,
+                     Mth.clamp(
+                        (Float)this.entityData.get(TARGET_PITCH) + (player.isShiftKeyDown() ? 0.02F : -0.02F) * (float)this.interactionTick,
+                        -this.getTurretMaxPitch(),
+                        -this.getTurretMinPitch()
+                     )
+                  );
+               player.swing(InteractionHand.MAIN_HAND);
             }
+         }
 
-        }
+         if (stack.getItem() instanceof MediumRocketItem) {
+            for (int ix = 0; ix < this.barrel.length; ix++) {
+               if (lookingObb == this.barrel[ix]
+                  && ((ItemStack)this.getItems().get(ix)).isEmpty()
+                  && this.level() instanceof ServerLevel serverLevelxx
+                  && this.cooldown == 0) {
+                  this.setItem(ix, stack.copyWithCount(1));
+                  if (!player.isCreative()) {
+                     stack.shrink(1);
+                  }
 
-        if (stack.getItem() instanceof MediumRocketItem) {
-            for (int i = 0; i < this.barrel.length; i++) {
-                if (lookingObb == this.barrel[i] && getItems().get(i).isEmpty() && level() instanceof ServerLevel serverLevel && cooldown == 0) {
-                    this.setItem(i, stack.copyWithCount(1));
-                    if (!player.isCreative()) {
-                        stack.shrink(1);
-                    }
-                    Vec3 vec3 = OBB.vector3dToVec3(this.barrel[i].center);
-                    serverLevel.playSound(null, vec3.x, vec3.y, vec3.z, ModSounds.TYPE_63_RELOAD.get(), SoundSource.PLAYERS, 1f, random.nextFloat() * 0.1f + 0.9f);
-                    cooldown = 5;
-                    setChanged();
-                }
-                player.swing(InteractionHand.MAIN_HAND);
+                  Vec3 vec3 = OBB.vector3dToVec3(this.barrel[ix].center);
+                  serverLevelxx.playSound(
+                     null, vec3.x, vec3.y, vec3.z, (SoundEvent)ModSounds.TYPE_63_RELOAD.get(), SoundSource.PLAYERS, 1.0F, this.random.nextFloat() * 0.1F + 0.9F
+                  );
+                  this.cooldown = 5;
+                  this.setChanged();
+               }
+
+               player.swing(InteractionHand.MAIN_HAND);
             }
-        }
+         }
 
-        if (cooldown == 0 && (stack.is(ModTags.Items.TOOLS_CROWBAR) || stack.is(Items.FLINT_AND_STEEL))) {
-            // 发射
-            if (lookingAtBarrel(player)) {
-                // 精准发射
-                for (int i = 0; i < this.barrel.length; i++) {
-                    if (lookingObb == this.barrel[i] && getItems().get(i).getItem() instanceof MediumRocketItem) {
-                        shoot(player, i);
-                        getItems().set(i, ItemStack.EMPTY);
-                        setChanged();
-                    }
-                }
+         if (this.cooldown == 0 && (stack.is(ModTags.Items.TOOLS_CROWBAR) || stack.is(Items.FLINT_AND_STEEL))) {
+            if (this.lookingAtBarrel(player)) {
+               for (int ix = 0; ix < this.barrel.length; ix++) {
+                  if (lookingObb == this.barrel[ix] && ((ItemStack)this.getItems().get(ix)).getItem() instanceof MediumRocketItem) {
+                     this.shoot(player, ix);
+                     this.getItems().set(ix, ItemStack.EMPTY);
+                     this.setChanged();
+                  }
+               }
 
-                player.swing(InteractionHand.MAIN_HAND);
+               player.swing(InteractionHand.MAIN_HAND);
             } else {
-                // 顺序发射
-                for (int i = 0; i < 12; i++) {
-                    if (getItems().get(i).getItem() instanceof MediumRocketItem) {
-                        shoot(player, i);
-                        getItems().set(i, ItemStack.EMPTY);
-                        setChanged();
-
-                        player.swing(InteractionHand.MAIN_HAND);
-                        return InteractionResult.SUCCESS;
-                    }
-                }
+               for (int ixx = 0; ixx < 12; ixx++) {
+                  if (((ItemStack)this.getItems().get(ixx)).getItem() instanceof MediumRocketItem) {
+                     this.shoot(player, ixx);
+                     this.getItems().set(ixx, ItemStack.EMPTY);
+                     this.setChanged();
+                     player.swing(InteractionHand.MAIN_HAND);
+                     return InteractionResult.SUCCESS;
+                  }
+               }
             }
-        }
+         }
 
-        return InteractionResult.FAIL;
-    }
+         return InteractionResult.FAIL;
+      }
+   }
 
-    public boolean lookingAtBarrel(Player player) {
-        var lookingObb = OBB.getLookingObb(player, player.getEntityReach());
+   public boolean lookingAtBarrel(Player player) {
+      OBB lookingObb = OBB.getLookingObb(player, player.getEntityReach());
 
-        for (int i = 0; i < 12; i++) {
-            if (lookingObb == barrel[i]) {
-                return true;
+      for (int i = 0; i < 12; i++) {
+         if (lookingObb == this.barrel[i]) {
+            return true;
+         }
+      }
+
+      return false;
+   }
+
+   public void interactEvent(Vec3 vec3) {
+      if (this.level() instanceof ServerLevel serverLevel) {
+         this.interactionTick++;
+         if (this.cooldown <= 0) {
+            this.cooldown = 6;
+            serverLevel.playSound(
+               null, vec3.x, vec3.y, vec3.z, (SoundEvent)ModSounds.HAND_WHEEL_ROT.get(), SoundSource.PLAYERS, 1.0F, this.random.nextFloat() * 0.05F + 0.975F
+            );
+         }
+      }
+   }
+
+   public void shoot(Player player, int i) {
+      ItemStack stack = (ItemStack)this.getItems().get(i);
+      if (stack.getItem() instanceof MediumRocketItem rocketItem) {
+         GunData gunData = this.getGunData(rocketItem.type.toString());
+         if (gunData != null) {
+            float shootVelocity = this.getProjectileVelocity(gunData);
+            float shootSpread = this.getProjectileSpread(gunData);
+            float shootGravity = this.getProjectileGravity(gunData);
+            OBB obb = this.barrel[i];
+            Vec3 shootPos = OBB.vector3dToVec3(obb.center);
+            MediumRocketEntity entityToSpawn = new MediumRocketEntity(
+               (EntityType<? extends ThrowableItemProjectile>)ModEntities.MEDIUM_ROCKET.get(),
+               shootPos.x,
+               shootPos.y,
+               shootPos.z,
+               this.level(),
+               gunData.get(GunProp.DAMAGE).floatValue(),
+               gunData.get(GunProp.EXPLOSION_RADIUS).floatValue(),
+               gunData.get(GunProp.EXPLOSION_DAMAGE).floatValue(),
+               0.0F,
+               0,
+               rocketItem.type,
+               gunData.get(GunProp.SPREAD_AMOUNT),
+               gunData.get(GunProp.SPREAD_ANGLE)
+            );
+            entityToSpawn.durability(gunData.get(GunProp.AP_DURABILITY));
+            TntEquivalents.stamp(entityToSpawn, gunData);
+            entityToSpawn.setGravity(shootGravity);
+            entityToSpawn.setOwner(player);
+            Vec3 barrelVector = this.getBarrelVector(1.0F);
+            entityToSpawn.shoot(barrelVector.x, barrelVector.y, barrelVector.z, shootVelocity, shootSpread);
+            this.level().addFreshEntity(entityToSpawn);
+            if (this.level() instanceof ServerLevel serverLevel) {
+               float radius = gunData.get(GunProp.SOUND_RADIUS).floatValue();
+               SpatialAudio.emit(
+                  serverLevel,
+                  shootPos,
+                  SpatialAudio.weaponCue(null, gunData.get(GunProp.SOUND_INFO).fire3P, null, null, radius, radius, radius),
+                  1.0F,
+                  this.random.nextFloat() * 0.1F + 0.95F,
+                  this,
+                  player,
+                  SpatialAudio.Category.WEAPON,
+                  gunData.vehicleWeaponIdentity
+               );
             }
-        }
 
-        return false;
-    }
+            AABB ab = new AABB(this.getBoundingBox().getCenter(), this.getBoundingBox().getCenter())
+               .inflate(0.75)
+               .move(barrelVector.scale(-2.0))
+               .expandTowards(barrelVector.scale(-5.0));
 
-    public void interactEvent(Vec3 vec3) {
-        if (level() instanceof ServerLevel serverLevel) {
-            interactionTick++;
-            if (cooldown <= 0) {
-                cooldown = 6;
-                serverLevel.playSound(null, vec3.x, vec3.y, vec3.z, ModSounds.HAND_WHEEL_ROT.get(), SoundSource.PLAYERS, 1f, random.nextFloat() * 0.05f + 0.975f);
+            for (Entity entity : this.level().getEntities(EntityTypeTest.forClass(Entity.class), ab, target -> target != this)) {
+               entity.hurt(ModDamageTypes.causeBurnDamage(entity.level().registryAccess(), player), 30.0F - 2.0F * entity.distanceTo(this));
+               double force = 4.0 - 0.7 * entity.distanceTo(this);
+               entity.push(-force * barrelVector.x, -force * barrelVector.y, -force * barrelVector.z);
             }
-        }
-    }
 
-    public void shoot(Player player, int i) {
-        ItemStack stack = getItems().get(i);
-
-        if (!(stack.getItem() instanceof MediumRocketItem rocketItem)) {
-            return;
-        }
-
-        var gunData = getGunData(rocketItem.type.toString());
-        if (gunData == null) return;
-
-        float shootVelocity = getProjectileVelocity(gunData);
-        float shootSpread = getProjectileSpread(gunData);
-        float shootGravity = getProjectileGravity(gunData);
-
-        OBB obb = this.barrel[i];
-        Vec3 shootPos = OBB.vector3dToVec3(obb.center);
-
-        var entityToSpawn = new MediumRocketEntity(ModEntities.MEDIUM_ROCKET.get(), shootPos.x, shootPos.y, shootPos.z, level(),
-                gunData.get(GunProp.DAMAGE).floatValue(), gunData.get(GunProp.EXPLOSION_RADIUS).floatValue(), gunData.get(GunProp.EXPLOSION_DAMAGE).floatValue(),
-                0, 0, rocketItem.type, gunData.get(GunProp.SPREAD_AMOUNT), gunData.get(GunProp.SPREAD_ANGLE));
-        entityToSpawn.durability(gunData.get(GunProp.AP_DURABILITY));
-        entityToSpawn.setGravity(shootGravity);
-        entityToSpawn.setOwner(player);
-
-        var barrelVector = getBarrelVector(1);
-        entityToSpawn.shoot(barrelVector.x, barrelVector.y, barrelVector.z, shootVelocity, shootSpread);
-        level().addFreshEntity(entityToSpawn);
-
-        level().playSound(null, shootPos.x, shootPos.y, shootPos.z, gunData.get(GunProp.SOUND_INFO).fire3P, SoundSource.PLAYERS, gunData.get(GunProp.SOUND_RADIUS).floatValue(), random.nextFloat() * 0.1f + 0.95f);
-
-        AABB ab = new AABB(getBoundingBox().getCenter(), getBoundingBox().getCenter()).inflate(0.75).move(barrelVector.scale(-2)).expandTowards(barrelVector.scale(-5));
-
-        // 尾焰
-        for (var entity : level().getEntities(EntityTypeTest.forClass(Entity.class), ab, target -> target != this)) {
-            entity.hurt(ModDamageTypes.causeBurnDamage(entity.level().registryAccess(), player), 30 - 2 * entity.distanceTo(this));
-            double force = 4 - 0.7 * entity.distanceTo(this);
-            entity.push(-force * barrelVector.x, -force * barrelVector.y, -force * barrelVector.z);
-        }
-
-        cooldown = 10;
-        if (level() instanceof ServerLevel serverLevel) {
-            ParticleTool.spawnMediumCannonMuzzleParticles(barrelVector.scale(-1), shootPos.add(barrelVector.scale(-0.5)), serverLevel, this);
-            ParticleTool.spawnMediumCannonMuzzleParticles(barrelVector.scale(-1), shootPos.add(barrelVector.scale(-1.5)), serverLevel, this);
-            ParticleTool.spawnMediumCannonMuzzleParticles(barrelVector, shootPos.add(barrelVector.scale(1.5)), serverLevel, this);
-        }
-
-        gunData.shakePlayers(this);
-    }
-
-    @Override
-    public void baseTick() {
-        setTurretYRotO(this.getTurretYRot());
-        setTurretXRotO(this.getTurretXRot());
-        setLeftWheelRotO(this.getLeftWheelRot());
-        setRightWheelRotO(this.getRightWheelRot());
-
-        super.baseTick();
-
-        double fluidFloat = 0.052 * VehicleVecUtils.getSubmergedHeight(this);
-        this.setDeltaMovement(this.getDeltaMovement().add(0, fluidFloat, 0));
-
-        if (this.onGround()) {
-            float f0 = 0.35f + 0.5f * Mth.abs(90 - (float) VehicleVecUtils.calculateAngle(this.getDeltaMovement(), this.getViewVector(1))) / 90;
-            this.setDeltaMovement(this.getDeltaMovement().add(this.getViewVector(1).normalize().scale(0.05 * getDeltaMovement().dot(getViewVector(1)))));
-            this.setDeltaMovement(this.getDeltaMovement().multiply(f0, 0.99, f0));
-        } else {
-            this.setDeltaMovement(this.getDeltaMovement().multiply(0.99, 0.99, 0.99));
-        }
-
-        if (this.isInWater()) {
-            float f1 = (float) (0.7f - (0.04f * Math.min(VehicleVecUtils.getSubmergedHeight(this), this.getBbHeight())) + 0.08f * Mth.abs(90 - (float) VehicleVecUtils.calculateAngle(this.getDeltaMovement(), this.getViewVector(1))) / 90);
-            this.setDeltaMovement(this.getDeltaMovement().add(this.getViewVector(1).normalize().scale(0.04 * getDeltaMovement().dot(getViewVector(1)))));
-            this.setDeltaMovement(this.getDeltaMovement().multiply(f1, 0.85, f1));
-        }
-
-        if (cooldown > 0) {
-            cooldown--;
-        }
-
-        interactionTick *= 0.94;
-
-        if (level() instanceof ServerLevel) {
-            entityData.set(SHOOT_PITCH, (float) VehicleVecUtils.getXRotFromVector(getBarrelVector(1)));
-            entityData.set(SHOOT_YAW, (float) -VehicleVecUtils.getYRotFromVector(getBarrelVector(1)));
-        }
-
-        entityData.set(BODY_YAW, entityData.get(BODY_YAW) * 0.8f);
-        setYRot(getYRot() + entityData.get(BODY_YAW));
-
-        this.refreshDimensions();
-    }
-
-    @Override
-    public void travel() {
-        float diffY = entityData.get(TARGET_YAW) - getTurretYRot();
-        this.setTurretYRot(Mth.clamp(this.getTurretYRot() + 0.1f * diffY, -getTurretMaxYaw(), -getTurretMinYaw()));
-
-        float diffX = entityData.get(TARGET_PITCH) - getTurretXRot();
-        this.setTurretXRot(Mth.clamp(this.getTurretXRot() + 0.1f * diffX, -getTurretMaxPitch(), -getTurretMinPitch()));
-
-        double s0 = getDeltaMovement().dot(this.getViewVector(1));
-
-        this.setLeftWheelRot((float) (this.getLeftWheelRot() - 1.167 * s0));
-        this.setRightWheelRot((float) (this.getRightWheelRot() - 1.167 * s0));
-    }
-
-    public Vec3 getShootPos(float pPartialTicks) {
-        Matrix4d transform = getBarrelTransform(pPartialTicks);
-        Vector4d rootPosition = transformPosition(transform, 0, 0.000625, -0.44625);
-        return new Vec3(rootPosition.x, rootPosition.y, rootPosition.z);
-    }
-
-    @Override
-    public int getMaxStackSize() {
-        return 1;
-    }
-
-    @Override
-    public boolean canPlaceItem(int slot, @NotNull ItemStack stack) {
-        return false;
-    }
-
-    @Override
-    public @NotNull List<OBB> getOBBs() {
-        return List.of(this.barrel[0], this.barrel[1], this.barrel[2], this.barrel[3], this.barrel[4], this.barrel[5], this.barrel[6], this.barrel[7], this.barrel[8], this.barrel[9], this.barrel[10], this.barrel[11],
-                this.hoe1, this.hoe2, this.yawController, this.pitchController, this.wheel1, this.wheel2, this.body1, this.body2);
-    }
-
-    @Override
-    public void updateOBB() {
-        Matrix4d transform = getVehicleTransform(1);
-
-        // 驻锄位置
-        Vector4d worldPosition = transformPosition(transform, 0.875, 0.1875, -1.625);
-        this.hoe1.center.set(new Vector3f((float) worldPosition.x, (float) worldPosition.y, (float) worldPosition.z));
-        this.hoe1.updateRotation(VectorTool.combineRotations(1, this));
-
-        Vector4d worldPosition2 = transformPosition(transform, -0.875, 0.1875, -1.625);
-        this.hoe2.center.set(new Vector3f((float) worldPosition2.x, (float) worldPosition2.y, (float) worldPosition2.z));
-        this.hoe2.updateRotation(VectorTool.combineRotations(1, this));
-
-        Vector4d worldPositionW = transformPosition(transform, 0.90625, 0.390625, 0.1071875);
-        this.wheel1.center.set(new Vector3f((float) worldPositionW.x, (float) worldPositionW.y, (float) worldPositionW.z));
-        this.wheel1.updateRotation(VectorTool.combineRotations(1, this));
-
-        Vector4d worldPositionW2 = transformPosition(transform, -0.90625, 0.390625, 0.1071875);
-        this.wheel2.center.set(new Vector3f((float) worldPositionW2.x, (float) worldPositionW2.y, (float) worldPositionW2.z));
-        this.wheel2.updateRotation(VectorTool.combineRotations(1, this));
-
-        Vector4d worldPositionBody2 = transformPosition(transform, 0, 0.42546875, -0.090625);
-        this.body2.center.set(new Vector3f((float) worldPositionBody2.x, (float) worldPositionBody2.y, (float) worldPositionBody2.z));
-        this.body2.updateRotation(VectorTool.combineRotationsBarrel(1, this));
-
-        Matrix4d transformT = getTurretTransform(1);
-
-        Vector4d worldPositionYaw = transformPosition(transformT, 0.62625, 0.0396875, -0.5);
-        this.yawController.center.set(new Vector3f((float) worldPositionYaw.x, (float) worldPositionYaw.y, (float) worldPositionYaw.z));
-        this.yawController.updateRotation(VectorTool.combineRotationsTurret(1, this));
-
-        Vector4d worldPositionPitch = transformPosition(transformT, 0.7825, 0.5771875, -0.024375);
-        this.pitchController.center.set(new Vector3f((float) worldPositionPitch.x, (float) worldPositionPitch.y, (float) worldPositionPitch.z));
-        this.pitchController.updateRotation(VectorTool.combineRotationsTurret(1, this));
-
-        Matrix4d transformB = getBarrelTransform(1);
-
-        double i = 0.24375f;
-
-        setBarrelOBB(0, -0.3659375, 0.244375);
-        setBarrelOBB(1, -0.3659375 + i, 0.244375);
-        setBarrelOBB(2, -0.3659375 + 2 * i, 0.244375);
-        setBarrelOBB(3, -0.3659375 + 3 * i, 0.244375);
-        setBarrelOBB(4, -0.3659375, 0.244375 - i);
-        setBarrelOBB(5, -0.3659375 + i, 0.244375 - i);
-        setBarrelOBB(6, -0.3659375 + 2 * i, 0.244375 - i);
-        setBarrelOBB(7, -0.3659375 + 3 * i, 0.244375 - i);
-        setBarrelOBB(8, -0.3659375, 0.244375 - 2 * i);
-        setBarrelOBB(9, -0.3659375 + i, 0.244375 - 2 * i);
-        setBarrelOBB(10, -0.3659375 + 2 * i, 0.244375 - 2 * i);
-        setBarrelOBB(11, -0.3659375 + 3 * i, 0.244375 - 2 * i);
-
-        Vector4d worldPositionBody1 = transformPosition(transformB, 0, 0, 0.3740625);
-        this.body1.center.set(new Vector3f((float) worldPositionBody1.x, (float) worldPositionBody1.y, (float) worldPositionBody1.z));
-        this.body1.updateRotation(VectorTool.combineRotationsBarrel(1, this));
-    }
-
-    private void setBarrelOBB(int index, double x, double y) {
-        Vector4d vec = transformPosition(getBarrelTransform(1), x, y, -0.44625);
-        this.barrel[index].center.set(new Vector3f((float) vec.x, (float) vec.y, (float) vec.z));
-        this.barrel[index].updateRotation(VectorTool.combineRotationsBarrel(1, this));
-    }
-
-    @Override
-    public void setChanged() {
-        super.setChanged();
-        var list = new ArrayList<Integer>();
-        for (var item : this.getItems()) {
-            if (item.getItem() instanceof MediumRocketItem mediumRocketItem) {
-                list.add(mediumRocketItem.type.ordinal());
-            } else {
-                list.add(-1);
+            this.cooldown = 10;
+            if (this.level() instanceof ServerLevel serverLevel) {
+               ParticleTool.spawnMediumCannonMuzzleParticles(barrelVector.scale(-1.0), shootPos.add(barrelVector.scale(-0.5)), serverLevel, this);
+               ParticleTool.spawnMediumCannonMuzzleParticles(barrelVector.scale(-1.0), shootPos.add(barrelVector.scale(-1.5)), serverLevel, this);
+               ParticleTool.spawnMediumCannonMuzzleParticles(barrelVector, shootPos.add(barrelVector.scale(1.5)), serverLevel, this);
             }
-        }
-        this.entityData.set(LOADED_AMMO, list);
-    }
+
+            gunData.shakePlayers(this);
+         }
+      }
+   }
+
+   @Override
+   protected void beforeVehicleTick() {
+      this.setTurretYRotO(this.getTurretYRot());
+      this.setTurretXRotO(this.getTurretXRot());
+      this.setLeftWheelRotO(this.getLeftWheelRot());
+      this.setRightWheelRotO(this.getRightWheelRot());
+      super.beforeVehicleTick();
+   }
+
+   @Override
+   protected void afterVehicleTick() {
+      super.afterVehicleTick();
+      double fluidFloat = 0.052 * VehicleVecUtils.getSubmergedHeight(this);
+      this.setDeltaMovement(this.getDeltaMovement().add(0.0, fluidFloat, 0.0));
+      if (this.onGround()) {
+         float f0 = 0.35F + 0.5F * Mth.abs(90.0F - (float)VehicleVecUtils.calculateAngle(this.getDeltaMovement(), this.getViewVector(1.0F))) / 90.0F;
+         this.setDeltaMovement(
+            this.getDeltaMovement().add(this.getViewVector(1.0F).normalize().scale(0.05 * this.getDeltaMovement().dot(this.getViewVector(1.0F))))
+         );
+         this.setDeltaMovement(this.getDeltaMovement().multiply(f0, 0.99, f0));
+      } else {
+         this.setDeltaMovement(this.getDeltaMovement().multiply(0.99, 0.99, 0.99));
+      }
+
+      if (this.isInWater()) {
+         float f1 = (float)(
+            0.7F
+               - 0.04F * Math.min(VehicleVecUtils.getSubmergedHeight(this), this.getBbHeight())
+               + 0.08F * Mth.abs(90.0F - (float)VehicleVecUtils.calculateAngle(this.getDeltaMovement(), this.getViewVector(1.0F))) / 90.0F
+         );
+         this.setDeltaMovement(
+            this.getDeltaMovement().add(this.getViewVector(1.0F).normalize().scale(0.04 * this.getDeltaMovement().dot(this.getViewVector(1.0F))))
+         );
+         this.setDeltaMovement(this.getDeltaMovement().multiply(f1, 0.85, f1));
+      }
+
+      if (this.cooldown > 0) {
+         this.cooldown--;
+      }
+
+      this.interactionTick *= 0.94;
+      if (this.level() instanceof ServerLevel) {
+         this.entityData.set(SHOOT_PITCH, (float)VehicleVecUtils.getXRotFromVector(this.getBarrelVector(1.0F)));
+         this.entityData.set(SHOOT_YAW, (float)(-VehicleVecUtils.getYRotFromVector(this.getBarrelVector(1.0F))));
+      }
+
+      this.entityData.set(BODY_YAW, (Float)this.entityData.get(BODY_YAW) * 0.8F);
+      this.setYRot(this.getYRot() + (Float)this.entityData.get(BODY_YAW));
+      this.refreshDimensions();
+   }
+
+   @Override
+   public void travel() {
+      float diffY = (Float)this.entityData.get(TARGET_YAW) - this.getTurretYRot();
+      this.setTurretYRot(Mth.clamp(this.getTurretYRot() + 0.1F * diffY, -this.getTurretMaxYaw(), -this.getTurretMinYaw()));
+      float diffX = (Float)this.entityData.get(TARGET_PITCH) - this.getTurretXRot();
+      this.setTurretXRot(Mth.clamp(this.getTurretXRot() + 0.1F * diffX, -this.getTurretMaxPitch(), -this.getTurretMinPitch()));
+      double s0 = this.getDeltaMovement().dot(this.getViewVector(1.0F));
+      this.setLeftWheelRot((float)(this.getLeftWheelRot() - 1.167 * s0));
+      this.setRightWheelRot((float)(this.getRightWheelRot() - 1.167 * s0));
+   }
+
+   public Vec3 getShootPos(float pPartialTicks) {
+      Matrix4d transform = this.getBarrelTransform(pPartialTicks);
+      Vector4d rootPosition = this.transformPosition(transform, 0.0, 6.25E-4, -0.44625);
+      return new Vec3(rootPosition.x, rootPosition.y, rootPosition.z);
+   }
+
+   @Override
+   public int getMaxStackSize() {
+      return 1;
+   }
+
+   @Override
+   public boolean canPlaceItem(int slot, @NotNull ItemStack stack) {
+      return false;
+   }
+
+   @NotNull
+   @Override
+   public List<OBB> getOBBs() {
+      return List.of(
+         this.barrel[0],
+         this.barrel[1],
+         this.barrel[2],
+         this.barrel[3],
+         this.barrel[4],
+         this.barrel[5],
+         this.barrel[6],
+         this.barrel[7],
+         this.barrel[8],
+         this.barrel[9],
+         this.barrel[10],
+         this.barrel[11],
+         this.hoe1,
+         this.hoe2,
+         this.yawController,
+         this.pitchController,
+         this.wheel1,
+         this.wheel2,
+         this.body1,
+         this.body2
+      );
+   }
+
+   @Override
+   public void updateOBB() {
+      Matrix4d transform = this.getVehicleTransform(1.0F);
+      Vector4d worldPosition = this.transformPosition(transform, 0.875, 0.1875, -1.625);
+      this.hoe1.center.set(new Vector3f((float)worldPosition.x, (float)worldPosition.y, (float)worldPosition.z));
+      this.hoe1.updateRotation(VectorTool.combineRotations(1.0F, this));
+      Vector4d worldPosition2 = this.transformPosition(transform, -0.875, 0.1875, -1.625);
+      this.hoe2.center.set(new Vector3f((float)worldPosition2.x, (float)worldPosition2.y, (float)worldPosition2.z));
+      this.hoe2.updateRotation(VectorTool.combineRotations(1.0F, this));
+      Vector4d worldPositionW = this.transformPosition(transform, 0.90625, 0.390625, 0.1071875);
+      this.wheel1.center.set(new Vector3f((float)worldPositionW.x, (float)worldPositionW.y, (float)worldPositionW.z));
+      this.wheel1.updateRotation(VectorTool.combineRotations(1.0F, this));
+      Vector4d worldPositionW2 = this.transformPosition(transform, -0.90625, 0.390625, 0.1071875);
+      this.wheel2.center.set(new Vector3f((float)worldPositionW2.x, (float)worldPositionW2.y, (float)worldPositionW2.z));
+      this.wheel2.updateRotation(VectorTool.combineRotations(1.0F, this));
+      Vector4d worldPositionBody2 = this.transformPosition(transform, 0.0, 0.42546875, -0.090625);
+      this.body2.center.set(new Vector3f((float)worldPositionBody2.x, (float)worldPositionBody2.y, (float)worldPositionBody2.z));
+      this.body2.updateRotation(VectorTool.combineRotationsBarrel(1.0F, this));
+      Matrix4d transformT = this.getTurretTransform(1.0F);
+      Vector4d worldPositionYaw = this.transformPosition(transformT, 0.62625, 0.0396875, -0.5);
+      this.yawController.center.set(new Vector3f((float)worldPositionYaw.x, (float)worldPositionYaw.y, (float)worldPositionYaw.z));
+      this.yawController.updateRotation(VectorTool.combineRotationsTurret(1.0F, this));
+      Vector4d worldPositionPitch = this.transformPosition(transformT, 0.7825, 0.5771875, -0.024375);
+      this.pitchController.center.set(new Vector3f((float)worldPositionPitch.x, (float)worldPositionPitch.y, (float)worldPositionPitch.z));
+      this.pitchController.updateRotation(VectorTool.combineRotationsTurret(1.0F, this));
+      Matrix4d transformB = this.getBarrelTransform(1.0F);
+      double i = 0.24375F;
+      this.setBarrelOBB(0, -0.3659375, 0.244375);
+      this.setBarrelOBB(1, -0.3659375 + i, 0.244375);
+      this.setBarrelOBB(2, -0.3659375 + 2.0 * i, 0.244375);
+      this.setBarrelOBB(3, -0.3659375 + 3.0 * i, 0.244375);
+      this.setBarrelOBB(4, -0.3659375, 0.244375 - i);
+      this.setBarrelOBB(5, -0.3659375 + i, 0.244375 - i);
+      this.setBarrelOBB(6, -0.3659375 + 2.0 * i, 0.244375 - i);
+      this.setBarrelOBB(7, -0.3659375 + 3.0 * i, 0.244375 - i);
+      this.setBarrelOBB(8, -0.3659375, 0.244375 - 2.0 * i);
+      this.setBarrelOBB(9, -0.3659375 + i, 0.244375 - 2.0 * i);
+      this.setBarrelOBB(10, -0.3659375 + 2.0 * i, 0.244375 - 2.0 * i);
+      this.setBarrelOBB(11, -0.3659375 + 3.0 * i, 0.244375 - 2.0 * i);
+      Vector4d worldPositionBody1 = this.transformPosition(transformB, 0.0, 0.0, 0.3740625);
+      this.body1.center.set(new Vector3f((float)worldPositionBody1.x, (float)worldPositionBody1.y, (float)worldPositionBody1.z));
+      this.body1.updateRotation(VectorTool.combineRotationsBarrel(1.0F, this));
+   }
+
+   private void setBarrelOBB(int index, double x, double y) {
+      Vector4d vec = this.transformPosition(this.getBarrelTransform(1.0F), x, y, -0.44625);
+      this.barrel[index].center.set(new Vector3f((float)vec.x, (float)vec.y, (float)vec.z));
+      this.barrel[index].updateRotation(VectorTool.combineRotationsBarrel(1.0F, this));
+   }
+
+   @Override
+   public void setChanged() {
+      super.setChanged();
+      ArrayList<Integer> list = new ArrayList<>();
+
+      for (ItemStack item : this.getItems()) {
+         if (item.getItem() instanceof MediumRocketItem mediumRocketItem) {
+            list.add(mediumRocketItem.type.ordinal());
+         } else {
+            list.add(-1);
+         }
+      }
+
+      this.entityData.set(LOADED_AMMO, list);
+   }
 }

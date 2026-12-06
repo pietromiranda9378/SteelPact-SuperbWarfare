@@ -8,12 +8,14 @@ import com.atsuishio.superbwarfare.entity.projectile.JavelinMissileEntity;
 import com.atsuishio.superbwarfare.init.ModRarities;
 import com.atsuishio.superbwarfare.init.ModSounds;
 import com.atsuishio.superbwarfare.item.gun.GunGeoItem;
+import com.atsuishio.superbwarfare.item.gun.ProjectileFactory;
 import com.atsuishio.superbwarfare.network.NetworkRegistry;
 import com.atsuishio.superbwarfare.network.message.receive.ShootClientMessage;
 import com.atsuishio.superbwarfare.perk.Perk;
 import com.atsuishio.superbwarfare.tools.EntityFindUtil;
 import com.atsuishio.superbwarfare.tools.ParticleTool;
 import com.atsuishio.superbwarfare.tools.SoundTool;
+import com.atsuishio.superbwarfare.tools.blast.TntEquivalents;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
@@ -66,6 +68,9 @@ public class JavelinItem extends GunGeoItem {
 
         if (shooter.level() instanceof ServerLevel serverLevel) {
             Entity targetEntity = EntityFindUtil.findEntity(serverLevel, String.valueOf(targetUUID));
+            if (targetEntity != null && !ProjectileFactory.isLockTargetAllowed(parameters, targetEntity)) {
+                targetEntity = null;
+            }
             int guideType = targetEntity == null ? 1 : 0;
 
             JavelinMissileEntity missileEntity = new JavelinMissileEntity(shooter, level,
@@ -74,6 +79,7 @@ public class JavelinItem extends GunGeoItem {
                     data.get(GunProp.EXPLOSION_RADIUS).floatValue(),
                     guideType,
                     targetPos);
+            TntEquivalents.stamp(missileEntity, data);
 
             for (Perk.Type type : Perk.Type.getEntries()) {
                 var instance = data.perk.getInstances(type);

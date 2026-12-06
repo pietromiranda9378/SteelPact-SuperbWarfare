@@ -1,5 +1,7 @@
 package com.atsuishio.superbwarfare.data.gun
 
+import com.atsuishio.superbwarfare.api.vehicle.weapon.VehicleWeaponGuidanceContext
+import com.atsuishio.superbwarfare.api.weapon.ShotFrameReference
 import net.minecraft.server.level.ServerLevel
 import net.minecraft.world.entity.Entity
 import net.minecraft.world.phys.Vec3
@@ -30,5 +32,12 @@ data class ShootParameters(
     @JvmField val spread: Double,
     @JvmField val zoom: Boolean,
     @JvmField val targetEntityUUID: UUID?,
-    @JvmField val targetPos: Vec3?
+    @JvmField val targetPos: Vec3?,
+    val emitNativeSound: Boolean = true,
+    val effectPosition: Vec3? = null,
+    val effectDirection: Vec3? = null,
+    val frameReference: ShotFrameReference? = null,
+    val weaponGuidanceContext: VehicleWeaponGuidanceContext? = null,
+    val projectileData: GunData? = null,
+    val projectileBeltTracer: ProjectileBeltTracer? = null
 )

@@ -121,14 +121,6 @@ class ModBlockStateProvider(output: PackOutput, exFileHelper: ExistingFileHelper
         return ForgeRegistries.BLOCKS.getKey(block)
     }
 
-    private fun blockItem(blockRegistryObject: RegistryObject<Block>) {
-        simpleBlockItem(
-            blockRegistryObject.get(), UncheckedModelFile(
-                "${Mod.MODID}:block/${ForgeRegistries.BLOCKS.getKey(blockRegistryObject.get())!!.path}"
-            )
-        )
-    }
-
     private fun blockWithItem(blockRegistryObject: RegistryObject<Block>) {
         simpleBlockWithItem(blockRegistryObject.get(), cubeAll(blockRegistryObject.get()))
     }

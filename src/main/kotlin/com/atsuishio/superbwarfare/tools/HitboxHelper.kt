@@ -74,6 +74,15 @@ object HitboxHelper {
     }
 
     @JvmStatic
+    fun recordedTicks(entity: Player): Int = PLAYER_HITBOXES[entity]?.size ?: 0
+
+    @JvmStatic
+    fun maxRecords(): Int = SAVE_TICK.toInt()
+
+    @JvmStatic
+    fun recordedPositions(entity: Player): List<Vec3> = PLAYER_POSITION[entity]?.toList() ?: emptyList()
+
+    @JvmStatic
     fun getVelocity(entity: Player, ping: Int): Vec3 {
         if (PLAYER_VELOCITY.containsKey(entity)) {
             val velocities = PLAYER_VELOCITY[entity]!!

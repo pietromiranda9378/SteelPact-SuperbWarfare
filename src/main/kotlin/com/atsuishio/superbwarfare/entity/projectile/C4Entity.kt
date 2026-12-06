@@ -8,6 +8,7 @@ import com.atsuishio.superbwarfare.init.ModSounds
 import com.atsuishio.superbwarfare.tools.CustomExplosion
 import com.atsuishio.superbwarfare.tools.EntityFindUtil
 import com.atsuishio.superbwarfare.tools.ParticleTool
+import com.atsuishio.superbwarfare.tools.blast.TntBlast
 import net.minecraft.core.BlockPos
 import net.minecraft.core.particles.ParticleTypes
 import net.minecraft.core.registries.Registries
@@ -398,7 +399,7 @@ open class C4Entity : Entity, OwnableEntity {
             }
         }
 
-        if (this.level() is ServerLevel && ExplosionConfig.EXPLOSION_DESTROY.get() && ExplosionConfig.EXTRA_EXPLOSION_EFFECT.get()) {
+        if (this.level() is ServerLevel && ExplosionConfig.extraBlockEffects()) {
             val aabb = AABB(pos, pos).inflate(2.0)
             BlockPos.betweenClosedStream(aabb).toList().forEach {
                 val hard = this.level().getBlockState(it).block.defaultDestroyTime()
@@ -414,6 +415,7 @@ open class C4Entity : Entity, OwnableEntity {
             .radius(ExplosionConfig.C4_EXPLOSION_RADIUS.get().toFloat())
             .position(pos)
             .withParticleType(ParticleTool.ParticleType.HUGE)
+            .tntEquivalent(TntBlast.configuredCharge(this, ExplosionConfig.C4_TNT_EQUIVALENT_KG, "superbwarfare:c4"))
             .explode()
 
         this.discard()

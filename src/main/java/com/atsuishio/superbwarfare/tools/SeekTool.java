@@ -26,8 +26,11 @@ import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.Comparator;
+import java.util.IdentityHashMap;
 import java.util.List;
+import java.util.Set;
 import java.util.function.BiPredicate;
 import java.util.function.Predicate;
 import java.util.stream.Stream;
@@ -69,6 +72,20 @@ public class SeekTool {
                 .notFriendly()
                 .noClip()
                 .build();
+    }
+
+    @Nullable
+    public static Entity seekDecoy(Entity entity, double seekRange, double seekAngle) {
+        return new Builder(entity)
+                .filter(e -> e.getType().is(ModTags.EntityTypes.DECOY))
+                .withinRange(seekRange)
+                .withinAngle(seekAngle)
+                .baseFilter()
+                .smokeFilter()
+                .noVehicle()
+                .notFriendly()
+                .noClip()
+                .buildFirst();
     }
 
     public static List<Entity> seekLivingEntitiesThroughWall(Entity entity, double range, double angle) {
@@ -310,6 +327,12 @@ public class SeekTool {
         @NotNull
         private final Entity entity;
         private final List<Predicate<Entity>> filters = new ArrayList<>();
+        private Set<Entity> syncedHostile;
+
+        public Builder filter(Predicate<Entity> predicate) {
+            this.filters.add(predicate);
+            return this;
+        }
 
         public Builder(@NotNull Entity entity) {
             this(entity, true);
@@ -320,6 +343,26 @@ public class SeekTool {
             if (excludeSelf) {
                 this.filters.add(e -> e != this.entity);
             }
+        }
+
+        @Nullable
+        public Entity buildFirst() {
+            var entities = EntityFindUtil.getEntities(entity.level()).getAll().spliterator();
+            var stream = StreamSupport.stream(entities, false);
+            if (entity.level().isClientSide) {
+                var clientEntities = ClientSyncedEntityHandler.getSyncedHostileEntities(entity.level());
+                if (!clientEntities.isEmpty()) {
+                    stream = Stream.concat(stream, clientEntities.stream());
+                }
+            }
+            return stream.filter(e -> {
+                        for (var f : this.filters) {
+                            if (!f.test(e)) return false;
+                        }
+                        return true;
+                    })
+                    .findFirst()
+                    .orElse(null);
         }
 
         public List<Entity> build() {
@@ -423,11 +466,21 @@ public class SeekTool {
             return this;
         }
 
+        private Set<Entity> syncedHostile() {
+            if (this.syncedHostile == null) {
+                this.syncedHostile = Collections.newSetFromMap(new IdentityHashMap<>());
+                this.syncedHostile.addAll(ClientSyncedEntityHandler.getSyncedHostileEntities(entity.level()));
+            }
+            return this.syncedHostile;
+        }
+
         public Builder withinRange(double range) {
             this.filters.add(e -> {
-                var clientEntities = ClientSyncedEntityHandler.getSyncedHostileEntities(entity.level());
-                if (!clientEntities.isEmpty() && entity.level().isClientSide && entity instanceof Player player && (player.level().getEntity(e.getId()) == null || clientEntities.contains(e))) {
-                    return true;
+                if (entity.level().isClientSide && entity instanceof Player player) {
+                    var clientEntities = syncedHostile();
+                    if (!clientEntities.isEmpty() && (player.level().getEntity(e.getId()) == null || clientEntities.contains(e))) {
+                        return true;
+                    }
                 }
 
                 if (e instanceof VehicleEntity vehicle) {
@@ -440,9 +493,9 @@ public class SeekTool {
 
         public Builder withinRangeSeekWeapon(double range, double maxGuidedRange, boolean affectedByStealthTarget, boolean canGuidedByRadar) {
             this.filters.add(e -> {
-                if (canGuidedByRadar) {
-                    var clientEntities = ClientSyncedEntityHandler.getSyncedHostileEntities(entity.level());
-                    if (!clientEntities.isEmpty() && entity.level().isClientSide && entity instanceof Player player && (player.level().getEntity(e.getId()) == null || clientEntities.contains(e))) {
+                if (canGuidedByRadar && entity.level().isClientSide && entity instanceof Player player) {
+                    var clientEntities = syncedHostile();
+                    if (!clientEntities.isEmpty() && (player.level().getEntity(e.getId()) == null || clientEntities.contains(e))) {
                         return e.position().distanceToSqr(this.entity.getEyePosition()) <= maxGuidedRange * maxGuidedRange;
                     }
                 }

@@ -3,8 +3,25 @@ package com.atsuishio.superbwarfare.resource;
 import com.atsuishio.superbwarfare.data.ObjectToList;
 import com.google.gson.annotations.SerializedName;
 import net.minecraft.resources.ResourceLocation;
+import org.jetbrains.annotations.Nullable;
 
 public class ModelResource {
+
+    @SerializedName("GeometryBackend")
+    private ResourceLocation geometryBackend;
+
+    @SerializedName("WreckTexture")
+    private ResourceLocation wreckTexture;
+
+    @Nullable
+    public ResourceLocation getGeometryBackend() {
+        return geometryBackend;
+    }
+
+    @Nullable
+    public ResourceLocation getWreckTexture() {
+        return wreckTexture;
+    }
 
     @SerializedName("Animation")
     public ResourceLocation animation;

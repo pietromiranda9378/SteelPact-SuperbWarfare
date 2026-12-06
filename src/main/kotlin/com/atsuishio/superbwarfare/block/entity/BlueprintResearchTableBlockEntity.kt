@@ -7,7 +7,7 @@ import com.atsuishio.superbwarfare.init.ModRecipes
 import com.atsuishio.superbwarfare.init.ModTags
 import com.atsuishio.superbwarfare.inventory.menu.BlueprintResearchTableMenu
 import com.atsuishio.superbwarfare.recipe.ResearchingRecipe
-import com.atsuishio.superbwarfare.tools.isSameItemStack
+import com.atsuishio.superbwarfare.tools.MinecraftUtil.isSameItemStack
 import net.minecraft.core.BlockPos
 import net.minecraft.core.Direction
 import net.minecraft.core.NonNullList

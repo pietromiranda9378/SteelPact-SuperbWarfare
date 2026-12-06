@@ -26,12 +26,7 @@ enum class FireMode(name: String) {
 
     companion object {
         fun tryParse(value: String?): FireMode {
-            for (enumConstant in FireMode.entries) {
-                if (enumConstant.toString() == value) {
-                    return enumConstant
-                }
-            }
-            return SEMI
+            return entries.firstOrNull { it.typeName == value } ?: SEMI
         }
     }
 }

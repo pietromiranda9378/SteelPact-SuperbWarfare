@@ -1,7 +1,7 @@
 package com.atsuishio.superbwarfare.recipe
 
 import com.atsuishio.superbwarfare.init.ModPotions
-import com.atsuishio.superbwarfare.tools.isSameItemStack
+import com.atsuishio.superbwarfare.tools.MinecraftUtil.isSameItemStack
 import net.minecraft.world.item.ItemStack
 import net.minecraft.world.item.Items
 import net.minecraft.world.item.alchemy.Potion

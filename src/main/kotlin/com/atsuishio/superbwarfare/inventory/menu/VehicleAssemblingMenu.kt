@@ -5,7 +5,7 @@ import com.atsuishio.superbwarfare.init.ModBlocks
 import com.atsuishio.superbwarfare.init.ModMenuTypes
 import com.atsuishio.superbwarfare.network.message.receive.FinishAssemblingVehicleMessage
 import com.atsuishio.superbwarfare.recipe.vehicle.VehicleAssemblingRecipe
-import com.atsuishio.superbwarfare.tools.sendPacketTo
+import com.atsuishio.superbwarfare.tools.MinecraftUtil.sendPacketTo
 import it.unimi.dsi.fastutil.ints.Int2IntArrayMap
 import net.minecraft.resources.ResourceLocation
 import net.minecraft.server.level.ServerPlayer

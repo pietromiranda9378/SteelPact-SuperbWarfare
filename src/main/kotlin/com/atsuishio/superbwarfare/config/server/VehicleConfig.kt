@@ -1,5 +1,6 @@
 package com.atsuishio.superbwarfare.config.server
 
+import com.atsuishio.superbwarfare.api.vehicle.flight.FixedWingArcade
 import com.atsuishio.superbwarfare.config.buildServerConfig
 import net.minecraft.world.entity.EntityType
 import net.minecraftforge.registries.ForgeRegistries
@@ -57,6 +58,28 @@ object VehicleConfig {
         comment("Allow certain vehicles to load chunks")
         comment("是否允许部分载具加载区块")
         define("vehicle_chunk_loading", true)
+    }
+
+    @JvmField
+    val GUN_STABILIZER_SIMULATION = buildServerConfig {
+        comment("Simulate each ground vehicle's gun stabilizer (none / generation 1-3, as its pack declares).")
+        comment("Off: every player-laid turret holds its world aim perfectly, limited only by traverse speed.")
+        define("gun_stabilizer_simulation", true)
+    }
+
+    @JvmField
+    val FAST_FLIGHT_CHUNK_RADIUS = buildServerConfig {
+        comment("Chunks of real terrain kept around a player flying an aircraft fast (Voxy or similar draws beyond).")
+        comment("A fast flier otherwise loads and saves a view-distance-wide band of chunks at jet speed. 0 = vanilla.")
+        defineInRange("fast_flight_chunk_radius", 4, 0, 32)
+    }
+
+    @JvmField
+    val ENTITY_TRACKING_INDEX = buildServerConfig {
+        comment("A moving player re-checks only the entities that can be within its tracking range or that it already")
+        comment("sees, instead of every entity in the dimension. Same entities shown and hidden; turn off if another")
+        comment("mod widens vanilla entity tracking ranges beyond the view distance.")
+        define("entity_tracking_index", true)
     }
 
     @JvmField
@@ -120,6 +143,57 @@ object VehicleConfig {
         comment("List of entity types that can be scanned by radar")
         comment("能够被雷达扫描的实体类型白名单")
         defineList("scan_white_list", listOf("ywzj_vehicle:*")) { true }
+    }
+
+    @JvmField
+    val FLIGHT_ACCELERATION_ASSIST = buildServerConfig {
+        push("flight_arcade")
+
+        comment("Engine surplus multiplier at rest, fading to 1 at each aircraft's top speed (1 = reference physics)")
+        defineInRange("acceleration_assist", FixedWingArcade.ARCADE_DEFAULTS.accelerationAssist, 1.0, 6.0)
+    }
+
+    @JvmField
+    val FLIGHT_SPOOL_MULTIPLIER = buildServerConfig {
+        comment("Throttle spool speed multiplier (1 = reference)")
+        defineInRange("spool_multiplier", FixedWingArcade.ARCADE_DEFAULTS.spoolMultiplier, 0.25, 6.0)
+    }
+
+    @JvmField
+    val FLIGHT_INDUCED_DRAG_SCALE = buildServerConfig {
+        comment("Induced drag share: lower bleeds less energy in turns, climbs and slow flight (1 = reference)")
+        defineInRange("induced_drag_scale", FixedWingArcade.ARCADE_DEFAULTS.inducedDragScale, 0.2, 2.0)
+    }
+
+    @JvmField
+    val FLIGHT_TURN_LOAD_ASSIST = buildServerConfig {
+        comment("Gain on load above 1 G in turns (1.12 = reference)")
+        defineInRange("turn_load_assist", FixedWingArcade.ARCADE_DEFAULTS.turnLoadAssist, 1.0, 2.0)
+    }
+
+    @JvmField
+    val FLIGHT_CONTROL_RESPONSE_MULTIPLIER = buildServerConfig {
+        comment("How quickly aircraft answer the stick: rate filter and control-surface travel (1 = reference)")
+        defineInRange("control_response_multiplier", FixedWingArcade.ARCADE_DEFAULTS.controlResponseMultiplier, 0.5, 3.0)
+    }
+
+    @JvmField
+    val FLIGHT_PITCH_RATE_MULTIPLIER = buildServerConfig {
+        comment("Commanded pitch rate multiplier (1 = reference)")
+        defineInRange("pitch_rate_multiplier", FixedWingArcade.ARCADE_DEFAULTS.pitchRateMultiplier, 0.5, 2.0)
+    }
+
+    @JvmField
+    val FLIGHT_ROLL_RATE_MULTIPLIER = buildServerConfig {
+        comment("Commanded roll rate multiplier (1 = reference)")
+        defineInRange("roll_rate_multiplier", FixedWingArcade.ARCADE_DEFAULTS.rollRateMultiplier, 0.5, 2.0)
+    }
+
+    @JvmField
+    val FLIGHT_STORE_WEIGHT_SCALE = buildServerConfig {
+        comment("Share of the fitted munitions' and tanks' real mass that planes and helicopters feel (1 = full real weight, 0 = weightless; their drag still counts)")
+        defineInRange("store_weight_scale", 0.5, 0.0, 1.0)
+            .also { pop() }
     }
 
     @JvmField

@@ -1,7 +1,6 @@
 package com.atsuishio.superbwarfare.data.gun
 
 import com.atsuishio.superbwarfare.Mod
-import com.atsuishio.superbwarfare.Mod.Companion.loc
 import com.atsuishio.superbwarfare.annotation.ServerOnly
 import com.atsuishio.superbwarfare.data.IDBasedData
 import com.atsuishio.superbwarfare.data.ModColor
@@ -118,11 +117,25 @@ class DefaultGunData : IDBasedData<DefaultGunData> {
     @JvmField
     @ServerOnly
     @SerialName("Projectile")
-    var projectile: StringToObject<ProjectileInfo> = StringToObject(ProjectileInfo())
+    var projectile: @kotlinx.serialization.Contextual StringToObject<ProjectileInfo> = StringToObject(ProjectileInfo())
 
     fun projectile(): ProjectileInfo {
         return projectile.value
     }
+
+    @ServerOnly
+    @SerialName("ProjectileBelt")
+    var projectileBelt: ProjectileBeltProfile? = null
+
+    @ServerOnly
+    @SerialName("ProjectileBeltAmmoType")
+    var projectileBeltAmmoType: ObjectToList<@kotlinx.serialization.Contextual StringToObject<AmmoConsumer>> = ObjectToList()
+
+    @SerialName("RequiresRetractedLandingGear")
+    var requiresRetractedLandingGear = false
+
+    @SerialName("NominalBallistics")
+    var nominalBallistics: NominalBallisticsDescriptor? = null
 
     @ServerOnly
     @SerialName("ShootPos")
@@ -177,7 +190,7 @@ class DefaultGunData : IDBasedData<DefaultGunData> {
     var bypassesArmor = 0.0
 
     @SerialName("AmmoType")
-    var ammoConsumers: ObjectToList<StringToObject<AmmoConsumer>> = ObjectToList()
+    var ammoConsumers: ObjectToList<@kotlinx.serialization.Contextual StringToObject<AmmoConsumer>> = ObjectToList()
 
     @Transient
     @kotlinx.serialization.Transient
@@ -211,21 +224,35 @@ class DefaultGunData : IDBasedData<DefaultGunData> {
     val fireModes: List<FireModeInfo>
         get() {
             if (fireModesCache == null) {
-                this.fireModesCache = this.availableFireModes.list
-                    .map { c ->
-                        c.value.init()
-                        c.value
-                    }
+                this.fireModesCache = this.availableFireModes.list.map { it.value }
             }
 
             return this.fireModesCache!!
         }
+
+    @SerialName("BeltFed")
+    var beltFed = false
 
     @SerialName("NormalReloadTime")
     var normalReloadTime = 0
 
     @SerialName("EmptyReloadTime")
     var emptyReloadTime = 0
+
+    @SerialName("BarrelMarker")
+    var barrelMarker = false
+
+    @SerialName("DepletionReload")
+    var depletionReload: List<List<Double>> = emptyList()
+
+    @SerialName("MountGroup")
+    var mountGroup = ""
+
+    @SerialName("SimultaneousFireGroup")
+    var simultaneousFireGroup = ""
+
+    @SerialName("SimultaneousFireSpreadMultiplier")
+    var simultaneousFireSpreadMultiplier = 1.0
 
     @SerialName("BoltActionTime")
     var boltActionTime = 0
@@ -275,11 +302,20 @@ class DefaultGunData : IDBasedData<DefaultGunData> {
     @SerialName("ExplosionRadius")
     var explosionRadius = 0.0
 
+    @SerialName("TntEquivalentKg")
+    var tntEquivalentKg = 0.0
+
     @SerialName("Gravity")
     var gravity = 0.05
 
     @SerialName("ShootDelay")
     var shootDelay = 0
+
+    @SerialName("OverheatEnabled")
+    var overheatEnabled = true
+
+    @SerialName("VehicleDirectDamageScale")
+    var vehicleDirectDamageScale = 1.0
 
     @ServerOnly
     @SerialName("HeatPerShoot")
@@ -386,6 +422,14 @@ class DefaultGunData : IDBasedData<DefaultGunData> {
     @SerialName("ProjectileLife")
     var projectileLife = 400
 
+    @ServerOnly
+    @SerialName("ProximityFuzeRadius")
+    var proximityFuzeRadius = 0.0
+
+    @ServerOnly
+    @SerialName("ProximityArmDistance")
+    var proximityArmDistance = 15.0
+
     @SerialName("AddShooterDeltaMovement")
     var addShooterDeltaMovement = false
 
@@ -452,7 +496,7 @@ class DefaultGunData : IDBasedData<DefaultGunData> {
     }
 
     companion object {
-        val DEFAULT_ICON: ResourceLocation = loc("textures/gun_icon/default_icon.png")
+        val DEFAULT_ICON: ResourceLocation = Mod.loc("textures/gun_icon/default_icon.png")
 
     }
 }

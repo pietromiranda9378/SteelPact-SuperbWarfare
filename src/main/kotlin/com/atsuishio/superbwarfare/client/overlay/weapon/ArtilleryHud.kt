@@ -1,6 +1,6 @@
 package com.atsuishio.superbwarfare.client.overlay.weapon
 
-import com.atsuishio.superbwarfare.Mod.Companion.loc
+import com.atsuishio.superbwarfare.Mod
 import com.atsuishio.superbwarfare.client.RenderHelper
 import com.atsuishio.superbwarfare.entity.vehicle.AnnihilatorEntity
 import com.atsuishio.superbwarfare.entity.vehicle.base.VehicleEntity
@@ -23,10 +23,10 @@ import net.minecraftforge.client.gui.overlay.ForgeGui
 @OnlyIn(Dist.CLIENT)
 object ArtilleryHud {
     const val ID: String = "@Artillery"
-    private val COMPASS = loc("textures/overlay/vehicle/base/compass.png")
-    private val ROLL_IND_WHITE = loc("textures/overlay/vehicle/cannon/roll_ind_white.png")
-    private val CANNON_PITCH = loc("textures/overlay/vehicle/cannon/cannon_pitch.png")
-    private val CANNON_PITCH_IND = loc("textures/overlay/vehicle/cannon/cannon_pitch_ind.png")
+    private val COMPASS = Mod.loc("textures/overlay/vehicle/base/compass.png")
+    private val ROLL_IND_WHITE = Mod.loc("textures/overlay/vehicle/cannon/roll_ind_white.png")
+    private val CANNON_PITCH = Mod.loc("textures/overlay/vehicle/cannon/cannon_pitch.png")
+    private val CANNON_PITCH_IND = Mod.loc("textures/overlay/vehicle/cannon/cannon_pitch_ind.png")
 
     fun render(
         vehicle: VehicleEntity,

@@ -9,6 +9,7 @@ import com.atsuishio.superbwarfare.init.ModItems
 import com.atsuishio.superbwarfare.init.ModTags
 import com.atsuishio.superbwarfare.tools.CustomExplosion
 import com.atsuishio.superbwarfare.tools.ParticleTool
+import com.atsuishio.superbwarfare.tools.blast.TntBlast
 import com.atsuishio.superbwarfare.world.saveddata.TDMSavedData.Companion.enabledTDM
 import net.minecraft.core.BlockPos
 import net.minecraft.core.particles.ParticleTypes
@@ -213,7 +214,7 @@ open class Tm62Entity : Entity, OwnableEntity {
             if (trigger) {
                 this.triggerExplode()
 
-                if (ExplosionConfig.EXPLOSION_DESTROY.get() && ExplosionConfig.EXTRA_EXPLOSION_EFFECT.get()) {
+                if (ExplosionConfig.extraBlockEffects()) {
                     val aabb = AABB(position(), position()).inflate(2.0)
                     BlockPos.betweenClosedStream(aabb).toList().forEach {
                         val hard = this.level().getBlockState(it).block.defaultDestroyTime()
@@ -232,6 +233,7 @@ open class Tm62Entity : Entity, OwnableEntity {
             .damage(ExplosionConfig.TM_62_EXPLOSION_DAMAGE.get().toFloat())
             .radius(ExplosionConfig.TM_62_EXPLOSION_RADIUS.get().toFloat())
             .withParticleType(ParticleTool.ParticleType.HUGE)
+            .tntEquivalent(TntBlast.configuredCharge(this, ExplosionConfig.TM_62_TNT_EQUIVALENT_KG, "superbwarfare:tm_62"))
             .explode()
 
         this.discard()

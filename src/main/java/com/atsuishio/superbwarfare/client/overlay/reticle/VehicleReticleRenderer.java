@@ -1,0 +1,184 @@
+package com.atsuishio.superbwarfare.client.overlay.reticle;
+
+import com.mojang.blaze3d.systems.RenderSystem;
+import com.mojang.blaze3d.vertex.BufferBuilder;
+import com.mojang.blaze3d.vertex.BufferUploader;
+import com.mojang.blaze3d.vertex.DefaultVertexFormat;
+import com.mojang.blaze3d.vertex.PoseStack;
+import com.mojang.blaze3d.vertex.Tesselator;
+import com.mojang.blaze3d.vertex.VertexFormat.Mode;
+import java.util.List;
+import kotlin.Pair;
+import kotlin.TuplesKt;
+import kotlin.collections.CollectionsKt;
+import kotlin.jvm.internal.Intrinsics;
+import net.minecraft.client.Minecraft;
+import net.minecraft.client.gui.Font;
+import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.renderer.GameRenderer;
+import net.minecraft.client.renderer.ShaderInstance;
+import org.jetbrains.annotations.NotNull;
+import org.joml.Matrix4f;
+
+public final class VehicleReticleRenderer {
+   @NotNull
+   public static final VehicleReticleRenderer INSTANCE = new VehicleReticleRenderer();
+   private static final float FONT_CAP = 7.0F;
+   @NotNull
+   private static final List<Pair<Integer, Integer>> HALO_OFFSETS;
+   private static final int UNASSIGNED_RED = -53200;
+   private static final int UNASSIGNED_EDGE = -1073741824;
+
+   private VehicleReticleRenderer() {
+   }
+
+   public final void draw(
+      @NotNull GuiGraphics g,
+      @NotNull VehicleReticleFamily family,
+      @NotNull ReticleChannel channel,
+      double x,
+      double y,
+      double pixelsPerUnit,
+      double guiScale,
+      @NotNull String rangeText,
+      @NotNull String zoomText,
+      double sightX,
+      double sightY,
+      double boreRiseUnits
+   ) {
+      Intrinsics.checkNotNullParameter(g, "g");
+      Intrinsics.checkNotNullParameter(family, "family");
+      Intrinsics.checkNotNullParameter(channel, "channel");
+      Intrinsics.checkNotNullParameter(rangeText, "rangeText");
+      Intrinsics.checkNotNullParameter(zoomText, "zoomText");
+      VehicleReticleGeometry.Frame frame = new VehicleReticleGeometry.Frame(x, y, pixelsPerUnit, guiScale, boreRiseUnits);
+      g.flush();
+      Matrix4f matrix = g.pose().last().pose();
+      BufferBuilder buffer = Tesselator.getInstance().getBuilder();
+      RenderSystem.setShader(VehicleReticleRenderer::draw$lambda$0);
+      RenderSystem.disableCull();
+      buffer.begin(Mode.TRIANGLES, DefaultVertexFormat.POSITION_COLOR);
+      VehicleReticleGeometry.INSTANCE.emit(family, channel, frame, (_a0, _a1, _a2) -> VehicleReticleRenderer.draw$lambda$1(buffer, matrix, _a0, _a1, _a2));
+      BufferUploader.drawWithShader(buffer.end());
+      RenderSystem.enableCull();
+      RenderSystem.setShader(VehicleReticleRenderer::draw$lambda$2);
+      ReticleColors colors = family.colors(channel);
+
+      for (ReticleMark mark : family.marks(channel)) {
+         if (mark instanceof ReticleMark.Text) {
+            String var10002 = ((ReticleMark.Text)mark).getText();
+            double var10003 = frame.x(((ReticleMark.Text)mark).getX());
+            double var10004 = frame.y(((ReticleMark.Text)mark).getY(), ((ReticleMark.Text)mark).getAnchor());
+            Integer var10009 = ((ReticleMark.Text)mark).getInk();
+            this.text(
+               g,
+               var10002,
+               var10003,
+               var10004,
+               ((ReticleMark.Text)mark).getSize(),
+               ((ReticleMark.Text)mark).getAlign(),
+               pixelsPerUnit,
+               guiScale,
+               var10009 != null ? var10009 : colors.getInk(),
+               colors.getHalo()
+            );
+         }
+      }
+
+      for (ReticleReadout readout : family.getReadouts()) {
+         String var28 = readout.text(rangeText, zoomText);
+         double var29 = sightX + readout.getX() * pixelsPerUnit;
+         double var30 = sightY + readout.getY() * pixelsPerUnit;
+         Integer var31 = readout.getInk();
+         this.text(
+            g, var28, var29, var30, readout.getSize(), readout.getAlign(), pixelsPerUnit, guiScale, var31 != null ? var31 : colors.getInk(), colors.getHalo()
+         );
+      }
+
+      g.flush();
+   }
+
+   private final void text(
+      GuiGraphics g,
+      String value,
+      double anchorX,
+      double anchorY,
+      double size,
+      ReticleTextAlign align,
+      double pixelsPerUnit,
+      double guiScale,
+      int ink,
+      int halo
+   ) {
+      Font font = Minecraft.getInstance().font;
+      VehicleReticleGeometry.TextPlacement place = VehicleReticleGeometry.INSTANCE
+         .placeText(anchorX, anchorY, size, align, pixelsPerUnit, _a0 -> VehicleReticleRenderer.text$lambda$3(font, value, _a0));
+      float s = (float)(place.getCapHeight() / 7.0F);
+      PoseStack pose = g.pose();
+      pose.pushPose();
+      pose.translate(place.getLeft(), place.getMiddleY() - place.getCapHeight() / 2.0, 0.0);
+      pose.scale(s, s, 1.0F);
+      float step = (float)(1.0 / guiScale / s);
+
+      for (Pair var22 : HALO_OFFSETS) {
+         int dx = ((Number)var22.component1()).intValue();
+         int dy = ((Number)var22.component2()).intValue();
+         g.drawString(font, value, dx * step, dy * step, halo, false);
+      }
+
+      g.drawString(font, value, 0.0F, 0.0F, ink, false);
+      pose.popPose();
+   }
+
+   public final void drawUnassigned(@NotNull GuiGraphics g, float x, float y, @NotNull String vehicleId) {
+      Intrinsics.checkNotNullParameter(g, "g");
+      Intrinsics.checkNotNullParameter(vehicleId, "vehicleId");
+      int xi = Math.round(x);
+      int yi = Math.round(y);
+      Pair[] label = new Pair[]{TuplesKt.to(1, -1073741824), TuplesKt.to(0, -53200)};
+
+      for (Pair var12 : CollectionsKt.listOf(label)) {
+         int edge = ((Number)var12.component1()).intValue();
+         int color = ((Number)var12.component2()).intValue();
+         g.fill(xi - 12 - edge, yi - 1 - edge, xi - 3 + edge, yi + 1 + edge, color);
+         g.fill(xi + 3 - edge, yi - 1 - edge, xi + 12 + edge, yi + 1 + edge, color);
+         g.fill(xi - 1 - edge, yi - 12 - edge, xi + 1 + edge, yi - 3 + edge, color);
+         g.fill(xi - 1 - edge, yi + 3 - edge, xi + 1 + edge, yi + 12 + edge, color);
+      }
+
+      Font font = Minecraft.getInstance().font;
+      String labelx = "NO RETICLE: " + vehicleId;
+      g.drawString(font, labelx, xi - font.width(labelx) / 2, yi + 16, -53200, true);
+   }
+
+   private static final ShaderInstance draw$lambda$0() {
+      return GameRenderer.getPositionColorShader();
+   }
+
+   private static final void draw$lambda$1(BufferBuilder $buffer, Matrix4f $matrix, double vx, double vy, int color) {
+      $buffer.vertex($matrix, (float)vx, (float)vy, 0.0F).color(color >> 16 & 0xFF, color >> 8 & 0xFF, color & 0xFF, color >>> 24 & 0xFF).endVertex();
+   }
+
+   private static final ShaderInstance draw$lambda$2() {
+      return GameRenderer.getPositionTexShader();
+   }
+
+   private static final double text$lambda$3(Font $font, String $value, double cap) {
+      Intrinsics.checkNotNullParameter($value, "$value");
+      return $font.width($value) * cap / 7.0F;
+   }
+
+   static {
+      Pair[] var0 = new Pair[]{
+         TuplesKt.to(-1, -1),
+         TuplesKt.to(0, -1),
+         TuplesKt.to(1, -1),
+         TuplesKt.to(-1, 0),
+         TuplesKt.to(1, 0),
+         TuplesKt.to(-1, 1),
+         TuplesKt.to(0, 1),
+         TuplesKt.to(1, 1)
+      };
+      HALO_OFFSETS = CollectionsKt.listOf(var0);
+   }
+}

@@ -1,10 +1,10 @@
 package com.atsuishio.superbwarfare.capability.player
 
-import com.atsuishio.superbwarfare.Mod.Companion.loc
+import com.atsuishio.superbwarfare.Mod
 import com.atsuishio.superbwarfare.capability.ModCapabilities
 import com.atsuishio.superbwarfare.data.gun.Ammo
 import com.atsuishio.superbwarfare.network.message.receive.PlayerVariablesSyncMessage
-import com.atsuishio.superbwarfare.tools.sendPacketTo
+import com.atsuishio.superbwarfare.tools.MinecraftUtil.sendPacketTo
 import net.minecraft.nbt.CompoundTag
 import net.minecraft.resources.ResourceLocation
 import net.minecraft.server.level.ServerPlayer
@@ -121,7 +121,7 @@ class PlayerVariable : INBTSerializable<CompoundTag> {
     }
 
     companion object {
-        var ID: ResourceLocation = loc("player_variables")
+        var ID: ResourceLocation = Mod.loc("player_variables")
 
         @JvmStatic
         fun getOrDefault(entity: Entity): PlayerVariable {
