@@ -31,7 +31,7 @@ public final class AdminCommandKt {
       return (Component)Component.literal($message);
    }
 
-   private static final int ADMIN_COMMAND$lambda$3(CommandContext context) {
+   private static final int ADMIN_COMMAND$lambda$3(CommandContext context) throws com.mojang.brigadier.exceptions.CommandSyntaxException {
       CommandSourceStack source = (CommandSourceStack)context.getSource();
 
       byte player;
@@ -49,7 +49,7 @@ public final class AdminCommandKt {
          AircraftLoadoutSnapshots var10 = AircraftLoadoutSnapshots.INSTANCE;
          Intrinsics.checkNotNull(playerx);
          String messagex = var10.restore(playerx, vehicle);
-         source.sendSuccess(() -> AdminCommandKt.ADMIN_COMMAND$lambda$3$lambda$2(message), true);
+         source.sendSuccess(() -> AdminCommandKt.ADMIN_COMMAND$lambda$3$lambda$2(messagex), true);
          player = 1;
       } catch (IllegalArgumentException var6) {
          String var10001 = var6.getMessage();

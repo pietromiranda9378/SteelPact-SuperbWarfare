@@ -1147,7 +1147,7 @@ public final class VehicleRenderPartSnapshot {
             float stationWorldYaw = var114;
             float var120;
             if (localStation) {
-               Object var119 = null;
+               float var119 = 0.0F;
                label441: {
                   if (resolvedStation != null) {
                      Float var118 = resolvedStation.getPresentedStationPitch();

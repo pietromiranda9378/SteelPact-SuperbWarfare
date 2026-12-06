@@ -1801,10 +1801,10 @@ public final class AircraftArmamentSnapshot {
                                     var657 = null;
                                  }
 
-                                 AircraftPodView pod = (AircraftPodView)var657;
+                                 AircraftPodView _pod = (AircraftPodView)var657;
                                  label923: {
-                                    if (pod != null) {
-                                       String var203 = pod.getMount();
+                                    if (_pod != null) {
+                                       String var203 = _pod.getMount();
                                        if (var203 != null) {
                                           int var666 = 0;
                                           String mountx = var203;
@@ -1875,7 +1875,7 @@ public final class AircraftArmamentSnapshot {
                                           }
 
                                           int positions = var666;
-                                          if (pod.getMountPosition() >= positions) {
+                                          if (_pod.getMountPosition() >= positions) {
                                              String var244 = "Failed requirement.";
                                              throw new IllegalArgumentException(var244.toString());
                                           }
@@ -1930,7 +1930,7 @@ public final class AircraftArmamentSnapshot {
 
                                  List var640 = (List)destination$iv$ivx;
                                  AircraftLoadoutRules var110 = var86.parse(rawx, CollectionsKt.toSet(CollectionsKt.plus(var636, var640)));
-                                 AircraftDefinitionView definition = new AircraftDefinitionView(var610, var78, var209, pod, var81, var210, var83, var85, var110);
+                                 AircraftDefinitionView definition = new AircraftDefinitionView(var610, var78, var209, _pod, var81, var210, var83, var85, var110);
                                  JsonObject var221 = json.getAsJsonObject("Stores");
                                  if (var221 == null) {
                                     throw new IllegalStateException("stores".toString());

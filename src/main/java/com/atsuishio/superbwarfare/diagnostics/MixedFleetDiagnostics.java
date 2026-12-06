@@ -168,7 +168,7 @@ public final class MixedFleetDiagnostics {
       return it.hasPermission(2);
    }
 
-   private static final int commands$lambda$1(CommandContext context) {
+   private static final int commands$lambda$1(CommandContext context) throws com.mojang.brigadier.exceptions.CommandSyntaxException {
       ServerPlayer player = ((CommandSourceStack)context.getSource()).getPlayerOrException();
       if (active == null) {
          MixedFleetDiagnostics var10000 = INSTANCE;

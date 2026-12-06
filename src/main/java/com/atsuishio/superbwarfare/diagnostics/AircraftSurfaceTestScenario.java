@@ -186,7 +186,7 @@ public final class AircraftSurfaceTestScenario {
       return it.hasPermission(2);
    }
 
-   private static final int register$lambda$2(String $type, CommandContext it) {
+   private static final int register$lambda$2(String $type, CommandContext it) throws com.mojang.brigadier.exceptions.CommandSyntaxException {
       Intrinsics.checkNotNullParameter($type, "$type");
       ServerPlayer p = ((CommandSourceStack)it.getSource()).getPlayerOrException();
       AircraftSurfaceTestScenario var10000 = INSTANCE;
@@ -210,7 +210,7 @@ public final class AircraftSurfaceTestScenario {
       }
    }
 
-   private static final int register$lambda$3(String $name, CommandContext it) {
+   private static final int register$lambda$3(String $name, CommandContext it) throws com.mojang.brigadier.exceptions.CommandSyntaxException {
       Intrinsics.checkNotNullParameter($name, "$name");
       AircraftSurfaceTestScenario var10000 = INSTANCE;
       ServerPlayer var10001 = ((CommandSourceStack)it.getSource()).getPlayerOrException();
@@ -218,7 +218,7 @@ public final class AircraftSurfaceTestScenario {
       return var10000.control(var10001, $name, null);
    }
 
-   private static final int register$lambda$4(String $verb, ResourceLocation $id, CommandContext it) {
+   private static final int register$lambda$4(String $verb, ResourceLocation $id, CommandContext it) throws com.mojang.brigadier.exceptions.CommandSyntaxException {
       Intrinsics.checkNotNullParameter($verb, "$verb");
       Intrinsics.checkNotNullParameter($id, "$id");
       AircraftSurfaceTestScenario var10000 = INSTANCE;

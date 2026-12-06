@@ -134,7 +134,7 @@ public final class AircraftDebrisMotion {
          var10001 = CollectionsKt.listOf(Vec3.ZERO);
          if (this.halfExtents != null) {
             Vec3 var23 = this.halfExtents;
-            Collection var21 = var10001;
+            List var21 = var10001;
             int $i$a$_let_AircraftDebrisMotion$sweepSamples$1 = 0;
             List var22 = Companion.samples(var23, 3);
             var10000 = this;

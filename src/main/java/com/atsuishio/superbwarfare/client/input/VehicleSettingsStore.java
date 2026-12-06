@@ -85,11 +85,15 @@ public final class VehicleSettingsStore {
       }
 
       root.add("categories", (JsonElement)categories);
-      Files.createDirectories(path.toAbsolutePath().getParent());
-      Path temporary = path.resolveSibling(path.getFileName() + ".tmp");
-      Files.writeString(temporary, new GsonBuilder().setPrettyPrinting().create().toJson((JsonElement)root));
-      CopyOption[] var8 = new CopyOption[]{StandardCopyOption.REPLACE_EXISTING, StandardCopyOption.ATOMIC_MOVE};
-      Files.move(temporary, path, var8);
+      try {
+         Files.createDirectories(path.toAbsolutePath().getParent());
+         Path temporary = path.resolveSibling(path.getFileName() + ".tmp");
+         Files.writeString(temporary, new GsonBuilder().setPrettyPrinting().create().toJson((JsonElement)root));
+         CopyOption[] var8 = new CopyOption[]{StandardCopyOption.REPLACE_EXISTING, StandardCopyOption.ATOMIC_MOVE};
+         Files.move(temporary, path, var8);
+      } catch (java.io.IOException e) {
+         throw new java.io.UncheckedIOException(e);
+      }
    }
 
    // $VF: synthetic method
@@ -127,12 +131,13 @@ public final class VehicleSettingsStore {
       @Nullable
       public final Integer formatVersion(@NotNull Path path) {
          Intrinsics.checkNotNullParameter(path, "path");
-         if (Files.size(path) > 1048576L) {
-            int $i$a$_require_VehicleSettingsStore$Companion$formatVersion$1 = 0;
-            String var9 = path.getFileName() + " is larger than 1 MiB";
-            throw new IllegalArgumentException(var9.toString());
-         } else {
-            JsonElement root = JsonParser.parseString(Files.readString(path));
+         try {
+            if (Files.size(path) > 1048576L) {
+               int $i$a$_require_VehicleSettingsStore$Companion$formatVersion$1 = 0;
+               String var9 = path.getFileName() + " is larger than 1 MiB";
+               throw new IllegalArgumentException(var9.toString());
+            } else {
+               JsonElement root = JsonParser.parseString(Files.readString(path));
             if (!root.isJsonObject()) {
                return null;
             } else {
@@ -167,22 +172,26 @@ public final class VehicleSettingsStore {
                return Intrinsics.areEqual(format, "bvp-vehicle-settings") && version != null ? version.getAsInt() : null;
             }
          }
+         } catch (java.io.IOException e) {
+            throw new java.io.UncheckedIOException(e);
+         }
       }
 
       @NotNull
       public final VehicleSettingsStore load(@NotNull Path path) {
          Intrinsics.checkNotNullParameter(path, "path");
-         if (Files.size(path) > 1048576L) {
-            int $i$a$_require_VehicleSettingsStore$Companion$load$1 = 0;
-            String var16 = path.getFileName() + " is larger than 1 MiB";
-            throw new IllegalArgumentException(var16.toString());
-         } else {
-            Object var29 = null;
-            boolean var30 = false;
-            JsonObject root;
-            String var26;
-            label92: {
-               root = JsonParser.parseString(Files.readString(path)).getAsJsonObject();
+         try {
+            if (Files.size(path) > 1048576L) {
+               int $i$a$_require_VehicleSettingsStore$Companion$load$1 = 0;
+               String var16 = path.getFileName() + " is larger than 1 MiB";
+               throw new IllegalArgumentException(var16.toString());
+            } else {
+               Object var29 = null;
+               boolean var30 = false;
+               JsonObject root;
+               String var26;
+               label92: {
+                  root = JsonParser.parseString(Files.readString(path)).getAsJsonObject();
                JsonElement var10000 = root.get("format");
                if (var10000 != null) {
                   JsonElement categories = var10000;
@@ -288,6 +297,9 @@ public final class VehicleSettingsStore {
 
                throw new IllegalArgumentException(path.getFileName() + " has no 'categories' object");
             }
+         }
+         } catch (java.io.IOException e) {
+            throw new java.io.UncheckedIOException(e);
          }
       }
 

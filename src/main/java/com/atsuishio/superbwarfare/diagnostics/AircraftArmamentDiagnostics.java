@@ -132,7 +132,7 @@ public final class AircraftArmamentDiagnostics {
       return it.hasPermission(2);
    }
 
-   private static final int commands$lambda$1(boolean $preview, CommandContext context) {
+   private static final int commands$lambda$1(boolean $preview, CommandContext context) throws com.mojang.brigadier.exceptions.CommandSyntaxException {
       ServerPlayer player = ((CommandSourceStack)context.getSource()).getPlayerOrException();
       MinecraftServer server = player.server;
       if (run == null
@@ -373,7 +373,7 @@ public final class AircraftArmamentDiagnostics {
                   this.previousGun = CustomData.GUN_DATA.put("bvp_diagnostics:laser", nativeGunx);
                   this.gunInstalled = true;
                   GunData launchData = GunData.Companion
-                     .from(new ItemStack((ItemLike)ModItems.VEHICLE_GUN.get()), () -> AircraftArmamentDiagnostics.Run.prepare$lambda$2(nativeGun));
+                     .from(new ItemStack((ItemLike)ModItems.VEHICLE_GUN.get()), () -> AircraftArmamentDiagnostics.Run.prepare$lambda$2(nativeGunx));
                   Object var21 = stores.get(new ResourceLocation("bvp_diagnostics:laser"));
                   Intrinsics.checkNotNull(var21);
                   JsonObject definition = (JsonObject)var21;
@@ -733,7 +733,11 @@ public final class AircraftArmamentDiagnostics {
             var20.addProperty("status", error != null ? "FAIL" : (this.preview ? "PREVIEW_CLOSED" : "PASS"));
             var20.add("cases", (JsonElement)this.results);
             Path path = Path.of(this.preview ? "aircraft-armament-preview.json" : "aircraft-armament-acceptance.json");
-            Files.writeString(path, new GsonBuilder().setPrettyPrinting().create().toJson((JsonElement)var20));
+            try {
+               Files.writeString(path, new GsonBuilder().setPrettyPrinting().create().toJson((JsonElement)var20));
+            } catch (java.io.IOException e) {
+               throw new java.io.UncheckedIOException(e);
+            }
             this.player.sendSystemMessage((Component)Component.literal("Aircraft armament acceptance: " + var20.get("status").getAsString()));
          }
       }

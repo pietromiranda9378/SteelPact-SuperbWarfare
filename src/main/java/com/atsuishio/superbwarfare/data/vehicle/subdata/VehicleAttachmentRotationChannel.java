@@ -20,7 +20,7 @@ public enum VehicleAttachmentRotationChannel {
    @NotNull
    private static final Lazy<KSerializer<Object>> $cachedSerializer$delegate = LazyKt.lazy(
       LazyThreadSafetyMode.PUBLICATION,
-      () -> EnumsKt.createSimpleEnumSerializer("com.atsuishio.superbwarfare.data.vehicle.subdata.VehicleAttachmentRotationChannel", values())
+      () -> (KSerializer<Object>)(KSerializer<?>)EnumsKt.createSimpleEnumSerializer("com.atsuishio.superbwarfare.data.vehicle.subdata.VehicleAttachmentRotationChannel", values())
    );
    // $VF: synthetic field
    private static final EnumEntries $ENTRIES = EnumEntriesKt.enumEntries(values());

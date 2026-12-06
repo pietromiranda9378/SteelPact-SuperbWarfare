@@ -258,7 +258,7 @@ public final class MinecraftUtil {
 
          Object element$iv = $this$any$iv[var4];
          int $i$a$_any_MinecraftUtil$is$1 = 0;
-         if ($this$is.is((Item)element$iv.get())) {
+         if ($this$is.is((Item)((RegistryObject)element$iv).get())) {
             var10000 = true;
             break;
          }

@@ -3134,18 +3134,8 @@ public final class AircraftStoreAttachment {
 
          return switch (face) {
             case BOTTOM -> this.top;
-            case LEFT -> {
-               yield this.right;
-               if (this.right == null) {
-                  yield this.top;
-               }
-            }
-            case RIGHT -> {
-               yield this.left;
-               if (this.left == null) {
-                  yield this.top;
-               }
-            }
+            case LEFT -> this.right != null ? this.right : this.top;
+            case RIGHT -> this.left != null ? this.left : this.top;
             default -> throw new NoWhenBranchMatchedException();
          };
       }

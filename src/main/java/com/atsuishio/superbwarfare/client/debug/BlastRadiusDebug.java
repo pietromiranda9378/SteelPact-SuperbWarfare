@@ -198,9 +198,9 @@ public final class BlastRadiusDebug {
          } else if (mc.level != null) {
             ClientLevel level = mc.level;
             long now = level.getGameTime();
-            ArrayList pose = blasts;
+            ArrayList _blastsLock = blasts;
             List var10000;
-            synchronized (pose) {
+            synchronized (_blastsLock) {
                int $i$a$_synchronized_BlastRadiusDebug$onRender$list$1 = 0;
                blasts.removeIf(_a0 -> BlastRadiusDebug.onRender$lambda$11$lambda$9(now, (BlastRadiusDebug.Blast)_a0));
                List var18 = CollectionsKt.toList(blasts);

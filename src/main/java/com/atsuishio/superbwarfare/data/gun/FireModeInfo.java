@@ -147,8 +147,6 @@ public final class FireModeInfo implements DeserializeFromString, PropertyModifi
       } else {
          this.override = override;
       }
-
-      this.jsonPropModifier = new JsonPropertyModifier<>(GunProp.Companion.getEntries());
    }
 
    static {

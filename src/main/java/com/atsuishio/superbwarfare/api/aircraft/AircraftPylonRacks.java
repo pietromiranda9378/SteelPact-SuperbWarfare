@@ -333,7 +333,7 @@ public final class AircraftPylonRacks {
       int $i$f$firstOrNull = 0;
       Iterator var4 = $this$firstOrNull$iv.iterator();
 
-      Object var10000;
+      Entry var10000;
       while (true) {
          if (var4.hasNext()) {
             Object element$iv = var4.next();
@@ -343,7 +343,7 @@ public final class AircraftPylonRacks {
                continue;
             }
 
-            var10000 = (Entry)element$iv;
+            var10000 = it;
             break;
          }
 
@@ -351,7 +351,6 @@ public final class AircraftPylonRacks {
          break;
       }
 
-      var10000 = var10000;
       if (var10000 != null) {
          ResourceLocation var9 = (ResourceLocation)var10000.getKey();
          if (var9 != null) {

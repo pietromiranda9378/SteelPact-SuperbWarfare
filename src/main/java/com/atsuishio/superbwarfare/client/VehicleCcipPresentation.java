@@ -212,7 +212,7 @@ public final class VehicleCcipPresentation {
                                  var18 = null;
                               }
 
-                              if (CollectionsKt.contains(var16, var18)) {
+                              if (VISIBLE_IMPACT_STATUSES.contains(var18)) {
                                  break label45;
                               }
                            }

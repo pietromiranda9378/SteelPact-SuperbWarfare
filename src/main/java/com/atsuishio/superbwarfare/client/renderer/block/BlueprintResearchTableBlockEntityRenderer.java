@@ -50,9 +50,7 @@ public final class BlueprintResearchTableBlockEntityRenderer implements BlockEnt
          if (var10 != null) {
             BedrockBone bone = var10;
             poseStack.pushPose();
-            Object var11;
-
-            Direction var13 = (Direction)blockEntity.getBlockState().getValue((Property)BlueprintResearchTableBlock.FACING);
+            Direction var11 = (Direction)blockEntity.getBlockState().getValue((Property)BlueprintResearchTableBlock.FACING);
             float rot = switch (var11 == null ? -1 : BlueprintResearchTableBlockEntityRenderer.WhenMappings.$EnumSwitchMapping$0[((Enum<?>)var11).ordinal()]) {
                case 1 -> -90.0F;
                case 2 -> 180.0F;

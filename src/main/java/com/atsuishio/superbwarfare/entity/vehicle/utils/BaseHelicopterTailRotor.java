@@ -66,16 +66,17 @@ public final class BaseHelicopterTailRotor {
          Map $this$getOrPut$iv = states;
          int $i$f$getOrPut = 0;
          Object value$iv = $this$getOrPut$iv.get(vehicle);
+         Object _state;
          if (value$iv == null) {
             int $i$a$_getOrPut_BaseHelicopterTailRotor$step$state$1 = 0;
             Object answer$iv = new BaseHelicopterTailRotor.State(new TailRotorYaw(spec(typeId, engineInfo.getYawSpeed())));
             $this$getOrPut$iv.put(vehicle, answer$iv);
-            var10000 = (String)answer$iv;
+            _state = answer$iv;
          } else {
-            var10000 = (String)value$iv;
+            _state = value$iv;
          }
 
-         BaseHelicopterTailRotor.State state = (BaseHelicopterTailRotor.State)var10000;
+         BaseHelicopterTailRotor.State state = (BaseHelicopterTailRotor.State)_state;
          TailRotorYaw tail = state.getTail();
          long tick = vehicle.level().getGameTime();
          if (state.getLastTick() != tick - 1L) {

@@ -127,7 +127,26 @@ public final class ShakeClientMessage extends ClientPacketPayload {
             int delay$iv = (int)(distance / 17);
             int $i$f$queueClientWorkIfDelayed = 0;
             if (delay$iv > 0) {
-               Mod.Companion.queueClientWork(delay$iv, new ShakeClientMessage$handler$$inlined$queueClientWorkIfDelayed$1(player, this));
+               Mod.Companion.queueClientWork(delay$iv, () -> {
+                  if (EliteDiagnostics.isClientEnabled()) {
+                     long var10000 = player.level().getGameTime();
+                     Object[] var2 = new Object[]{
+                        "time", this.getTime(),
+                        "radius", this.getRadius(),
+                        "amplitude", this.getAmplitude(),
+                        "scale", this.getShakeStrength(),
+                        "x", this.x, "y", this.y, "z", this.z
+                     };
+                     EliteDiagnostics.recordClient(var10000, "fx.screen", "shake", var2);
+                  }
+                  ClientEventHandler.shakeTime = this.getTime();
+                  ClientEventHandler.shakeRadius = this.getRadius();
+                  ClientEventHandler.shakeAmplitude = this.getAmplitude() * (float)(Math.PI / 180.0) * this.getShakeStrength();
+                  ClientEventHandler.shakePos[0] = this.x;
+                  ClientEventHandler.shakePos[1] = this.y;
+                  ClientEventHandler.shakePos[2] = this.z;
+                  ClientEventHandler.shakeType = 2 * (Math.random() - 0.5);
+               });
             } else {
                int $i$a$_queueClientWorkIfDelayed_ShakeClientMessage$handler$1 = 0;
                if (EliteDiagnostics.isClientEnabled()) {

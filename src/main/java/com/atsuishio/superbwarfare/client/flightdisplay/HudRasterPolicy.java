@@ -45,6 +45,7 @@ public final class HudRasterPolicy {
       int $i$f$firstOrNull = 0;
       Iterator var30 = $this$firstOrNull$iv.iterator();
 
+      Integer _size;
       while (true) {
          if (var30.hasNext()) {
             Object element$iv = var30.next();
@@ -54,15 +55,15 @@ public final class HudRasterPolicy {
                continue;
             }
 
-            var10000 = (Double)element$iv;
+            _size = (Integer)element$iv;
             break;
          }
 
-         var10000 = null;
+         _size = null;
          break;
       }
 
-      int size = (Integer)var10000 != null ? (Integer)var10000 : 4096;
+      int size = _size != null ? _size : 4096;
       int target = RangesKt.coerceAtMost(size, limit);
       double spanx = Math.min(512.0, target / (samples * pixelsPerTexel));
       return new HudRasterPolicy.Plan(

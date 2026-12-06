@@ -196,7 +196,7 @@ public final class StressDiagnostics {
       return it.hasPermission(2);
    }
 
-   private static final int commands$lambda$1(CommandContext context) {
+   private static final int commands$lambda$1(CommandContext context) throws com.mojang.brigadier.exceptions.CommandSyntaxException {
       String label = StringArgumentType.getString(context, "label");
       ServerPlayer player = ((CommandSourceStack)context.getSource()).getPlayerOrException();
       if (active == null) {

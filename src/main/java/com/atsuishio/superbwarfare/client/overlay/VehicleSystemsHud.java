@@ -57,7 +57,7 @@ public final class VehicleSystemsHud {
             }
          }
 
-         var5 = var10000 + var7;
+         var5 = String.valueOf(var10000) + var7;
       } else if (s.getInfiniteAmmo()) {
          var5 = "∞";
       } else {

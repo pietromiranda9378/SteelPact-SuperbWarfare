@@ -414,7 +414,11 @@ public final class FxLights {
             Iterable $this$sortedByDescending$iv = (Iterable)RangesKt.until(0, count);
             int $i$f$sortedByDescending = 0;
             List orderx = CollectionsKt.take(
-               CollectionsKt.sortedWith($this$sortedByDescending$iv, new FxLights$renderGround$$inlined$sortedByDescending$1()), 16
+               CollectionsKt.sortedWith(
+                  (Iterable<Integer>)$this$sortedByDescending$iv,
+                  java.util.Comparator.comparingDouble((Integer it) -> -(lights[it].current(now) * lights[it].getRadius() * lights[it].getBoost()))
+               ),
+               16
             );
             int quads = 0;
             $i$f$sortedByDescending = 0;

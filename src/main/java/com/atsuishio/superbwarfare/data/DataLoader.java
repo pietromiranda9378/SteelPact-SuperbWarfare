@@ -277,7 +277,7 @@ public final class DataLoader {
       } else {
          Iterable $this$sortedBy$iv = source.entrySet();
          int $i$f$sortedBy = 0;
-         List entries = CollectionsKt.sortedWith($this$sortedBy$iv, new DataLoader$buildChunkedSyncPackets$$inlined$sortedBy$1());
+         List entries = CollectionsKt.sortedWith((Iterable<java.util.Map.Entry<String, ?>>)$this$sortedBy$iv, java.util.Comparator.comparing(it -> it.getKey()));
          int estByRaw = (int)Math.ceil((double)fullUtf8Bytes / 12582912);
          $i$f$sortedBy = fullCompressedBytes == Integer.MAX_VALUE ? estByRaw : (int)Math.ceil((double)fullCompressedBytes / 524288);
          int initialChunks = RangesKt.coerceAtMost(Math.max(2, Math.max(estByRaw, $i$f$sortedBy)), entries.size());

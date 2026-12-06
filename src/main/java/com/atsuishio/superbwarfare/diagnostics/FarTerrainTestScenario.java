@@ -418,7 +418,7 @@ public final class FarTerrainTestScenario {
       return it.hasPermission(2);
    }
 
-   private static final int register$lambda$1(CommandContext it) {
+   private static final int register$lambda$1(CommandContext it) throws com.mojang.brigadier.exceptions.CommandSyntaxException {
       ServerPlayer player = ((CommandSourceStack)it.getSource()).getPlayerOrException();
       FarTerrainTestScenario var10000 = INSTANCE;
       Intrinsics.checkNotNull(player);
@@ -436,42 +436,42 @@ public final class FarTerrainTestScenario {
       }
    }
 
-   private static final int register$lambda$2(CommandContext it) {
+   private static final int register$lambda$2(CommandContext it) throws com.mojang.brigadier.exceptions.CommandSyntaxException {
       FarTerrainTestScenario var10000 = INSTANCE;
       ServerPlayer var10001 = ((CommandSourceStack)it.getSource()).getPlayerOrException();
       Intrinsics.checkNotNullExpressionValue(var10001, "getPlayerOrException(...)");
       return var10000.run(var10001, "observe");
    }
 
-   private static final int register$lambda$3(CommandContext it) {
+   private static final int register$lambda$3(CommandContext it) throws com.mojang.brigadier.exceptions.CommandSyntaxException {
       FarTerrainTestScenario var10000 = INSTANCE;
       ServerPlayer var10001 = ((CommandSourceStack)it.getSource()).getPlayerOrException();
       Intrinsics.checkNotNullExpressionValue(var10001, "getPlayerOrException(...)");
       return var10000.run(var10001, "away");
    }
 
-   private static final int register$lambda$4(CommandContext it) {
+   private static final int register$lambda$4(CommandContext it) throws com.mojang.brigadier.exceptions.CommandSyntaxException {
       FarTerrainTestScenario var10000 = INSTANCE;
       ServerPlayer var10001 = ((CommandSourceStack)it.getSource()).getPlayerOrException();
       Intrinsics.checkNotNullExpressionValue(var10001, "getPlayerOrException(...)");
       return var10000.run(var10001, "wall");
    }
 
-   private static final int register$lambda$5(CommandContext it) {
+   private static final int register$lambda$5(CommandContext it) throws com.mojang.brigadier.exceptions.CommandSyntaxException {
       FarTerrainTestScenario var10000 = INSTANCE;
       ServerPlayer var10001 = ((CommandSourceStack)it.getSource()).getPlayerOrException();
       Intrinsics.checkNotNullExpressionValue(var10001, "getPlayerOrException(...)");
       return var10000.run(var10001, "reveal");
    }
 
-   private static final int register$lambda$6(CommandContext it) {
+   private static final int register$lambda$6(CommandContext it) throws com.mojang.brigadier.exceptions.CommandSyntaxException {
       FarTerrainTestScenario var10000 = INSTANCE;
       ServerPlayer var10001 = ((CommandSourceStack)it.getSource()).getPlayerOrException();
       Intrinsics.checkNotNullExpressionValue(var10001, "getPlayerOrException(...)");
       return var10000.run(var10001, "status");
    }
 
-   private static final int register$lambda$7(CommandContext it) {
+   private static final int register$lambda$7(CommandContext it) throws com.mojang.brigadier.exceptions.CommandSyntaxException {
       FarTerrainTestScenario var10000 = INSTANCE;
       ServerPlayer var10001 = ((CommandSourceStack)it.getSource()).getPlayerOrException();
       Intrinsics.checkNotNullExpressionValue(var10001, "getPlayerOrException(...)");

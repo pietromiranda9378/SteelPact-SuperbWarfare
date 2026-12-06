@@ -1368,7 +1368,7 @@ public abstract class GunItem extends Item implements ItemScreenProvider, Proper
       Intrinsics.checkNotNullParameter($stack, "$stack");
       return (IEnergyStorage)(
          new ItemEnergyStorage(
-            $stack, () -> GunItem.initCapabilities$lambda$5$lambda$2($stack), () -> GunItem.initCapabilities$lambda$5$lambda$3($stack), () -> GunItem.initCapabilities$lambda$5$lambda$4($stack)
+            $stack, s -> GunItem.initCapabilities$lambda$5$lambda$2(s), s -> GunItem.initCapabilities$lambda$5$lambda$3(s), s -> GunItem.initCapabilities$lambda$5$lambda$4(s)
          )
       );
    }

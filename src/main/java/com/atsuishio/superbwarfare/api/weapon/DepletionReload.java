@@ -52,9 +52,9 @@ public final class DepletionReload {
          destination$iv$iv.add(TuplesKt.to(var31.get(0), var31.get(1)));
       }
 
-      $this$filter$iv = (List)destination$iv$iv;
+      List<Pair> _ptsInput = (List<Pair>)destination$iv$iv;
       $i$f$filter = 0;
-      List pts = CollectionsKt.sortedWith($this$filter$iv, new DepletionReload$seconds$$inlined$sortedBy$1());
+      List pts = CollectionsKt.sortedWith(_ptsInput, java.util.Comparator.comparingDouble(p -> ((Number)p.getFirst()).doubleValue()));
       if (!pts.isEmpty() && magazine > 0) {
          double f = magazine <= 1 ? 1.0 : RangesKt.coerceIn((double)RangesKt.coerceAtLeast(fired - 1, 0) / (magazine - 1), 0.0, 1.0);
          if (f <= ((Number)((Pair)CollectionsKt.first(pts)).getFirst()).doubleValue()) {

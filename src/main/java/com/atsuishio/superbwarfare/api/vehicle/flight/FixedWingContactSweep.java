@@ -160,7 +160,7 @@ public final class FixedWingContactSweep {
                   break;
                }
 
-               Object element$iv = $this$all$iv[x];
+               Vector3d element$iv = (Vector3d)$this$all$iv[x];
                int $i$a$_all_FixedWingContactSweep$Body$1 = 0;
                if (!element$iv.isFinite() || !(Math.abs(element$iv.lengthSquared() - 1.0) < 1.0E-6)) {
                   var10000 = false;

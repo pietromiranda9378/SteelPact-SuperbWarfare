@@ -145,7 +145,7 @@ public final class RadarSetTargetMessage extends ServerPacketPayload {
       Intrinsics.checkNotNullExpressionValue(var11, "getAll(...)");
       Sequence $this$forEach$iv = CollectionsKt.asSequence(var11);
       int $i$f$filterIsInstance = 0;
-      Sequence var12 = SequencesKt.filter($this$forEach$iv, RadarSetTargetMessage$handler$lambda$2$$inlined$filterIsInstance$1.INSTANCE);
+      Sequence var12 = SequencesKt.filter($this$forEach$iv, elem -> elem instanceof AutoAimableEntity);
       Intrinsics.checkNotNull(
          var12, "null cannot be cast to non-null type kotlin.sequences.Sequence<R of kotlin.sequences.SequencesKt___SequencesKt.filterIsInstance>"
       );

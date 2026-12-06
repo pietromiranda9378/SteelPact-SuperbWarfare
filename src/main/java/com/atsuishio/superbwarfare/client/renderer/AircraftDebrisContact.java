@@ -180,7 +180,7 @@ public final class AircraftDebrisContact {
          Collection var47 = CollectionsKt.plus(var45, (List)destination$iv$iv);
          Vec3[] var41 = new Vec3[]{new Vec3(1.0, 0.0, 0.0), new Vec3(0.0, 0.0, 1.0)};
 
-         for (Vec3 candidatex : CollectionsKt.plus(var47, CollectionsKt.listOf(var41))) {
+         for (Vec3 candidatex : CollectionsKt.<Vec3>plus((Collection<Vec3>)var47, CollectionsKt.listOf(var41))) {
             if (!(candidatex.lengthSqr() < 1.0E-10)) {
                Vec3 axis = candidatex.normalize();
                double overlap = separation$extent(axis, aa, ah) + separation$extent(axis, bax, bh) - Math.abs(delta.dot(axis));

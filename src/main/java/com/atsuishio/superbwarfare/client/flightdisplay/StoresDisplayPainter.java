@@ -151,7 +151,10 @@ public final class StoresDisplayPainter {
       double mz = (minZ.element + maxZ.element) / 2;
       Iterable $this$sortedBy$iv = CollectionsKt.withIndex(s.getStations());
       int $i$f$sortedBy = 0;
-      List ordered = CollectionsKt.sortedWith($this$sortedBy$iv, new StoresDisplayPainter$diagram$$inlined$sortedBy$1());
+      List<IndexedValue<StoresDisplayState.Station>> ordered = CollectionsKt.sortedWith(
+         (Iterable<IndexedValue<StoresDisplayState.Station>>)$this$sortedBy$iv,
+         java.util.Comparator.comparing(it -> it.getValue().getX())
+      );
       DisplayDraw this_$iv = DisplayDraw.INSTANCE;
       $i$f$sortedBy = 0;
       DisplayDraw.Shapes s$iv = new DisplayDraw.Shapes(g);
@@ -190,7 +193,7 @@ public final class StoresDisplayPainter {
          $this$diagram_u24lambda_u241.line(cx - (float)((0 - mx) * k), yx, cx - (float)((0 - mx) * k), Math.min(yx + 8.0F, 398.0F), 1.2F, p.getDim());
       }
 
-      for (IndexedValue iv : (java.util.List<IndexedValue>)(ordered)) {
+      for (IndexedValue<StoresDisplayState.Station> iv : ordered) {
          StoresDisplayState.Station stx = (StoresDisplayState.Station)iv.getValue();
          float xx = diagram$sx(cx, mx, k, stx.getX());
          float yy = diagram$sy(cy, mz, k, stx.getZ());

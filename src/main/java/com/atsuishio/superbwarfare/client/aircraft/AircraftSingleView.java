@@ -80,7 +80,7 @@ public final class AircraftSingleView implements AircraftMountView {
       this.internal = internal;
       this.quantitySelectable = quantitySelectable;
       this.sweepFrames = sweepFrames;
-      this.stations = (List<List<Station>>)(Object)(List<List<Station>>)(Object)(stations);
+      this.stations = (List)(Object)(stations);
       this.rackAdapters = rackAdapters;
       this.nativeWeaponIds = (Map<String,List<String>>)(Object)(Map<String,List<String>>)(Object)(nativeWeaponIds);
       this.mirror = mirror;

@@ -242,11 +242,9 @@ public final class GroundSamLauncher {
 
    private final void hud(ServerPlayer player, VehicleEntity vehicle, JsonObject store, String channel, int status) {
       long now = player.serverLevel().getGameTime();
-      Integer var10000;
+      Integer var10000 = lastStatus.put(player, status);
       boolean changed = var10000 == null || var10000 != status;
       boolean manual = !this.refuses(store);
-
-      var10000 = lastStatus.put(player, status);
       MutableComponent text = switch (status) {
          case 1 -> {
             double progress = RangesKt.coerceIn(AircraftMissileLauncher.INSTANCE.state(vehicle, channel).getDouble("Progress"), 0.0, 1.0);

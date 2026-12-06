@@ -104,16 +104,14 @@ public final class AmmoCountOverlay extends CommonOverlay {
                }
             }
 
-            Object var10001;
-            Intrinsics.checkNotNull(var10001);
-            int ammoAdd = Intrinsics.compare(ammoCount, ((Number)var10001).intValue());
+            Integer _oldAmmo = (Integer)animator.oldValue();
+            Intrinsics.checkNotNull(_oldAmmo);
+            int ammoAdd = Intrinsics.compare(ammoCount, _oldAmmo.intValue());
             animator.compareAndUpdate(ammoCount, () -> AmmoCountOverlay.render$lambda$0(animator, currentTime));
             float progress = animator.getProgress(currentTime);
-            Intrinsics.checkNotNull(var10001);
-            String ammoCountStr = String.valueOf(MathKt.roundToInt(animator.lerp(((Number)var10001).intValue(), ammoCount, currentTime)));
-
-            animator.oldValue();
-            animator.oldValue();
+            Integer _oldAmmo2 = (Integer)animator.oldValue();
+            Intrinsics.checkNotNull(_oldAmmo2);
+            String ammoCountStr = String.valueOf(MathKt.roundToInt(animator.lerp(_oldAmmo2.intValue(), ammoCount, currentTime)));
             int fontColor = ARGB32.lerp(progress, switch (ammoAdd) {
                case -1 -> -65536;
                default -> -1;
@@ -126,12 +124,11 @@ public final class AmmoCountOverlay extends CommonOverlay {
                .drawString(font, Component.translatable(type.translationKey).getString(), ammoX + 35, $this$render.getScreenHeight() + yOffset, fontColor, true);
             RenderSystem.setShaderColor(1.0F, 1.0F, 1.0F, ammoBoxTimer.lerp(0.0F, 1.0F, currentTime));
             float ammoBoxX = ammoBoxTimer.lerp(-30.0F, (float)$this$render.getScreenWidth() / 2, currentTime);
-            Intrinsics.checkNotNullExpressionValue(var10001, "oldValue(...)");
-            byte var31;
-            int ammoBoxAdd = Intrinsics.compare(var31, ((Number)var10001).intValue());
+            Integer _oldBox = (Integer)boxAnimator.oldValue();
+            Intrinsics.checkNotNullExpressionValue(_oldBox, "oldValue(...)");
+            int ammoBoxAdd = Intrinsics.compare(boxAmmoCount, _oldBox.intValue());
             boxAnimator.compareAndUpdate(boxAmmoCount, () -> AmmoCountOverlay.render$lambda$1(boxAnimator, currentTime));
             int targetColor = boxAmmoSelected ? -256 : -1;
-            boxAnimator.oldValue();
             int boxFontColor = ARGB32.lerp(boxAnimator.getProgress(currentTime), switch (ammoBoxAdd) {
                case -1 -> -65536;
                default -> targetColor;

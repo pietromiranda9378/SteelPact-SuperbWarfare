@@ -329,7 +329,7 @@ public final class AmmoConsumer implements DeserializeFromString, PropertyModifi
             }
 
             if (this.type == AmmoConsumer.AmmoConsumeType.ENERGY) {
-               Object var9 = data.getEnergyProvider(shooter).map(_a0 -> AmmoConsumer.consume$lambda$0(count, (IEnergyStorage)_a0)).orElse(0);
+               Object var9 = data.getEnergyProvider(shooter).map(_a0 -> AmmoConsumer.consume$lambda$0(countx, (IEnergyStorage)_a0)).orElse(0);
                Intrinsics.checkNotNullExpressionValue(var9, "orElse(...)");
                return ((Number)var9).intValue();
             } else {

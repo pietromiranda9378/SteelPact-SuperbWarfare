@@ -104,7 +104,7 @@ public final class DistantVehicleAudio {
                Sequence var25 = SequencesKt.filter(CollectionsKt.asSequence(FarVehicleClient.INSTANCE.getStore().values()), _a0 -> DistantVehicleAudio.tick$lambda$0(eye, _a0));
                int $i$f$sortedBy = 0;
 
-               for (FarVehicleStore.Entry entry : SequencesKt.take(SequencesKt.sortedWith(var25, new DistantVehicleAudio$tick$$inlined$sortedBy$1(eye)), 12)) {
+               for (FarVehicleStore.Entry entry : SequencesKt.toList(SequencesKt.take(SequencesKt.sortedWith((Sequence<FarVehicleStore.Entry>)var25, java.util.Comparator.comparingDouble(it -> it.getCurrent().distanceSquared(eye.x, eye.y, eye.z))), 12))) {
                   VehicleEntity var42 = FarVehicleClient.INSTANCE.resolve(entry, 1.0F);
                   if (var42 != null) {
                      VehicleEntity vehicle = var42;

@@ -58,7 +58,7 @@ public final class FarTerrainMeshes {
    private static int budgetBlocked;
    private static Set<FarTerrainVisibility.Section> required = Set.of();
    private static final List<RenderType> renderLayers = RenderType.chunkBufferLayers();
-   private static final List<ArrayList<FarTerrainMeshes.DrawEntry>> drawLayers = renderLayers.stream().map(ignored -> new ArrayList<>()).toList();
+   private static final List<ArrayList<FarTerrainMeshes.DrawEntry>> drawLayers = renderLayers.stream().map(ignored -> new ArrayList<FarTerrainMeshes.DrawEntry>()).toList();
 
    public static void refresh(long key, int sectionY) {
       FarTerrainMeshes.ChunkMesh mesh = meshes.get(key);
@@ -283,18 +283,14 @@ public final class FarTerrainMeshes {
          VertexBuffer.unbind();
          Iterator var24 = builders.values().iterator();
 
-         while (true) {
-            if (!var24.hasNext()) {
-               ;
-            } else {
-               BufferBuilder builder = (BufferBuilder)var24.next();
-               if (builder.building()) {
-                  builder.end().release();
-               }
-
-               builder.clear();
-               builderPool.addLast(builder);
+         while (var24.hasNext()) {
+            BufferBuilder builder = (BufferBuilder)var24.next();
+            if (builder.building()) {
+               builder.end().release();
             }
+
+            builder.clear();
+            builderPool.addLast(builder);
          }
       }
 

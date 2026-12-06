@@ -334,7 +334,7 @@ public final class AircraftEcmPods {
                   }
 
                   if (perPosFlares != 0 || perPosChaff != 0) {
-                     $this$extraCartridges_u24lambda_u2412 = AircraftArmamentRegistry.INSTANCE.mountPositions(mount);
+                     List _mountPosList = AircraftArmamentRegistry.INSTANCE.mountPositions(mount);
                      var $this$count$iv = AircraftArmamentRegistry.INSTANCE.storePositions(mount, fitted);
                      int $i$f$count = 0;
                      int var75;
@@ -346,7 +346,7 @@ public final class AircraftEcmPods {
                         for (Object element$iv : $this$count$iv) {
                            int it = ((Number)element$iv).intValue();
                            int $i$a$_count_AircraftEcmPods$extraCartridges$intact$1 = 0;
-                           if (!(Boolean)((kotlin.jvm.functions.Function1)detached).invoke($this$extraCartridges_u24lambda_u2412.get(it))) {
+                           if (!(Boolean)((kotlin.jvm.functions.Function1)detached).invoke(_mountPosList.get(it))) {
                               if (++count$iv < 0) {
                                  CollectionsKt.throwCountOverflow();
                               }

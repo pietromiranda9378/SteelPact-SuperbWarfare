@@ -86,9 +86,8 @@ public final class AircraftWreckBreakup {
                      }
                   }
 
-                  var10000 = var10000;
                   if (var10000 != null) {
-                     List var38 = var10000.getHitboxes();
+                     List var38 = ((AircraftSurfaceModuleInfo)var10000).getHitboxes();
                      if (var38 != null) {
                         List boxes = var38;
                         if (!boxes.isEmpty()) {

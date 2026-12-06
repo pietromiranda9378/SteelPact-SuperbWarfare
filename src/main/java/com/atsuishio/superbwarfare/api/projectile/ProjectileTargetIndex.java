@@ -89,7 +89,7 @@ public final class ProjectileTargetIndex<T> {
             List $this$sortBy$ivx = selected;
             int $i$f$sortBy = 0;
             if ($this$sortBy$ivx.size() > 1) {
-               CollectionsKt.sortWith($this$sortBy$ivx, new ProjectileTargetIndex$query$$inlined$sortBy$1(this));
+               CollectionsKt.sortWith($this$sortBy$ivx, java.util.Comparator.comparingLong(x -> ((Number)kotlin.collections.MapsKt.getValue((java.util.Map)this.order, x)).longValue()));
             }
          }
 

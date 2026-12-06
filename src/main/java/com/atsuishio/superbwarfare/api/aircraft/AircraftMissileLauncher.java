@@ -1410,7 +1410,11 @@ public final class AircraftMissileLauncher {
          $p.getVulnerability(),
          $profile
       };
-      return Intrinsics.areEqual($method.invoke(null, var9), true);
+      try {
+         return Intrinsics.areEqual($method.invoke(null, var9), true);
+      } catch (ReflectiveOperationException e) {
+         throw new RuntimeException(e);
+      }
    }
 
    private static final boolean launchAt$lambda$26$lambda$25(
@@ -1455,17 +1459,21 @@ public final class AircraftMissileLauncher {
       Intrinsics.checkNotNullParameter($profile, "$profile");
       AircraftMissileLauncher.Api var10001 = $this_runCatching.getApi();
       boolean var10000;
-      if (Intrinsics.areEqual($method, var10001 != null ? var10001.getLaunchProfile() : null)) {
-         if ($method != null) {
-            SpreadBuilder var4 = new SpreadBuilder(2);
-            var4.addSpread($args);
-            var4.add($profile);
-            var10000 = Intrinsics.areEqual($method.invoke(null, var4.toArray(new Object[var4.size()])), true);
+      try {
+         if (Intrinsics.areEqual($method, var10001 != null ? var10001.getLaunchProfile() : null)) {
+            if ($method != null) {
+               SpreadBuilder var4 = new SpreadBuilder(2);
+               var4.addSpread($args);
+               var4.add($profile);
+               var10000 = Intrinsics.areEqual($method.invoke(null, var4.toArray(new Object[var4.size()])), true);
+            } else {
+               var10000 = false;
+            }
          } else {
-            var10000 = false;
+            var10000 = $method != null ? Intrinsics.areEqual($method.invoke(null, Arrays.copyOf($args, $args.length)), true) : false;
          }
-      } else {
-         var10000 = $method != null ? Intrinsics.areEqual($method.invoke(null, Arrays.copyOf($args, $args.length)), true) : false;
+      } catch (ReflectiveOperationException e) {
+         throw new RuntimeException(e);
       }
 
       return var10000;

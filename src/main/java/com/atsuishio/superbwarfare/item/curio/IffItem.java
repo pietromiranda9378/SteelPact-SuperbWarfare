@@ -228,7 +228,7 @@ public class IffItem extends Item implements ICurioItem {
       ) {
          Intrinsics.checkNotNullParameter($entities, "$entities");
          Intrinsics.checkNotNullParameter(c, "c");
-         c.findFirstCurio((Item)ModItems.IFF.get()).ifPresent(_a0 -> IffItem.Companion.onIFFItemServerTick$lambda$5$lambda$3(entities, player, level, players, scanStarted, (SlotResult)_a0));
+         c.findFirstCurio((Item)ModItems.IFF.get()).ifPresent(_a0 -> IffItem.Companion.onIFFItemServerTick$lambda$5$lambda$3($entities, $player, $level, $players, $scanStarted, (SlotResult)_a0));
          return Unit.INSTANCE;
       }
 

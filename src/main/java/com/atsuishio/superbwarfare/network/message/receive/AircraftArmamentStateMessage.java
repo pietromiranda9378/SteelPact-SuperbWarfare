@@ -60,7 +60,7 @@ public final class AircraftArmamentStateMessage extends ClientPacketPayload {
             p0 = (Object)(ResultKt.createFailure(var5));
          }
 
-         JsonObject var10000 = ((p0) instanceof kotlin.Result.Failure) ? null : p0;
+         JsonObject var10000 = ((p0) instanceof kotlin.Result.Failure) ? null : (JsonObject)p0;
          if (var10000 != null) {
             p0 = var10000;
             int $i$a$_let_AircraftArmamentStateMessage$handler$2 = 0;

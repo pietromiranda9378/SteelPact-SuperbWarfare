@@ -301,6 +301,7 @@ public final class AircraftCountermeasures {
 
                wantChaff = switch (this.program) {
                   case SINGLE -> {
+                     yield wantChaff;
                   }
                   case SALVO_3 -> {
                      if (flareEdge) {
@@ -320,6 +321,7 @@ public final class AircraftCountermeasures {
                      if (this.salvoChaffLeft > 0 && now >= this.nextSalvoChaffAt) {
                         yield true;
                      }
+                     yield wantChaff;
                   }
                   case PERIODIC_AUTO -> {
                      if (flareEdge) {
@@ -339,6 +341,7 @@ public final class AircraftCountermeasures {
                      if (now < this.periodicChaffUntil && now >= this.nextPeriodicChaffAt) {
                         yield true;
                      }
+                     yield wantChaff;
                   }
                   case MIXED_FLARE_CHAFF -> {
                      boolean either = rawFlareInput || rawChaffInput;

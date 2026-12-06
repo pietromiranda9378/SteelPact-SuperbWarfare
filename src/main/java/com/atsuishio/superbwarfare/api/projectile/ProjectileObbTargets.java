@@ -40,9 +40,13 @@ public final class ProjectileObbTargets {
    private static final ClassValue<Boolean> publishesAuthoredBoxes = new ClassValue<Boolean>() {
       protected Boolean computeValue(Class<?> type) {
          Intrinsics.checkNotNullParameter(type, "type");
-         return VehicleEntity.class.isAssignableFrom(type)
-            && Intrinsics.areEqual(type.getMethod("getOBBs").getDeclaringClass(), VehicleEntity.class)
-            && Intrinsics.areEqual(type.getMethod("updateOBB").getDeclaringClass(), VehicleEntity.class);
+         try {
+            return VehicleEntity.class.isAssignableFrom(type)
+               && Intrinsics.areEqual(type.getMethod("getOBBs").getDeclaringClass(), VehicleEntity.class)
+               && Intrinsics.areEqual(type.getMethod("updateOBB").getDeclaringClass(), VehicleEntity.class);
+         } catch (NoSuchMethodException e) {
+            throw new RuntimeException(e);
+         }
       }
 
    };

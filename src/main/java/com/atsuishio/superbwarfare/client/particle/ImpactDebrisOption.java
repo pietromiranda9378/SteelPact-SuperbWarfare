@@ -167,7 +167,7 @@ public final class ImpactDebrisOption implements ParticleOptions {
             (App)Codec.FLOAT.fieldOf("nz").forGetter(ImpactDebrisOption::CODEC$lambda$5$lambda$3),
             (App)Codec.FLOAT.fieldOf("speed").forGetter(ImpactDebrisOption::CODEC$lambda$5$lambda$4)
          )
-         .apply((Applicative)builder, ImpactDebrisOption::new);
+         .apply((Applicative)builder, (s, x, y, z, sp) -> new ImpactDebrisOption((BlockState)s, ((Number)x).floatValue(), ((Number)y).floatValue(), ((Number)z).floatValue(), ((Number)sp).floatValue()));
    }
 
    static {

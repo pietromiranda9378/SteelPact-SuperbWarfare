@@ -65,7 +65,7 @@ public final class ProjectileContactWithdrawnMessage extends ClientPacketPayload
             if (entityx instanceof SmoothedBallisticProjectile && ((SmoothedBallisticProjectile)entityx).smoothsBallisticFlight()) {
                ((SmoothedBallisticProjectile)entityx).withdrawPredictedContact(this.step);
             } else {
-               Object var11 = null;
+               UnmatchedImpactPoints var11 = null;
                int var10001;
                String var10002;
                label33: {

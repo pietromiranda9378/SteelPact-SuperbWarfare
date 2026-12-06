@@ -724,7 +724,7 @@ public final class RoundManager {
                      bytes.reset();
                   }
 
-                  bytes.write(record);
+                  bytes.writeBytes(record);
                   sent.add(round);
                }
             }

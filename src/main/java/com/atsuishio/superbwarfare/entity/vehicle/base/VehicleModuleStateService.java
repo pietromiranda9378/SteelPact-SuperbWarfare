@@ -374,9 +374,9 @@ public final class VehicleModuleStateService {
       if (!this.access.isClientSide()) {
          Set var10000 = this.states.entrySet();
          Intrinsics.checkNotNullExpressionValue(var10000, "<get-entries>(...)");
-         Iterable $this$sortedBy$iv = var10000;
+         Iterable<java.util.Map.Entry<ResourceLocation, ?>> $this$sortedBy$iv = var10000;
          int $i$f$sortedBy = 0;
-         String payload = CollectionsKt.joinToString(CollectionsKt.sortedWith($this$sortedBy$iv, new VehicleModuleStateService$syncGenericStates$$inlined$sortedBy$1()), ";", "", "", -1, "...", VehicleModuleStateService::syncGenericStates$lambda$10);
+         String payload = CollectionsKt.joinToString(CollectionsKt.sortedWith($this$sortedBy$iv, java.util.Comparator.comparing(it -> it.getKey().toString())), ";", "", "", -1, "...", VehicleModuleStateService::syncGenericStates$lambda$10);
          this.snapshotCache = payload;
          this.access.publishSnapshot(payload);
       }

@@ -20,7 +20,7 @@ public enum VehicleWeaponSlot {
    public static final VehicleWeaponSlot.Companion Companion = new VehicleWeaponSlot.Companion(null);
    @NotNull
    private static final Lazy<KSerializer<Object>> $cachedSerializer$delegate = LazyKt.lazy(
-      LazyThreadSafetyMode.PUBLICATION, () -> EnumsKt.createSimpleEnumSerializer("com.atsuishio.superbwarfare.api.vehicle.weapon.VehicleWeaponSlot", values())
+      LazyThreadSafetyMode.PUBLICATION, () -> (KSerializer<Object>)(KSerializer<?>)EnumsKt.createSimpleEnumSerializer("com.atsuishio.superbwarfare.api.vehicle.weapon.VehicleWeaponSlot", values())
    );
    // $VF: synthetic field
    private static final EnumEntries $ENTRIES = EnumEntriesKt.enumEntries(values());

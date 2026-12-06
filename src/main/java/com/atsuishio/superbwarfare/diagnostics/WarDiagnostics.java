@@ -237,7 +237,7 @@ public final class WarDiagnostics {
       return it.hasPermission(2);
    }
 
-   private static final int commands$lambda$2(CommandContext context) {
+   private static final int commands$lambda$2(CommandContext context) throws com.mojang.brigadier.exceptions.CommandSyntaxException {
       String label = StringArgumentType.getString(context, "label");
       WarDiagnostics run = INSTANCE;
 

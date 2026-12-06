@@ -677,7 +677,12 @@ public final class RoundParityScenario {
       File file = new File("parity", r.getLabel() + ".txt");
       file.getParentFile().mkdirs();
       FilesKt.writeText(file, textx, kotlin.text.Charsets.UTF_8);
-      MessageDigest var11 = MessageDigest.getInstance("SHA-256");
+      MessageDigest var11;
+      try {
+         var11 = MessageDigest.getInstance("SHA-256");
+      } catch (java.security.NoSuchAlgorithmException e) {
+         throw new RuntimeException(e);
+      }
       byte[] var10001 = textx.getBytes(Charsets.UTF_8);
       Intrinsics.checkNotNullExpressionValue(var10001, "getBytes(...)");
       byte[] var12 = var11.digest(var10001);

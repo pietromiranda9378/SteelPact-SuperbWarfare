@@ -462,16 +462,13 @@ public final class JavaRestartArguments {
             }
 
             i++;
-            continue;
-
-            if (tokens.size() == 65536) {
-               throw failure();
-            }
-
-            tokens.add(new JavaRestartArguments.EnvironmentToken(start, i, value.toString()));
-            continue label58;
          }
-         break;
+
+         if (tokens.size() == 65536) {
+            throw failure();
+         }
+
+         tokens.add(new JavaRestartArguments.EnvironmentToken(start, i, value.toString()));
       }
 
       return tokens;

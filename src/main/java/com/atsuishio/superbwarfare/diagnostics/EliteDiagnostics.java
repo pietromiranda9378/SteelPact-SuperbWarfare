@@ -443,7 +443,7 @@ public final class EliteDiagnostics {
       String var33 = var10002;
       UUID var34 = var10001;
       Path var35 = var63;
-      return new EliteDiagnosticSink(var35, var34, var33, var32, var31, var29, var28, var27, (DefaultConstructorMarker)var26);
+      return new EliteDiagnosticSink(var35, var34, var33, var32, 8192, 67108864L, var28);
    }
 
    // $VF: synthetic method

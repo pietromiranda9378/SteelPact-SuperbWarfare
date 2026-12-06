@@ -69,7 +69,7 @@ public final class SuperStarProjectileRenderer extends EntityRenderer<SuperStarP
       Companion.vertex(consumer, pose, normal, pPackedLight, 0.5F, 0.5F, 1, 0);
       Companion.vertex(consumer, pose, normal, pPackedLight, -0.5F, 0.5F, 0, 0);
       pMatrixStack.popPose();
-      super.render((Entity)pEntity, pEntityYaw, pPartialTicks, pMatrixStack, pBuffer, pPackedLight);
+      super.render(pEntity, pEntityYaw, pPartialTicks, pMatrixStack, pBuffer, pPackedLight);
    }
 
    @NotNull

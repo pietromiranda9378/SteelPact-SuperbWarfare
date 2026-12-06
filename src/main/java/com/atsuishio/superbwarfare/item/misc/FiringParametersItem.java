@@ -93,12 +93,8 @@ public final class FiringParametersItem extends Item implements ItemScreenProvid
    }
 
       public record Parameters(@NotNull BlockPos pos, int radius, boolean isDepressed) {
-      public Parameters(@NotNull BlockPos pos, int radius, boolean isDepressed) {
-         super();
+      public Parameters {
          Intrinsics.checkNotNullParameter(pos, "pos");
-         this.pos = pos;
-         this.radius = radius;
-         this.isDepressed = isDepressed;
       }
 
       public Parameters(@NotNull BlockPos pos, boolean isDepressed) {

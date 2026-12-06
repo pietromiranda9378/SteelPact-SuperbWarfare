@@ -17,7 +17,6 @@ class FlightRoundReplay(
     private val fastThrowable: Boolean = false
 ) {
     var trackedExtendedFlight: Boolean = false
-        internal set
 
     private var sweptUntil: Double? = null
     private val states = ArrayList<State>()

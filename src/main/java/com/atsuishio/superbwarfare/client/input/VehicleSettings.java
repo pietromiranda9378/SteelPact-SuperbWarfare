@@ -216,7 +216,11 @@ public final class VehicleSettings {
          Path path = directory.resolve(old.getName());
          Path var10001 = path.resolveSibling(old.getName() + ".discarded");
          CopyOption[] var6 = new CopyOption[]{StandardCopyOption.REPLACE_EXISTING};
-         Files.move(path, var10001, var6);
+         try {
+            Files.move(path, var10001, var6);
+         } catch (java.io.IOException e) {
+            throw new java.io.UncheckedIOException(e);
+         }
          Mod.LOGGER.warn("Vehicle Settings: discarded old config/{} (renamed to {}.discarded)", old.getName(), old.getName());
       }
    }

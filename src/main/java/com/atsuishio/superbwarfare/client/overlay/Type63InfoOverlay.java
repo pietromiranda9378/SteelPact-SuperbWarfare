@@ -145,11 +145,9 @@ public final class Type63InfoOverlay extends CommonOverlay {
 
          for (int parameters = lookingEntity.barrel.length; i < parameters; i++) {
             if (OBB.Companion.getLookingObb((Player)$this$render.getPlayer(), $this$render.getPlayer().getEntityReach()) == lookingEntity.barrel[i]) {
-               Object var10000;
+               Object var10000 = items.get(i);
                Intrinsics.checkNotNull(var10000);
                int type = ((Number)var10000).intValue();
-
-               items.get(i);
                ItemStack stack = switch (type) {
                   case 0 -> this.getAP();
                   case 1 -> this.getHE();

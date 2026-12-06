@@ -47,24 +47,24 @@ public final class AircraftLandingGearWarningClient {
          if (player == null) {
             var10000 = null;
          } else {
-            VehicleEntity var6 = player.getVehicle();
-            var10000 = var6 instanceof VehicleEntity ? var6 : null;
-            if ((var6 instanceof VehicleEntity ? var6 : null) != null) {
+            Entity var6 = player.getVehicle();
+            var10000 = var6 instanceof VehicleEntity ? (VehicleEntity)var6 : null;
+            if ((var6 instanceof VehicleEntity ? (VehicleEntity)var6 : null) != null) {
                boolean var20 = false;
                label96: {
-                  var6 = var10000;
-                  VehicleEntity it = var6;
+                  VehicleEntity _veh = var10000;
+                  VehicleEntity it = _veh;
                   int $i$a$_takeIf_AircraftLandingGearWarningClient$tick$current$1 = 0;
                   if (player.isAlive()
                      && !player.isSpectator()
-                     && var6.isAlive()
-                     && !var6.isRemoved()
-                     && !var6.isWreck()
-                     && var6.level() == mc.level
-                     && var6.getSeatIndex((Entity)player) == 0
-                     && var6.getNthEntity(0) == player
-                     && var6.hasFixedWingLandingGear()) {
-                     var $this$any$iv = var6.getWeaponIds(0);
+                     && _veh.isAlive()
+                     && !_veh.isRemoved()
+                     && !_veh.isWreck()
+                     && _veh.level() == mc.level
+                     && _veh.getSeatIndex((Entity)player) == 0
+                     && _veh.getNthEntity(0) == player
+                     && _veh.hasFixedWingLandingGear()) {
+                     var $this$any$iv = _veh.getWeaponIds(0);
                      int $i$f$any = 0;
                      boolean var19;
                      if ($this$any$iv instanceof Collection && ((Collection)$this$any$iv).isEmpty()) {
@@ -94,7 +94,7 @@ public final class AircraftLandingGearWarningClient {
                   var20 = false;
                }
 
-               var10000 = var20 ? var6 : null;
+               var10000 = var20 ? var10000 : null;
             } else {
                var10000 = null;
             }

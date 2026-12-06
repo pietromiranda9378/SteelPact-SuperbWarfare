@@ -468,10 +468,8 @@ public class VehicleModel<T extends VehicleEntity & GeoAnimatable> extends GeoMo
 
             Object answer$iv = CollectionsKt.build(var44);
             parts.put(var37, answer$iv);
-            var73 = (Pair)answer$iv;
+            var74 = (List)answer$iv;
          }
-
-         var74 = (List)var73;
       }
 
       List transforms = var74;

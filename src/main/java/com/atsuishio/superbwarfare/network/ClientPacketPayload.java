@@ -63,19 +63,4 @@ public abstract non-sealed class ClientPacketPayload extends PacketPayload {
          NetworkTelemetry.INSTANCE.recordHandled($registered, $queuedAt, startedAt);
       }
    }
-
-   // $VF: synthetic method
-   private static final Object $deserializeLambda$(SerializedLambda lambda) {
-      if (Intrinsics.areEqual(lambda.getImplMethodName(), "handleInternal$lambda$3$lambda$2$lambda$1")
-         && lambda.getImplMethodKind() == 6
-         && lambda.getFunctionalInterfaceClass().equals("net/minecraftforge/fml/DistExecutor$SafeRunnable")
-         && lambda.getFunctionalInterfaceMethodName().equals("run")
-         && lambda.getFunctionalInterfaceMethodSignature().equals("()V")
-         && lambda.getImplClass().equals("com/atsuishio/superbwarfare/network/ClientPacketPayload")
-         && lambda.getImplMethodSignature().equals("(Lcom/atsuishio/superbwarfare/network/PacketPayload;Ljava/util/function/Supplier;)V")) {
-         return (DistExecutor.SafeRunnable) () -> ClientPacketPayload.handleInternal$lambda$3$lambda$2$lambda$1((PacketPayload)lambda.getCapturedArg(0), (java.util.function.Supplier)lambda.getCapturedArg(1));
-      } else {
-         throw (Throwable)(new IllegalArgumentException("Invalid lambda deserialization"));
-      }
-   }
 }

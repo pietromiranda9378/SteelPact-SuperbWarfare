@@ -93,9 +93,9 @@ public final class EliteAudioPlayback {
          if (playing.size() >= 2048) {
             Set var7 = playing.entrySet();
             Intrinsics.checkNotNullExpressionValue(var7, "<get-entries>(...)");
-            var10000 = (UUID)CollectionsKt.first(var7);
-            Intrinsics.checkNotNullExpressionValue(var10000, "first(...)");
-            Entry oldest = (Entry)var10000;
+            Object _first = CollectionsKt.first(var7);
+            Intrinsics.checkNotNullExpressionValue(_first, "first(...)");
+            java.util.Map.Entry oldest = (java.util.Map.Entry)_first;
             EliteAudioPlayback var9 = INSTANCE;
             Object var10001 = oldest.getKey();
             Intrinsics.checkNotNullExpressionValue(var10001, "<get-key>(...)");

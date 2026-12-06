@@ -127,7 +127,7 @@ public final class VehicleLoopSoundProviderRegistry {
                int $i$f$sortedByDescending = 0;
                var8 = (VehicleLoopSoundProvider)SequencesKt.firstOrNull(
                   SequencesKt.map(
-                     SequencesKt.sortedWith($this$sortedByDescending$iv, new VehicleLoopSoundProviderRegistry$tickLoop$$inlined$sortedByDescending$1()),
+                     SequencesKt.sortedWith((Sequence<VehicleLoopSoundProviderRegistry.PrefixEntry>)$this$sortedByDescending$iv, java.util.Comparator.comparingInt((VehicleLoopSoundProviderRegistry.PrefixEntry it) -> -it.getKey().getPathPrefix().length())),
                      VehicleLoopSoundProviderRegistry::tickLoop$lambda$4
                   )
                );

@@ -159,7 +159,7 @@ public final class VehicleAudioController {
                List $this$sortBy$iv = candidates;
                int $i$f$sortBy = 0;
                if ($this$sortBy$iv.size() > 1) {
-                  CollectionsKt.sortWith($this$sortBy$iv, new VehicleAudioController$tick$$inlined$sortBy$1());
+                  CollectionsKt.sortWith((List<Pair<?, Double>>)$this$sortBy$iv, java.util.Comparator.comparingDouble(it -> ((Number)it.getSecond()).doubleValue()));
                }
 
                Iterator var22 = CollectionsKt.take(candidates, 12).iterator();

@@ -147,7 +147,7 @@ public final class AircraftLaserLaunchTestScenario {
       return it.hasPermission(2);
    }
 
-   private static final int register$lambda$2(CommandContext context) {
+   private static final int register$lambda$2(CommandContext context) throws com.mojang.brigadier.exceptions.CommandSyntaxException {
       ServerPlayer player = ((CommandSourceStack)context.getSource()).getPlayerOrException();
       AircraftLaserLaunchTestScenario var10000 = INSTANCE;
       Intrinsics.checkNotNull(player);
@@ -171,7 +171,7 @@ public final class AircraftLaserLaunchTestScenario {
       }
    }
 
-   private static final int register$lambda$3(CommandContext context) {
+   private static final int register$lambda$3(CommandContext context) throws com.mojang.brigadier.exceptions.CommandSyntaxException {
       ServerPlayer player = ((CommandSourceStack)context.getSource()).getPlayerOrException();
       AircraftLaserLaunchTestScenario var10000 = INSTANCE;
       Intrinsics.checkNotNull(player);
@@ -195,7 +195,7 @@ public final class AircraftLaserLaunchTestScenario {
       }
    }
 
-   private static final int register$lambda$4(CommandContext context) {
+   private static final int register$lambda$4(CommandContext context) throws com.mojang.brigadier.exceptions.CommandSyntaxException {
       ServerPlayer player = ((CommandSourceStack)context.getSource()).getPlayerOrException();
       AircraftLaserLaunchTestScenario var10000 = INSTANCE;
       Intrinsics.checkNotNull(player);
@@ -223,7 +223,7 @@ public final class AircraftLaserLaunchTestScenario {
       return it.hasPermission(2);
    }
 
-   private static final int register$lambda$6(CommandContext context) {
+   private static final int register$lambda$6(CommandContext context) throws com.mojang.brigadier.exceptions.CommandSyntaxException {
       if (active == null) {
          return 0;
       } else {
@@ -1082,10 +1082,14 @@ public final class AircraftLaserLaunchTestScenario {
                }
 
                var12.add("Cases", (JsonElement)this.output);
-               Files.writeString(
-                  this.player.server.getWorldPath(LevelResource.ROOT).resolve("sbw-aircraft-laser-launch-acceptance.json"),
-                  new GsonBuilder().setPrettyPrinting().create().toJson((JsonElement)var12)
-               );
+               try {
+                  Files.writeString(
+                     this.player.server.getWorldPath(LevelResource.ROOT).resolve("sbw-aircraft-laser-launch-acceptance.json"),
+                     new GsonBuilder().setPrettyPrinting().create().toJson((JsonElement)var12)
+                  );
+               } catch (java.io.IOException e) {
+                  throw new java.io.UncheckedIOException(e);
+               }
                this.player.sendSystemMessage((Component)Component.literal("Aircraft laser launch: " + var12.get("Status").getAsString()));
             }
          }

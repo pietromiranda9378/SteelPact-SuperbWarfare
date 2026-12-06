@@ -64,6 +64,7 @@ class HelicopterThrust {
         @JvmField
         val RETURN_STEP: Int = HelicopterLevers.steps(THRUST_RETURN_PER_SECOND, "THRUST_RETURN_PER_SECOND")
 
+        @JvmStatic
         fun liftDemand(thrustShare: Double, floor: Double, trim: Double): Double =
             HelicopterLevers.liftDemand(thrustShare, floor, trim)
 

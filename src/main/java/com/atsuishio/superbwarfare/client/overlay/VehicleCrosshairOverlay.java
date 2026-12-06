@@ -362,6 +362,7 @@ public final class VehicleCrosshairOverlay extends CommonOverlay {
 
                         if (texture == null) {
                            if (!Intrinsics.areEqual(crosshairPath, "@Custom")) {
+                              String finalCrosshairPath = crosshairPath;
                               LOGGER.log(crosshairPath, _a0 -> VehicleCrosshairOverlay.render$lambda$1(finalCrosshairPath, _a0));
                            }
                         } else {

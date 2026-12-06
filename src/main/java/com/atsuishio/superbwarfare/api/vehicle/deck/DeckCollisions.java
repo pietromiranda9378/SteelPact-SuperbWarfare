@@ -71,7 +71,7 @@ public final class DeckCollisions {
             }
          }
 
-         return (List<AABB>)(out != null ? out : CollectionsKt.emptyList());
+         return (List<AABB>)(List<?>)(out != null ? out : CollectionsKt.emptyList());
       }
    }
 

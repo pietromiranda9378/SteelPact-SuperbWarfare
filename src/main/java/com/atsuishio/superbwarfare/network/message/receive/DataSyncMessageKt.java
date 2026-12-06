@@ -80,7 +80,7 @@ public final class DataSyncMessageKt {
          var3 = DataLoader.INSTANCE.getJSON();
          Type var10001 = data.getMapType().getType();
          Intrinsics.checkNotNullExpressionValue(var10001, "getType(...)");
-         var3 = (Json)var3.decodeFromString((DeserializationStrategy)SerializersKt.serializer(var10001), jsonData);
+         var3 = (Json)((Json)var3).decodeFromString((DeserializationStrategy)SerializersKt.serializer(var10001), jsonData);
       } else {
          var3 = (Json)DataLoader.GSON.fromJson(jsonData, data.getMapType());
       }

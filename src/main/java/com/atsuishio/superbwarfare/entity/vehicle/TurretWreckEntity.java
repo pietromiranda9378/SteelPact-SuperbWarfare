@@ -761,7 +761,7 @@ public class TurretWreckEntity extends Entity {
             }
          }
 
-         for (Entity entityx : CollectionsKt.toList((List)destination$iv$iv)) {
+         for (Entity entityx : CollectionsKt.<Entity>toList((List<Entity>)destination$iv$iv)) {
             double entitySize = entityx.getBoundingBox().getSize();
             double thisSize = this.getBoundingBox().getSize();
             double f = 0.0;

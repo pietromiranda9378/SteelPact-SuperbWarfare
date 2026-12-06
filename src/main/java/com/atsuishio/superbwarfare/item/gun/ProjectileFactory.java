@@ -330,7 +330,7 @@ public final class ProjectileFactory {
                   velocity = (float)flight.getInitialSpeed();
                }
 
-               return new PreparedProjectile(entity, velocity, ((Configuration)var30), physicalLaser, physicalTv, rocketMotor);
+               return new PreparedProjectile(entity, velocity, ((PhysicalRocketFlight.Configuration)var30), physicalLaser, physicalTv, rocketMotor);
             }
          }
       }

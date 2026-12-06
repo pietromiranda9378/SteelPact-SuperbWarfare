@@ -122,11 +122,8 @@ public final class AmmoBarOverlay extends CommonOverlay {
             if (renderStackCount) {
                ItemStack ammoStack = null;
                if (consumerType == AmmoConsumer.AmmoConsumeType.PLAYER_AMMO) {
-                  Object var35;
-                  Intrinsics.checkNotNull(var35);
-                  Ammo ammoType = (Ammo)var35;
-
-                  ammoConsumer.getPlayerAmmoType();
+                  Ammo ammoType = ammoConsumer.getPlayerAmmoType();
+                  Intrinsics.checkNotNull(ammoType);
                   ammoStack = switch (ammoType) {
                      case HANDGUN -> new ItemStack((ItemLike)ModItems.HANDGUN_AMMO.get());
                      case RIFLE -> new ItemStack((ItemLike)ModItems.RIFLE_AMMO.get());

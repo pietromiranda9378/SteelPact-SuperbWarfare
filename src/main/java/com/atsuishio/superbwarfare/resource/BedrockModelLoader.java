@@ -134,23 +134,8 @@ public final class BedrockModelLoader {
          Intrinsics.checkNotNullParameter(inputStream, "inputStream");
          Intrinsics.checkNotNullParameter(clazz, "clazz");
 
-         try {
-            var var3 = new InputStreamReader(inputStream);
-            Throwable e = null;
-
-            Object var7;
-            try {
-               InputStreamReader reader = var3;
-               int $i$a$_use_BedrockModelLoader$COMMON_LOADER$1$load$1 = 0;
-               var7 = GsonUtil.CLIENT_GSON.fromJson(reader, clazz);
-            } catch (Throwable var11) {
-               e = var11;
-               throw var11;
-            } finally {
-               CloseableKt.closeFinally(var3, e);
-            }
-
-            return (T)var7;
+         try (var reader = new InputStreamReader(inputStream)) {
+            return (T)GsonUtil.CLIENT_GSON.fromJson(reader, clazz);
          } catch (IOException var13) {
             throw new RuntimeException(var13);
          }

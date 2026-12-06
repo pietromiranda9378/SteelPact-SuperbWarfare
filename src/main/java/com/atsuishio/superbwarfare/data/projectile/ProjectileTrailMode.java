@@ -21,7 +21,7 @@ public enum ProjectileTrailMode {
    public static final ProjectileTrailMode.Companion Companion = new ProjectileTrailMode.Companion(null);
    @NotNull
    private static final Lazy<KSerializer<Object>> $cachedSerializer$delegate = LazyKt.lazy(
-      LazyThreadSafetyMode.PUBLICATION, () -> EnumsKt.createSimpleEnumSerializer("com.atsuishio.superbwarfare.data.projectile.ProjectileTrailMode", values())
+      LazyThreadSafetyMode.PUBLICATION, () -> (KSerializer<Object>)(KSerializer<?>)EnumsKt.createSimpleEnumSerializer("com.atsuishio.superbwarfare.data.projectile.ProjectileTrailMode", values())
    );
    // $VF: synthetic field
    private static final EnumEntries $ENTRIES = EnumEntriesKt.enumEntries(values());

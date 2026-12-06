@@ -199,7 +199,7 @@ public final class TestAircraftTerrainEstimates {
             int var15 = this.estimated++;
             int x0x = cx << 4;
             int z0 = cz << 4;
-            CompletableFuture future = CompletableFuture.supplyAsync(() -> TestAircraftTerrainEstimates.height$lambda$4(this, estimate, x0, z0), this.executor);
+            CompletableFuture future = CompletableFuture.supplyAsync(() -> TestAircraftTerrainEstimates.height$lambda$4(this, estimate, x0x, z0), this.executor);
             if (future.isDone()) {
                Object var19 = future.getNow(Double.NaN);
                Double it = (Double)var19;

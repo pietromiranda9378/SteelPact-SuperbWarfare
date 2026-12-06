@@ -441,12 +441,11 @@ public final class FixedWingPilotIntentTransport {
          }
 
          if (var12) {
-            var10000 = (Collection)element$iv;
-            break;
+            return (FixedWingPilotIntentTransport.Session)element$iv;
          }
       }
 
-      return (FixedWingPilotIntentTransport.Session)var10000;
+      return null;
    }
 
    private final void retireInvalidReservations(MinecraftServer server) {

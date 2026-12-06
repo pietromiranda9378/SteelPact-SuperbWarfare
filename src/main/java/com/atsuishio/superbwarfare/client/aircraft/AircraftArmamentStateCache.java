@@ -439,7 +439,7 @@ public final class AircraftArmamentStateCache {
       JsonObject copy = var2;
       int $i$a$_also_AircraftArmamentStateCache$copyHeader$1 = 0;
 
-      for (Map.Entry var6 : (java.util.Set<Entry>)(java.util.Set)(java.util.Set<Entry>)(java.util.Set)source.entrySet()) {
+      for (Map.Entry var6 : (java.util.Set<Map.Entry>)(java.util.Set)source.entrySet()) {
          Intrinsics.checkNotNull(var6);
          String key = (String)var6.getKey();
          JsonElement value = (JsonElement)var6.getValue();

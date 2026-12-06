@@ -941,7 +941,7 @@ public final class LivingEventHandler {
             }
          }
 
-         for (MobEffect effect : (List)destination$iv$iv) {
+         for (MobEffect effect : (List<MobEffect>)destination$iv$iv) {
             player.removeEffect(effect);
          }
       }

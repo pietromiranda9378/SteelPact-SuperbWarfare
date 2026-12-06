@@ -46,7 +46,11 @@ public final class SoundBarrierCompat {
 
    public final void commonSetup() {
       if (ModList.get().isLoaded("supersonic") && FMLEnvironment.dist == Dist.DEDICATED_SERVER) {
-         Class.forName("com.example.examplemod.network.PacketHandler").getMethod("register").invoke(null);
+         try {
+            Class.forName("com.example.examplemod.network.PacketHandler").getMethod("register").invoke(null);
+         } catch (ReflectiveOperationException e) {
+            throw new RuntimeException(e);
+         }
       }
    }
 
@@ -259,9 +263,13 @@ public final class SoundBarrierCompat {
    }
 
    private static final Method nativeTick_delegate$lambda$0() {
-      Class var10000 = Class.forName("com.example.examplemod.SonicEvents");
-      Class[] var0 = new Class[]{PlayerTickEvent.class};
-      return var10000.getMethod("onPlayerTick", var0);
+      try {
+         Class var10000 = Class.forName("com.example.examplemod.SonicEvents");
+         Class[] var0 = new Class[]{PlayerTickEvent.class};
+         return var10000.getMethod("onPlayerTick", var0);
+      } catch (ReflectiveOperationException e) {
+         throw new RuntimeException(e);
+      }
    }
 
       private static final class Capture {

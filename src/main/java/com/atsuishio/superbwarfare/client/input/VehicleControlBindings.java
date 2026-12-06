@@ -88,9 +88,7 @@ public final class VehicleControlBindings {
             return false;
          } else {
             long window = Minecraft.getInstance().getWindow().getWindow();
-            Object var4;
-
-            key.getType();
+            var var4 = key.getType();
             return switch (var4 == null ? -1 : VehicleControlBindings.WhenMappings.$EnumSwitchMapping$0[((Enum<?>)var4).ordinal()]) {
                case 1 -> InputConstants.isKeyDown(window, key.getValue());
                case 2 -> GLFW.glfwGetMouseButton(window, key.getValue()) == 1;

@@ -113,7 +113,7 @@ public final class DistantBombDiagnostics {
       return it.hasPermission(2);
    }
 
-   private static final int commands$lambda$1(CommandContext it) {
+   private static final int commands$lambda$1(CommandContext it) throws com.mojang.brigadier.exceptions.CommandSyntaxException {
       ServerPlayer p = ((CommandSourceStack)it.getSource()).getPlayerOrException();
       MinecraftServer s = p.server;
       if (active == null
@@ -388,7 +388,11 @@ public final class DistantBombDiagnostics {
             var3.addProperty("impact", point.toString());
          }
 
-         Files.writeString(Path.of("distant-bomb-reliability.json"), new GsonBuilder().setPrettyPrinting().create().toJson((JsonElement)var3));
+         try {
+            Files.writeString(Path.of("distant-bomb-reliability.json"), new GsonBuilder().setPrettyPrinting().create().toJson((JsonElement)var3));
+         } catch (java.io.IOException e) {
+            throw new java.io.UncheckedIOException(e);
+         }
          this.player.sendSystemMessage((Component)Component.literal("Distant bomb reliability: " + var3.get("status").getAsString()));
       }
    }

@@ -62,13 +62,13 @@ public final class FlightRoundStateMessage extends ClientPacketPayload {
       boolean held,
       boolean impact
    ) {
+      super();
       boolean var10000;
       label125: {
          Intrinsics.checkNotNullParameter(projectileId, "projectileId");
          Intrinsics.checkNotNullParameter(sourceId, "sourceId");
          Intrinsics.checkNotNullParameter(position, "position");
          Intrinsics.checkNotNullParameter(velocity, "velocity");
-         super();
          this.projectileId = projectileId;
          this.sourceId = sourceId;
          this.serverTime = serverTime;

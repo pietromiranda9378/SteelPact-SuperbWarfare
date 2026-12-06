@@ -198,7 +198,7 @@ public final class HudStillSlots<K, V> {
             if (var43 != null) {
                HudStillSlots.Entry it = var43;
                int $i$a$_let_HudStillSlots$prepare$3 = 0;
-               this.dispose.invoke(it.getValue());
+               this.dispose.invoke((V)it.getValue());
             }
 
             Object value = this.create.invoke(key, slotx);

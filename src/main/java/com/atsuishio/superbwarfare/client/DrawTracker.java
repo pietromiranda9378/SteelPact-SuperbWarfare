@@ -456,7 +456,7 @@ public final class DrawTracker {
          var10001 = " (beyond its " + var10001 + " allowance of " + var10002 + " blocks: " + $allowed.getAllowance().getDetail() + ")";
       }
 
-      return var10000 + var10001;
+      return String.valueOf(var10000) + var10001;
    }
 
    public DrawTracker() {

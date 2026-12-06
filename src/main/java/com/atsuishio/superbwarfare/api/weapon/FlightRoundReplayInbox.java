@@ -46,7 +46,7 @@ public final class FlightRoundReplayInbox {
          FlightRoundReplay replayx = new FlightRoundReplay(
             launch.getLaunchServerTick(), launch.getPosition(), launch.getVelocity(), launch.getGravity(), launch.getLifetime(), launch.getFastThrowable()
          );
-         replayx.setClipSource(launch.getSourceId());
+         replayx.setClipSource$superbwarfare(launch.getSourceId());
          FlightRoundReplayInbox.Entry entry = new FlightRoundReplayInbox.Entry(launch.getSourceId(), replayx);
          this.active.put(launch.getProjectileId(), entry);
          List var10000 = this.pending.remove(launch.getProjectileId());

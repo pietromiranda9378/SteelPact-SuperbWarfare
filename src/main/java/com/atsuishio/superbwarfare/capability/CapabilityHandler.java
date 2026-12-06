@@ -151,12 +151,6 @@ public final class CapabilityHandler {
             return new NullPointerException();
          }
 
-         // $VF: synthetic method
-         // $VF: bridge method
-         public Tag serializeNBT() {
-            return (Tag)this.serializeNBT();
-         }
-
       };
    }
 

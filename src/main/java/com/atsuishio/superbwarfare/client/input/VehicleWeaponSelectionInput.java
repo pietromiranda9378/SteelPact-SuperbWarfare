@@ -117,12 +117,9 @@ public final class VehicleWeaponSelectionInput {
    // Please report this to the Vineflower issue tracker, at https://github.com/Vineflower/vineflower/issues with a copy of the class file (if you have the rights to distribute it!)
    @JvmStatic
    public static final boolean seatModifierDown() {
-      Object var10000;
-      Intrinsics.checkNotNullExpressionValue(var10000, "getKey(...)");
-      Key key = ((Key)var10000);
-
-      MinecraftUtil.getMc().options.keyShift.getKey();
-      key.getType();
+      Key key = MinecraftUtil.getMc().options.keyShift.getKey();
+      Intrinsics.checkNotNullExpressionValue(key, "getKey(...)");
+      var var10000 = key.getType();
       return switch (var10000 == null ? -1 : VehicleWeaponSelectionInput.WhenMappings.$EnumSwitchMapping$0[((Enum<?>)var10000).ordinal()]) {
          case 1 -> !Intrinsics.areEqual(key, InputConstants.UNKNOWN) && InputConstants.isKeyDown(MinecraftUtil.getMc().getWindow().getWindow(), key.getValue());
          case 2 -> GLFW.glfwGetMouseButton(MinecraftUtil.getMc().getWindow().getWindow(), key.getValue()) == 1;

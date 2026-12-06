@@ -9,7 +9,7 @@ import org.jetbrains.annotations.NotNull;
 
 public final class TargetContext extends BasicEntityContext<TargetEntity> {
    public TargetContext(@NotNull TargetEntity entity) {
-      super((Entity)entity, (ResourceLocation)BedrockModelLoader.INSTANCE.getTARGET_MA().getSecond());
+      super(entity, (ResourceLocation)BedrockModelLoader.INSTANCE.getTARGET_MA().getSecond());
       Intrinsics.checkNotNullParameter(entity, "entity");
    }
 

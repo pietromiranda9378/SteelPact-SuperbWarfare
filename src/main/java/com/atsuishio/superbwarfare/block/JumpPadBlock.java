@@ -307,7 +307,7 @@ public class JumpPadBlock extends Block {
       Intrinsics.checkNotNullParameter(pLevel, "pLevel");
       Intrinsics.checkNotNullParameter(pPos, "pPos");
       Intrinsics.checkNotNullParameter(pDirection, "pDirection");
-      return pState.getValue((Property)ACTIVATED) ? 15 : 0;
+      return Boolean.TRUE.equals(pState.getValue((Property)ACTIVATED)) ? 15 : 0;
    }
 
    public void tick(@NotNull BlockState pState, @NotNull ServerLevel pLevel, @NotNull BlockPos pPos, @NotNull RandomSource pRandom) {

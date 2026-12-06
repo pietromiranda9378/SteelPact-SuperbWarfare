@@ -102,9 +102,9 @@ public final class VehicleFireLoopAudio {
             var65 = data.get(GunProp.SOUND_INFO).getFireLoop();
             if (var65 != null) {
                FireLoopInfo info = (FireLoopInfo)var65;
-               var65 = info.getLoop();
-               if (var65 != null) {
-                  ResourceLocation var62 = var65.getLocation();
+               var _loop = info.getLoop();
+               if (_loop != null) {
+                  ResourceLocation var62 = _loop.getLocation();
                   if (var62 != null) {
                      ResourceLocation loop = var62;
                      infos.put(name, info);

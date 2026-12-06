@@ -106,9 +106,10 @@ public final class VehicleGunAudioService {
                   int $i$a$_let_VehicleGunAudioService$play$2 = 0;
 
                   for (Object var41 : soundsByLocation.values()) {
-                     SoundEvent sound;
-                     float radius;
-                     String channel;
+                     Triple _triple = (Triple)var41;
+                     SoundEvent sound = (SoundEvent)_triple.getFirst();
+                     float radius = ((Number)_triple.getSecond()).floatValue();
+                     String channel = (String)_triple.getThird();
                      Object var42 = listener != null && ((LivingEntity)listener).getUUID() != null ? ((LivingEntity)listener).getUUID() : "<none>";
 
                      VehicleWeaponAudioDiagnostics.recordServer(

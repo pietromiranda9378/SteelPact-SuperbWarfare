@@ -223,7 +223,7 @@ public final class VehicleClientPresentationService {
                seatIndex,
                weaponIndex,
                $this$resolveAimPresentationFrame_u24lambda_u249.getVehicleAimPresentationMode(seatIndex, weaponIndex),
-               _a0 -> VehicleClientPresentationService.resolveAimPresentationFrame$lambda$9$lambda$4(this_with, seatIndex, weaponIndex, _a0)
+               _a0 -> VehicleClientPresentationService.resolveAimPresentationFrame$lambda$9$lambda$4($this$resolveAimPresentationFrame_u24lambda_u249, seatIndex, weaponIndex, _a0)
             );
          int liveEpoch = $this$resolveAimPresentationFrame_u24lambda_u249.getAimPresentationEpoch();
          if (this.state.getAimPresentationContinuityEpoch() != liveEpoch) {

@@ -183,7 +183,11 @@ public final class AircraftCruiseLauncher {
       boolean var8;
       if (var10000 != null) {
          Object[] var7 = new Object[]{$vehicle, $player, $start, new Vec3($heading.x, $heading.y, $heading.z), $gps, $profile};
-         var8 = Intrinsics.areEqual(var10000.invoke(null, var7), true);
+         try {
+            var8 = Intrinsics.areEqual(var10000.invoke(null, var7), true);
+         } catch (ReflectiveOperationException e) {
+            throw new RuntimeException(e);
+         }
       } else {
          var8 = false;
       }

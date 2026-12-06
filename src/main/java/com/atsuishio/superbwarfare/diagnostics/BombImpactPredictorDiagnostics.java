@@ -914,7 +914,11 @@ public final class BombImpactPredictorDiagnostics {
             var8.addProperty("error", error.toString());
          }
 
-         Files.writeString(Path.of("bomb-ccip-accuracy.json"), new GsonBuilder().setPrettyPrinting().create().toJson((JsonElement)var8));
+         try {
+            Files.writeString(Path.of("bomb-ccip-accuracy.json"), new GsonBuilder().setPrettyPrinting().create().toJson((JsonElement)var8));
+         } catch (java.io.IOException e) {
+            throw new java.io.UncheckedIOException(e);
+         }
          this.level.getServer().sendSystemMessage((Component)Component.literal("BOMB_CCIP_RESULT " + var8.get("status").getAsString()));
       }
 

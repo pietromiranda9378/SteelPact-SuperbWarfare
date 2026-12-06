@@ -120,10 +120,10 @@ public final class VehicleLandingImpactPresentation {
                   }
 
                   double x = index / event.getContacts().size();
-                  Iterable z = event.getContacts();
+                  Iterable _contactsY = event.getContacts();
                   double var29 = 0.0;
 
-                  for (Object var36 : z) {
+                  for (Object var36 : _contactsY) {
                      Vec3 it = (Vec3)var36;
                      int $i$a$_sumOfDouble_VehicleLandingImpactPresentation$onWheelTouchdown$y$1 = 0;
                      double var39 = it.y;

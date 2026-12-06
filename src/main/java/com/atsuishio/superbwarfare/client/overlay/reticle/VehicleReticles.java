@@ -357,8 +357,7 @@ public final class VehicleReticles {
                var31 = null;
             }
 
-            var30 = new IllegalStateException("Vehicle data entry " + id + " is " + var31 + ", not DefaultVehicleData");
-            throw (Throwable)var30;
+            throw new IllegalStateException("Vehicle data entry " + id + " is " + var31 + ", not DefaultVehicleData");
          }
 
          DefaultVehicleData vehicle = var10000;
@@ -441,48 +440,23 @@ public final class VehicleReticles {
    }
 
    private static final VehicleReticleFamily load$lambda$4(Resource $resource) {
-      var var1 = $resource.openAsReader();
-      VehicleReticleSpec var2 = VehicleReticleSpec.INSTANCE;
-      Throwable var3 = null;
-
-      VehicleReticleFamily var10;
-      try {
-         Reader p0 = var1;
-         int $i$a$_use_VehicleReticles$load$family$1$1 = 0;
-         var10 = var2.parseFamily(p0);
-      } catch (Throwable var8) {
-         var3 = var8;
-         throw var8;
-      } finally {
-         CloseableKt.closeFinally(var1, var3);
+      try (var var1 = $resource.openAsReader()) {
+         return VehicleReticleSpec.INSTANCE.parseFamily(var1);
+      } catch (java.io.IOException e) {
+         throw new java.io.UncheckedIOException(e);
       }
-
-      return var10;
    }
 
    private static final List load$lambda$6(Resource $resource, LinkedHashMap $families) {
       Intrinsics.checkNotNullParameter($families, "$families");
-      var var2 = $resource.openAsReader();
-      Throwable var3 = null;
-
-      List var10;
-      try {
-         BufferedReader it = var2;
-         int $i$a$_use_VehicleReticles$load$entries$1$1 = 0;
-         VehicleReticleSpec var10000 = VehicleReticleSpec.INSTANCE;
-         Intrinsics.checkNotNull(it);
-         Reader var10001 = it;
+      try (var var2 = $resource.openAsReader()) {
+         Intrinsics.checkNotNull(var2);
          Set var10002 = $families.keySet();
          Intrinsics.checkNotNullExpressionValue(var10002, "<get-keys>(...)");
-         var10 = var10000.parseAssignments(var10001, var10002);
-      } catch (Throwable var8) {
-         var3 = var8;
-         throw var8;
-      } finally {
-         CloseableKt.closeFinally(var2, var3);
+         return VehicleReticleSpec.INSTANCE.parseAssignments(var2, var10002);
+      } catch (java.io.IOException e) {
+         throw new java.io.UncheckedIOException(e);
       }
-
-      return var10;
    }
 
    private static final void reportUnassigned$lambda$13(String $station, Logger it) {

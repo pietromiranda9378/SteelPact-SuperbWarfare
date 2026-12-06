@@ -226,16 +226,14 @@ public final class AircraftStoreWeapons {
                   Map $this$getOrPut$iv = cache;
                   int $i$f$getOrPut = 0;
                   Object value$iv = $this$getOrPut$iv.get(vehicle);
+                  Map entriesx;
                   if (value$iv == null) {
                      int $i$a$_getOrPut_AircraftStoreWeapons$data$entries$1 = 0;
-                     Object answer$iv = new LinkedHashMap();
-                     $this$getOrPut$iv.put(vehicle, answer$iv);
-                     var10000 = (String)answer$iv;
+                     entriesx = new LinkedHashMap();
+                     $this$getOrPut$iv.put(vehicle, entriesx);
                   } else {
-                     var10000 = (String)value$iv;
+                     entriesx = (Map)value$iv;
                   }
-
-                  Map entriesx = (Map)var10000;
                   AircraftStoreWeapons.Cached cachedx = (AircraftStoreWeapons.Cached)entriesx.get(weapon);
                   if ((cachedx != null ? cachedx.getStore() : null) != store || (cachedx != null ? cachedx.getCapacity() != cached : true)) {
                      JsonElement var44 = store.get("Category");

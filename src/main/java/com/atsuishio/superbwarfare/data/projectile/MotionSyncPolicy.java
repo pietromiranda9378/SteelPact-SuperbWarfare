@@ -22,7 +22,7 @@ public enum MotionSyncPolicy {
    public static final MotionSyncPolicy.Companion Companion = new MotionSyncPolicy.Companion(null);
    @NotNull
    private static final Lazy<KSerializer<Object>> $cachedSerializer$delegate = LazyKt.lazy(
-      LazyThreadSafetyMode.PUBLICATION, () -> EnumsKt.createSimpleEnumSerializer("com.atsuishio.superbwarfare.data.projectile.MotionSyncPolicy", values())
+      LazyThreadSafetyMode.PUBLICATION, () -> (KSerializer<Object>)(KSerializer<?>)EnumsKt.createSimpleEnumSerializer("com.atsuishio.superbwarfare.data.projectile.MotionSyncPolicy", values())
    );
    // $VF: synthetic field
    private static final EnumEntries $ENTRIES = EnumEntriesKt.enumEntries(values());

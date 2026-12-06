@@ -123,7 +123,7 @@ public final class ProjectileImpactPointMessage extends ClientPacketPayload {
                   ((SmoothedBallisticProjectile)entity).acceptPredictedContact(this.step, new Vec3(this.x, this.y, this.z));
                }
             } else {
-               Object var9 = null;
+               ProjectileImpactPointMessage var9 = null;
                String var10001;
                label31: {
                   var9 = this;

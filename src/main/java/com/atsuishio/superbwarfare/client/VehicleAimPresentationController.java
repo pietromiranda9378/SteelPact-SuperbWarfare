@@ -110,7 +110,7 @@ public final class VehicleAimPresentationController {
                                  Entity var10002 = (Entity)player;
                                  UUID var10008 = player.getUUID();
                                  Intrinsics.checkNotNullExpressionValue(var10008, "getUUID(...)");
-                                 var10000.predict(
+                                 INSTANCE.predict(
                                     vehicle,
                                     var10002,
                                     channelStates,

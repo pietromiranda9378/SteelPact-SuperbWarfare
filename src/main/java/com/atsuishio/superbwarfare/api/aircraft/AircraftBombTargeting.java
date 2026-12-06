@@ -336,9 +336,10 @@ public final class AircraftBombTargeting {
       Iterator var4 = $this$firstOrNull$iv.iterator();
 
       Object var10000;
+      Integer _idxFound = null;
       while (true) {
          if (!var4.hasNext()) {
-            var10000 = null;
+            _idxFound = null;
             break;
          }
 
@@ -346,22 +347,19 @@ public final class AircraftBombTargeting {
          int it = ((Number)element$iv).intValue();
          int $i$a$_firstOrNull_AircraftBombTargeting$usedWaypoint$1 = 0;
          if (before.get(it) != null && !Intrinsics.areEqual(before.get(it), CollectionsKt.getOrNull(after, it))) {
-            var10000 = (Vec3)element$iv;
+            _idxFound = it;
             break;
          }
       }
 
-      var10000 = (Integer)var10000;
-      if ((Integer)var10000 != null) {
-         $i$f$firstOrNull = ((Number)var10000).intValue();
+      if (_idxFound != null) {
+         $i$f$firstOrNull = _idxFound.intValue();
          int $i$a$_let_AircraftBombTargeting$usedWaypoint$2 = 0;
          BlockPos var11 = (BlockPos)before.get($i$f$firstOrNull);
-         var10000 = var11 != null ? var11.getCenter() : null;
+         return var11 != null ? var11.getCenter() : null;
       } else {
-         var10000 = null;
+         return null;
       }
-
-      return var10000;
    }
 
    @JvmStatic

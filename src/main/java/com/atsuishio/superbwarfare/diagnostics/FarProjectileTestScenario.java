@@ -232,7 +232,7 @@ public final class FarProjectileTestScenario {
       return it.hasPermission(2);
    }
 
-   private static final int register$lambda$1(String $kind, String $cover, CommandContext it) {
+   private static final int register$lambda$1(String $kind, String $cover, CommandContext it) throws com.mojang.brigadier.exceptions.CommandSyntaxException {
       Intrinsics.checkNotNullParameter($kind, "$kind");
       Intrinsics.checkNotNullParameter($cover, "$cover");
       ServerPlayer var10000 = ((CommandSourceStack)it.getSource()).getPlayerOrException();
@@ -240,14 +240,14 @@ public final class FarProjectileTestScenario {
       return start$default(var10000, $kind, Intrinsics.areEqual($cover, "wall"), Intrinsics.areEqual($cover, "denied"), false, 16, null);
    }
 
-   private static final int register$lambda$2(String $kind, CommandContext it) {
+   private static final int register$lambda$2(String $kind, CommandContext it) throws com.mojang.brigadier.exceptions.CommandSyntaxException {
       Intrinsics.checkNotNullParameter($kind, "$kind");
       ServerPlayer var10000 = ((CommandSourceStack)it.getSource()).getPlayerOrException();
       Intrinsics.checkNotNullExpressionValue(var10000, "getPlayerOrException(...)");
       return start(var10000, $kind, false, false, true);
    }
 
-   private static final int register$lambda$3(CommandContext it) {
+   private static final int register$lambda$3(CommandContext it) throws com.mojang.brigadier.exceptions.CommandSyntaxException {
       ServerPlayer player = ((CommandSourceStack)it.getSource()).getPlayerOrException();
       FarProjectileTestScenario var10000 = INSTANCE;
       Intrinsics.checkNotNull(player);

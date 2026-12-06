@@ -25,7 +25,7 @@ public final class TestAircraftCommandKt {
       byte message;
       try {
          String messagex = (String)action.invoke();
-         source.sendSuccess(() -> TestAircraftCommandKt.testAircraftCommand$lambda$0(message), false);
+         source.sendSuccess(() -> TestAircraftCommandKt.testAircraftCommand$lambda$0(messagex), false);
          message = 1;
       } catch (IllegalArgumentException var4) {
          String var10001 = var4.getMessage();

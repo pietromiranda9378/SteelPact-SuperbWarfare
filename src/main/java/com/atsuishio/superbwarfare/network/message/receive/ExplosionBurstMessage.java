@@ -482,7 +482,7 @@ public final class ExplosionBurstMessage extends ClientPacketPayload {
       @NotNull
       private static final Lazy<KSerializer<Object>> $cachedSerializer$delegate = LazyKt.lazy(
          LazyThreadSafetyMode.PUBLICATION,
-         () -> EnumsKt.createSimpleEnumSerializer("com.atsuishio.superbwarfare.network.message.receive.ExplosionBurstMessage.Recipe", values())
+         () -> (KSerializer<Object>)(KSerializer<?>)EnumsKt.createSimpleEnumSerializer("com.atsuishio.superbwarfare.network.message.receive.ExplosionBurstMessage.Recipe", values())
       );
       // $VF: synthetic field
       private static final EnumEntries $ENTRIES = EnumEntriesKt.enumEntries(values());

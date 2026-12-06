@@ -558,7 +558,7 @@ public final class KillMessageOverlay extends CommonOverlay {
    private static final Unit renderDogTagIcon$lambda$18(GuiGraphics $guiGraphics, float $x, float $y, ICuriosItemHandler c) {
       Intrinsics.checkNotNullParameter($guiGraphics, "$guiGraphics");
       Intrinsics.checkNotNullParameter(c, "c");
-      c.findFirstCurio((Item)ModItems.DOG_TAG.get()).ifPresent(_a0 -> KillMessageOverlay.renderDogTagIcon$lambda$18$lambda$16(guiGraphics, x, y, (SlotResult)_a0));
+      c.findFirstCurio((Item)ModItems.DOG_TAG.get()).ifPresent(_a0 -> KillMessageOverlay.renderDogTagIcon$lambda$18$lambda$16($guiGraphics, $x, $y, (SlotResult)_a0));
       return Unit.INSTANCE;
    }
 

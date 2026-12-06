@@ -10,7 +10,7 @@ import org.jetbrains.annotations.NotNull;
 
 public final class SenpaiContext extends BasicEntityContext<SenpaiEntity> {
    public SenpaiContext(@NotNull SenpaiEntity entity) {
-      super((Entity)entity, (ResourceLocation)BedrockModelLoader.INSTANCE.getSENPAI_MA().getSecond());
+      super(entity, (ResourceLocation)BedrockModelLoader.INSTANCE.getSENPAI_MA().getSecond());
       Intrinsics.checkNotNullParameter(entity, "entity");
    }
 

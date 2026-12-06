@@ -162,7 +162,7 @@ public final class ParticleTool {
          Set excludedx = !(level instanceof ServerLevel) || source == null || !(source.getHealth() <= 0.0F) && !source.isWreck()
             ? null
             : VehicleDeathEffects.INSTANCE.exclusionsFor(source);
-         VehicleDeathEffects.INSTANCE.withRetainedAircraft(source, () -> ParticleTool.dispatchExplosionFx$lambda$3(excluded, level, context));
+         VehicleDeathEffects.INSTANCE.withRetainedAircraft(source, () -> ParticleTool.dispatchExplosionFx$lambda$3(excludedx, level, context));
       }
    }
 

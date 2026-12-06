@@ -145,12 +145,16 @@ public final class ClientRamWarning {
                   throw new IllegalStateException(var11.toString());
                } else {
                   String expected = info.command().orElseThrow(ClientRamWarning::currentCommand$lambda$13);
-                  if (!Files.isSameFile(Path.of((String)CollectionsKt.first(command)), Path.of(expected))) {
-                     int $i$a$_check_ClientRamWarning$currentCommand$3 = 0;
-                     String var12 = "Original Java executable did not match";
-                     throw new IllegalStateException(var12.toString());
-                  } else {
-                     return command;
+                  try {
+                     if (!Files.isSameFile(Path.of((String)CollectionsKt.first(command)), Path.of(expected))) {
+                        int $i$a$_check_ClientRamWarning$currentCommand$3 = 0;
+                        String var12 = "Original Java executable did not match";
+                        throw new IllegalStateException(var12.toString());
+                     } else {
+                        return command;
+                     }
+                  } catch (java.io.IOException e) {
+                     throw new java.io.UncheckedIOException(e);
                   }
                }
             }
@@ -184,8 +188,12 @@ public final class ClientRamWarning {
          Path procx = Path.of("/proc/self/cwd");
          Path var10;
          if (Files.exists(procx)) {
-            var10 = procx.toRealPath();
-            Intrinsics.checkNotNullExpressionValue(var10, "toRealPath(...)");
+            try {
+               var10 = procx.toRealPath();
+               Intrinsics.checkNotNullExpressionValue(var10, "toRealPath(...)");
+            } catch (java.io.IOException e) {
+               throw new java.io.UncheckedIOException(e);
+            }
          } else {
             var10 = Path.of(System.getProperty("user.dir")).toAbsolutePath();
             Intrinsics.checkNotNullExpressionValue(var10, "toAbsolutePath(...)");
@@ -220,25 +228,17 @@ public final class ClientRamWarning {
          Intrinsics.checkNotNullExpressionValue(var30, "getName(...)");
          String entry = StringsKt.replace(var30, '.', '/', false) + ".class";
          Path destination = path.resolve(entry);
-         Files.createDirectories(destination.getParent());
-         InputStream _clsStream = type.getResourceAsStream("/" + entry);
-         Throwable var23 = null;
-
          try {
-            InputStream input = _clsStream;
-            int $i$a$_use_ClientRamWarning$helperClasspath$2 = 0;
-            if (input == null) {
-               int $i$a$_check_ClientRamWarning$helperClasspath$2$1 = 0;
-               String var29 = "Restart helper class is unavailable";
-               throw new IllegalStateException(var29.toString());
+            Files.createDirectories(destination.getParent());
+            try (InputStream input = type.getResourceAsStream("/" + entry)) {
+               if (input == null) {
+                  String var29 = "Restart helper class is unavailable";
+                  throw new IllegalStateException(var29.toString());
+               }
+               Files.copy(input, destination);
             }
-
-            long var25 = Files.copy(input, destination);
-         } catch (Throwable var17) {
-            var23 = var17;
-            throw var17;
-         } finally {
-            CloseableKt.closeFinally(_clsStream, var23);
+         } catch (java.io.IOException e) {
+            throw new java.io.UncheckedIOException(e);
          }
       }
 
@@ -299,19 +299,11 @@ public final class ClientRamWarning {
                      int $i$a$_let_ClientRamWarning$preserveNatives$paths$1$1 = 0;
                      var10000 = it.toString();
                   } else {
-                     var target = Files.walk(source, 4);
-                     Throwable var20 = null;
-
                      List var49;
-                     try {
-                        Stream stream = (Stream)target;
-                        int $i$a$_use_ClientRamWarning$preserveNatives$paths$1$files$1 = 0;
-                        var49 = stream.filter(_a0 -> ClientRamWarning.preserveNatives$lambda$31$lambda$24$lambda$22((Path)_a0)).limit(257L).toList();
-                     } catch (Throwable var35) {
-                        var20 = var35;
-                        throw var35;
-                     } finally {
-                        AutoCloseableKt.closeFinally(target, var20);
+                     try (Stream<Path> stream = Files.walk(source, 4)) {
+                        var49 = stream.filter(_a0 -> ClientRamWarning.preserveNatives$lambda$31$lambda$24$lambda$22(_a0)).limit(257L).toList();
+                     } catch (java.io.IOException e) {
+                        throw new java.io.UncheckedIOException(e);
                      }
 
                      Intrinsics.checkNotNull(var49);
@@ -366,22 +358,26 @@ public final class ClientRamWarning {
                               throw new IllegalStateException(var60.toString());
                            }
 
-                           total += Files.size(file);
-                           if (total > 268435456L) {
-                              int $i$a$_check_ClientRamWarning$preserveNatives$paths$1$5 = 0;
-                              String var58 = "Native library set is too large";
-                              throw new IllegalStateException(var58.toString());
-                           }
+                           try {
+                              total += Files.size(file);
+                              if (total > 268435456L) {
+                                 int $i$a$_check_ClientRamWarning$preserveNatives$paths$1$5 = 0;
+                                 String var58 = "Native library set is too large";
+                                 throw new IllegalStateException(var58.toString());
+                              }
 
-                           Path destination = targetx.resolve(source.relativize(file)).normalize();
-                           if (!destination.startsWith(root)) {
-                              int $i$a$_check_ClientRamWarning$preserveNatives$paths$1$6 = 0;
-                              String var62 = "Invalid native library path";
-                              throw new IllegalStateException(var62.toString());
-                           }
+                              Path destination = targetx.resolve(source.relativize(file)).normalize();
+                              if (!destination.startsWith(root)) {
+                                 int $i$a$_check_ClientRamWarning$preserveNatives$paths$1$6 = 0;
+                                 String var62 = "Invalid native library path";
+                                 throw new IllegalStateException(var62.toString());
+                              }
 
-                           Files.createDirectories(destination.getParent());
-                           Files.copy(file, destination);
+                              Files.createDirectories(destination.getParent());
+                              Files.copy(file, destination);
+                           } catch (java.io.IOException e) {
+                              throw new java.io.UncheckedIOException(e);
+                           }
                         }
 
                         copied.put(source, targetx);
@@ -403,7 +399,11 @@ public final class ClientRamWarning {
    }
 
    private static final Integer restart$lambda$9$lambda$4(Process $helper) {
-      return new DataInputStream($helper.getInputStream()).readInt();
+      try {
+         return new DataInputStream($helper.getInputStream()).readInt();
+      } catch (java.io.IOException e) {
+         throw new java.io.UncheckedIOException(e);
+      }
    }
 
    private static final void restart$lambda$9$lambda$6(ClientRamWarning.Attempt $attempt, Minecraft $mc, RamWarningScreen $screen) {

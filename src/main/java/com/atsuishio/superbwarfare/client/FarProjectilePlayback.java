@@ -54,16 +54,17 @@ public final class FarProjectilePlayback {
             Map $this$getOrPut$iv = pending;
             int $i$f$getOrPut = 0;
             Object value$iv = $this$getOrPut$iv.get(level);
+            Object _queue;
             if (value$iv == null) {
                int $i$a$_getOrPut_FarProjectilePlayback$accept$queue$1 = 0;
                Object answer$iv = new LinkedHashMap();
                $this$getOrPut$iv.put(level, answer$iv);
-               var10000 = (ClientLevel)answer$iv;
+               _queue = answer$iv;
             } else {
-               var10000 = (ClientLevel)value$iv;
+               _queue = value$iv;
             }
 
-            LinkedHashMap queue = (LinkedHashMap)var10000;
+            LinkedHashMap queue = (LinkedHashMap)_queue;
             if (queue.size() >= 4096) {
                Set var10001 = queue.keySet();
                Intrinsics.checkNotNullExpressionValue(var10001, "<get-keys>(...)");

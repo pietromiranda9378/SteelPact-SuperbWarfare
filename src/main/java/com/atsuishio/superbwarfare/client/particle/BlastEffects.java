@@ -171,9 +171,7 @@ public final class BlastEffects {
                blasts.remove(0);
             }
 
-            Object var16;
-
-            ParticleStatus var19 = (ParticleStatus)Minecraft.getInstance().options.particles().get();
+            ParticleStatus var16 = (ParticleStatus)Minecraft.getInstance().options.particles().get();
             double quality = switch (var16 == null ? -1 : BlastEffects.WhenMappings.$EnumSwitchMapping$0[((Enum<?>)var16).ordinal()]) {
                case 1 -> 1.0;
                case 2 -> 0.6;

@@ -177,7 +177,7 @@ public class DroneEntity extends GeoVehicleEntity {
       compound.putInt("MaxAmmo", (Integer)this.entityData.get(MAX_AMMO));
       compound.putString("DisplayEntity", (String)this.entityData.get(DISPLAY_ENTITY));
       compound.putString("DisplayEntityTag", ((CompoundTag)this.entityData.get(DISPLAY_ENTITY_TAG)).toString());
-      compound.putString("DisplayData", ((List)this.entityData.get(DISPLAY_DATA)).stream().map(Object::toString).collect(Collectors.joining(",")));
+      compound.putString("DisplayData", ((List<?>)this.entityData.get(DISPLAY_DATA)).stream().map(Object::toString).collect(Collectors.joining(",")));
       CompoundTag item = new CompoundTag();
       this.currentItem.save(item);
       compound.put("Item", item);

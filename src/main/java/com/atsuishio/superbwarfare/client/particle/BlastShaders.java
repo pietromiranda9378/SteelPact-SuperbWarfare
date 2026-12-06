@@ -22,18 +22,22 @@ public final class BlastShaders {
    @SubscribeEvent
    public final void register(@NotNull RegisterShadersEvent event) {
       Intrinsics.checkNotNullParameter(event, "event");
-      event.registerShader(
-         new ShaderInstance(event.getResourceProvider(), new ResourceLocation("superbwarfare", "blast"), DefaultVertexFormat.PARTICLE),
-         BlastShaders::register$lambda$0
-      );
-      event.registerShader(
-         new ShaderInstance(event.getResourceProvider(), new ResourceLocation("superbwarfare", "heat_haze"), DefaultVertexFormat.POSITION_TEX_COLOR),
-         BlastShaders::register$lambda$1
-      );
-      event.registerShader(
-         new ShaderInstance(event.getResourceProvider(), new ResourceLocation("superbwarfare", "afterburner"), DefaultVertexFormat.POSITION_TEX_COLOR),
-         BlastShaders::register$lambda$2
-      );
+      try {
+         event.registerShader(
+            new ShaderInstance(event.getResourceProvider(), new ResourceLocation("superbwarfare", "blast"), DefaultVertexFormat.PARTICLE),
+            BlastShaders::register$lambda$0
+         );
+         event.registerShader(
+            new ShaderInstance(event.getResourceProvider(), new ResourceLocation("superbwarfare", "heat_haze"), DefaultVertexFormat.POSITION_TEX_COLOR),
+            BlastShaders::register$lambda$1
+         );
+         event.registerShader(
+            new ShaderInstance(event.getResourceProvider(), new ResourceLocation("superbwarfare", "afterburner"), DefaultVertexFormat.POSITION_TEX_COLOR),
+            BlastShaders::register$lambda$2
+         );
+      } catch (java.io.IOException e) {
+         throw new java.io.UncheckedIOException(e);
+      }
    }
 
    private static final void register$lambda$0(ShaderInstance it) {

@@ -47,11 +47,9 @@ public final class SodayoRocketInfoOverlay extends CommonOverlay {
          for (int var6 = ((SodayoPickUpRocketEntity)lookingEntity).barrel.length; i < var6; i++) {
             if (OBB.Companion.getLookingObb((Player)$this$render.getPlayer(), $this$render.getPlayer().getEntityReach())
                == ((SodayoPickUpRocketEntity)lookingEntity).barrel[i]) {
-               Object var10000;
+               Object var10000 = items.get(i);
                Intrinsics.checkNotNull(var10000);
                int type = ((Number)var10000).intValue();
-
-               items.get(i);
                ItemStack stack = switch (type) {
                   case 0 -> AP;
                   case 1 -> HE;
