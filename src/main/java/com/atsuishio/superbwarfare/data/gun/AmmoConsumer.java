@@ -1126,7 +1126,7 @@ public final class AmmoConsumer implements DeserializeFromString, PropertyModifi
       @NotNull
       public static final AmmoConsumer.AmmoConsumerInstanceBuilder INSTANCE = new AmmoConsumer.AmmoConsumerInstanceBuilder();
 
-      private AmmoConsumerInstanceBuilder() {
+      public AmmoConsumerInstanceBuilder() {
       }
 
       @NotNull

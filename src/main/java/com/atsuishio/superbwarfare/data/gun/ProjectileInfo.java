@@ -310,7 +310,7 @@ public final class ProjectileInfo implements IDBasedData<ProjectileInfo>, Deseri
       @NotNull
       public static final ProjectileInfo.ProjectileInfoInstanceBuilder INSTANCE = new ProjectileInfo.ProjectileInfoInstanceBuilder();
 
-      private ProjectileInfoInstanceBuilder() {
+      public ProjectileInfoInstanceBuilder() {
       }
 
       @NotNull

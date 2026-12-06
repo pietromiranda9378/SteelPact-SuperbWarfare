@@ -98,7 +98,9 @@ private val cachedInstances = mutableMapOf<KClass<*>, Any>()
 private fun <T : Any> getInstance(kClass: KClass<T>): T {
     @Suppress("UNCHECKED_CAST")
     return cachedInstances.getOrPut(kClass) {
-        kClass.objectInstance ?: kClass.createInstance()
+        kClass.objectInstance
+            ?: runCatching { kClass.java.getDeclaredField("INSTANCE").get(null) }.getOrNull()
+            ?: kClass.createInstance()
     } as T
 }
 

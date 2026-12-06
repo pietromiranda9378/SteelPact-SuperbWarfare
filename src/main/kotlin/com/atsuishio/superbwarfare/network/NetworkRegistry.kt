@@ -58,7 +58,9 @@ private inline fun <reified T : PacketPayload> playTo(
     }
     NetworkPacketManifest.register(schema, T::class.java)
     val registered = NetworkPacketManifest.schemaFor(T::class.java)
-    val instance = T::class.objectInstance
+    val instance = T::class.objectInstance ?: runCatching {
+        T::class.java.getDeclaredField("INSTANCE").get(null) as? T
+    }.getOrNull()
     if (instance != null) {
         reg(
             schema.id,

@@ -271,7 +271,7 @@ public final class FireModeInfo implements DeserializeFromString, PropertyModifi
       @NotNull
       public static final FireModeInfo.FireModeInfoInstanceBuilder INSTANCE = new FireModeInfo.FireModeInfoInstanceBuilder();
 
-      private FireModeInfoInstanceBuilder() {
+      public FireModeInfoInstanceBuilder() {
       }
 
       @NotNull
