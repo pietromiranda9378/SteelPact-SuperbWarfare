@@ -20,6 +20,10 @@ public final class FlightDisplayReloadListener {
    }
 
    @SubscribeEvent
+   public static void __sub_register_1(@NotNull RegisterClientReloadListenersEvent event) {
+      INSTANCE.register(event);
+   }
+
    public final void register(@NotNull RegisterClientReloadListenersEvent event) {
       Intrinsics.checkNotNullParameter(event, "event");
       event.registerReloadListener((net.minecraft.server.packs.resources.ResourceManagerReloadListener)(_a0 -> FlightDisplayReloadListener.register$lambda$0((ResourceManager)_a0)));

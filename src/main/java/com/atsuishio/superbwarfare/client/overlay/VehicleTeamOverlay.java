@@ -86,6 +86,10 @@ public final class VehicleTeamOverlay extends CommonOverlay {
    }
 
    @SubscribeEvent
+   public static void __sub_onVehicleTeamOverlayClientTick_1(@NotNull ClientTickEvent event) {
+      INSTANCE.onVehicleTeamOverlayClientTick(event);
+   }
+
    public final void onVehicleTeamOverlayClientTick(@NotNull ClientTickEvent event) {
       Intrinsics.checkNotNullParameter(event, "event");
       if (event.phase != Phase.START) {

@@ -174,6 +174,10 @@ public final class AircraftBombHud {
    }
 
    @SubscribeEvent
+   public static void __sub_tick_1(@NotNull ClientTickEvent event) {
+      INSTANCE.tick(event);
+   }
+
    public final void tick(@NotNull ClientTickEvent event) {
       Intrinsics.checkNotNullParameter(event, "event");
       if (event.phase == Phase.END) {
@@ -221,6 +225,10 @@ public final class AircraftBombHud {
    }
 
    @SubscribeEvent
+   public static void __sub_render_2(@NotNull Post event) {
+      INSTANCE.render(event);
+   }
+
    public final void render(@NotNull Post event) {
       Intrinsics.checkNotNullParameter(event, "event");
       Minecraft mc = Minecraft.getInstance();

@@ -30,6 +30,10 @@ public final class FixedWingSpeedBuffet {
    }
 
    @SubscribeEvent
+   public static void __sub_diagnostics_1(@NotNull ClientTickEvent event) {
+      INSTANCE.diagnostics(event);
+   }
+
    public final void diagnostics(@NotNull ClientTickEvent event) {
       Intrinsics.checkNotNullParameter(event, "event");
       if (event.phase == Phase.END && EliteDiagnostics.isClientEnabled()) {
@@ -65,6 +69,10 @@ public final class FixedWingSpeedBuffet {
    }
 
    @SubscribeEvent(priority = EventPriority.LOWEST)
+   public static void __sub_camera_2(@NotNull ComputeCameraAngles event) {
+      INSTANCE.camera(event);
+   }
+
    public final void camera(@NotNull ComputeCameraAngles event) {
       Intrinsics.checkNotNullParameter(event, "event");
       Minecraft mc = Minecraft.getInstance();

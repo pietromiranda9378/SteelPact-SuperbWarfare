@@ -63,6 +63,10 @@ public final class ClientRamWarning {
    }
 
    @SubscribeEvent(priority = EventPriority.LOW)
+   public static void __sub_title_1(@NotNull Post event) {
+      INSTANCE.title(event);
+   }
+
    public final void title(@NotNull Post event) {
       Intrinsics.checkNotNullParameter(event, "event");
       Screen hidden = event.getScreen();

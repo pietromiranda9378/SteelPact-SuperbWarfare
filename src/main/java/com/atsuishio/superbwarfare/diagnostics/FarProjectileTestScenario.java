@@ -103,6 +103,10 @@ public final class FarProjectileTestScenario {
    }
 
    @SubscribeEvent
+   public static void __sub_register_1(@NotNull RegisterCommandsEvent event) {
+      INSTANCE.register(event);
+   }
+
    public final void register(@NotNull RegisterCommandsEvent event) {
       Intrinsics.checkNotNullParameter(event, "event");
       LiteralArgumentBuilder command = (LiteralArgumentBuilder)Commands.literal("sbw_far_projectile_test")
@@ -178,6 +182,10 @@ public final class FarProjectileTestScenario {
    }
 
    @SubscribeEvent
+   public static void __sub_tick_2(@NotNull ServerTickEvent event) {
+      INSTANCE.tick(event);
+   }
+
    public final void tick(@NotNull ServerTickEvent event) {
       Intrinsics.checkNotNullParameter(event, "event");
       if (event.phase == Phase.END) {
@@ -194,6 +202,10 @@ public final class FarProjectileTestScenario {
    }
 
    @SubscribeEvent
+   public static void __sub_joined_3(@NotNull EntityJoinLevelEvent event) {
+      INSTANCE.joined(event);
+   }
+
    public final void joined(@NotNull EntityJoinLevelEvent event) {
       Intrinsics.checkNotNullParameter(event, "event");
       if (active != null) {
@@ -202,6 +214,10 @@ public final class FarProjectileTestScenario {
    }
 
    @SubscribeEvent
+   public static void __sub_stopping_4(@NotNull ServerStoppingEvent event) {
+      INSTANCE.stopping(event);
+   }
+
    public final void stopping(@NotNull ServerStoppingEvent event) {
       Intrinsics.checkNotNullParameter(event, "event");
       if (active != null) {

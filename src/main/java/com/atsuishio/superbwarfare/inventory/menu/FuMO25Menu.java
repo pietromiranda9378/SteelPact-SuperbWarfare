@@ -273,6 +273,10 @@ public class FuMO25Menu extends EnergyMenu {
       }
 
       @SubscribeEvent
+      public static void __sub_onFuMO25MenuOpened_1(@NotNull Open event) {
+         Companion.onFuMO25MenuOpened(event);
+      }
+
       public final void onFuMO25MenuOpened(@NotNull Open event) {
          Intrinsics.checkNotNullParameter(event, "event");
          AbstractContainerMenu var4 = event.getContainer();
@@ -289,6 +293,10 @@ public class FuMO25Menu extends EnergyMenu {
       }
 
       @SubscribeEvent
+      public static void __sub_onFuMO25MenuClosed_2(@NotNull Close event) {
+         Companion.onFuMO25MenuClosed(event);
+      }
+
       public final void onFuMO25MenuClosed(@NotNull Close event) {
          Intrinsics.checkNotNullParameter(event, "event");
          if (event.getContainer() instanceof FuMO25Menu) {

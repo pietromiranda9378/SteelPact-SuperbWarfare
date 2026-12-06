@@ -24,6 +24,10 @@ public final class ModProperties {
    }
 
    @SubscribeEvent
+   public static void __sub_propertyOverrideRegistry_1(@NotNull FMLClientSetupEvent event) {
+      INSTANCE.propertyOverrideRegistry(event);
+   }
+
    public final void propertyOverrideRegistry(@NotNull FMLClientSetupEvent event) {
       Intrinsics.checkNotNullParameter(event, "event");
       event.enqueueWork(ModProperties::propertyOverrideRegistry$lambda$1);

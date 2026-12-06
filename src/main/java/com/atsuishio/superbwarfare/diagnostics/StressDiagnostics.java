@@ -100,6 +100,10 @@ public final class StressDiagnostics {
    }
 
    @SubscribeEvent
+   public static void __sub_commands_1(@NotNull RegisterCommandsEvent event) {
+      INSTANCE.commands(event);
+   }
+
    public final void commands(@NotNull RegisterCommandsEvent event) {
       Intrinsics.checkNotNullParameter(event, "event");
       if (DebugFeaturePolicy.isDiagnosticPropertyEnabled("bvp.diagnostics.scenarios")) {
@@ -117,6 +121,10 @@ public final class StressDiagnostics {
    }
 
    @SubscribeEvent(priority = EventPriority.HIGHEST)
+   public static void __sub_tickStart_2(@NotNull ServerTickEvent event) {
+      INSTANCE.tickStart(event);
+   }
+
    public final void tickStart(@NotNull ServerTickEvent event) {
       Intrinsics.checkNotNullParameter(event, "event");
       if (active != null) {
@@ -135,6 +143,10 @@ public final class StressDiagnostics {
    }
 
    @SubscribeEvent(priority = EventPriority.LOWEST)
+   public static void __sub_tickEnd_3(@NotNull ServerTickEvent event) {
+      INSTANCE.tickEnd(event);
+   }
+
    public final void tickEnd(@NotNull ServerTickEvent event) {
       Intrinsics.checkNotNullParameter(event, "event");
       if (active != null) {
@@ -150,6 +162,10 @@ public final class StressDiagnostics {
    }
 
    @SubscribeEvent
+   public static void __sub_stopping_4(@NotNull ServerStoppingEvent event) {
+      INSTANCE.stopping(event);
+   }
+
    public final void stopping(@NotNull ServerStoppingEvent event) {
       MinecraftServer var2;
       label19: {

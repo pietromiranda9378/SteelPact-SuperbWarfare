@@ -90,6 +90,10 @@ public final class AircraftWreckFire {
    }
 
    @SubscribeEvent
+   public static void __sub_tick_1(@NotNull ClientTickEvent event) {
+      INSTANCE.tick(event);
+   }
+
    public final void tick(@NotNull ClientTickEvent event) {
       Intrinsics.checkNotNullParameter(event, "event");
       if (event.phase == Phase.END) {

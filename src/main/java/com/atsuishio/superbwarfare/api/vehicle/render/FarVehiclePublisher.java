@@ -65,6 +65,10 @@ public final class FarVehiclePublisher {
    }
 
    @SubscribeEvent
+   public static void __sub_loaded_1(@NotNull EntityJoinLevelEvent event) {
+      INSTANCE.loaded(event);
+   }
+
    public final void loaded(@NotNull EntityJoinLevelEvent event) {
       Intrinsics.checkNotNullParameter(event, "event");
       Entity var3 = event.getEntity();
@@ -79,6 +83,10 @@ public final class FarVehiclePublisher {
    }
 
    @SubscribeEvent
+   public static void __sub_unloaded_2(@NotNull EntityLeaveLevelEvent event) {
+      INSTANCE.unloaded(event);
+   }
+
    public final void unloaded(@NotNull EntityLeaveLevelEvent event) {
       Intrinsics.checkNotNullParameter(event, "event");
       Entity var3 = event.getEntity();
@@ -93,12 +101,20 @@ public final class FarVehiclePublisher {
    }
 
    @SubscribeEvent
+   public static void __sub_stopping_3(@NotNull ServerStoppingEvent event) {
+      INSTANCE.stopping(event);
+   }
+
    public final void stopping(@NotNull ServerStoppingEvent event) {
       Intrinsics.checkNotNullParameter(event, "event");
       FarTerrainServer.INSTANCE.clear();
    }
 
    @SubscribeEvent
+   public static void __sub_stopped_4(@NotNull ServerStoppedEvent event) {
+      INSTANCE.stopped(event);
+   }
+
    public final void stopped(@NotNull ServerStoppedEvent event) {
       Intrinsics.checkNotNullParameter(event, "event");
       vehicles.clear();
@@ -108,6 +124,10 @@ public final class FarVehiclePublisher {
    }
 
    @SubscribeEvent
+   public static void __sub_tick_5(@NotNull ServerTickEvent event) {
+      INSTANCE.tick(event);
+   }
+
    public final void tick(@NotNull ServerTickEvent event) {
       Intrinsics.checkNotNullParameter(event, "event");
       if (event.phase == Phase.END) {

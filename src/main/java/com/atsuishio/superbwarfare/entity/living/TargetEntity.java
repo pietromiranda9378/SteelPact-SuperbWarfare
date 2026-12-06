@@ -261,6 +261,10 @@ public class TargetEntity extends LivingEntity {
       }
 
       @SubscribeEvent
+      public static void __sub_onTargetDown_1(@NotNull LivingDeathEvent event) {
+         Companion.onTargetDown(event);
+      }
+
       public final void onTargetDown(@NotNull LivingDeathEvent event) {
          Intrinsics.checkNotNullParameter(event, "event");
          LivingEntity var4 = event.getEntity();

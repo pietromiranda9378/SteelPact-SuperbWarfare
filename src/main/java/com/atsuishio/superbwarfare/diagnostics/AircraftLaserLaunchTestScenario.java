@@ -91,6 +91,10 @@ public final class AircraftLaserLaunchTestScenario {
    }
 
    @SubscribeEvent
+   public static void __sub_register_1(@NotNull RegisterCommandsEvent event) {
+      INSTANCE.register(event);
+   }
+
    public final void register(@NotNull RegisterCommandsEvent event) {
       Intrinsics.checkNotNullParameter(event, "event");
       if (DebugFeaturePolicy.isDiagnosticPropertyEnabled("bvp.diagnostics.scenarios")) {
@@ -114,6 +118,10 @@ public final class AircraftLaserLaunchTestScenario {
    }
 
    @SubscribeEvent
+   public static void __sub_tick_2(@NotNull ServerTickEvent event) {
+      INSTANCE.tick(event);
+   }
+
    public final void tick(@NotNull ServerTickEvent event) {
       Intrinsics.checkNotNullParameter(event, "event");
       if (event.phase == Phase.END) {
@@ -134,6 +142,10 @@ public final class AircraftLaserLaunchTestScenario {
    }
 
    @SubscribeEvent
+   public static void __sub_stopping_3(@NotNull ServerStoppingEvent event) {
+      INSTANCE.stopping(event);
+   }
+
    public final void stopping(@NotNull ServerStoppingEvent event) {
       Intrinsics.checkNotNullParameter(event, "event");
       if (active != null) {

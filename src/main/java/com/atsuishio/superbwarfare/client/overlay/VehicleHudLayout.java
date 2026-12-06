@@ -162,6 +162,10 @@ public final class VehicleHudLayout extends SimplePreparableReloadListener<JsonE
    }
 
    @SubscribeEvent
+   public static void __sub_registerReloadListener_1(@NotNull RegisterClientReloadListenersEvent event) {
+      INSTANCE.registerReloadListener(event);
+   }
+
    public final void registerReloadListener(@NotNull RegisterClientReloadListenersEvent event) {
       Intrinsics.checkNotNullParameter(event, "event");
       event.registerReloadListener((PreparableReloadListener)this);

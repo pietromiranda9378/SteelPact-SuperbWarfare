@@ -282,6 +282,10 @@ public final class FixedWingMouseAimInput {
    }
 
    @SubscribeEvent
+   public static void __sub_frame_1(@NotNull RenderTickEvent event) {
+      INSTANCE.frame(event);
+   }
+
    public final void frame(@NotNull RenderTickEvent event) {
       Intrinsics.checkNotNullParameter(event, "event");
       if (event.phase == Phase.START) {
@@ -301,6 +305,10 @@ public final class FixedWingMouseAimInput {
    }
 
    @SubscribeEvent
+   public static void __sub_rendered_2(@NotNull RenderLevelStageEvent event) {
+      INSTANCE.rendered(event);
+   }
+
    public final void rendered(@NotNull RenderLevelStageEvent event) {
       Intrinsics.checkNotNullParameter(event, "event");
       if (Intrinsics.areEqual(event.getStage(), Stage.AFTER_LEVEL)) {
@@ -562,6 +570,10 @@ public final class FixedWingMouseAimInput {
    }
 
    @SubscribeEvent
+   public static void __sub_key_3(@NotNull net.minecraftforge.client.event.InputEvent.Key event) {
+      INSTANCE.key(event);
+   }
+
    public final void key(@NotNull net.minecraftforge.client.event.InputEvent.Key event) {
       Intrinsics.checkNotNullParameter(event, "event");
       Key var10001 = InputConstants.getKey(event.getKey(), event.getScanCode());
@@ -570,6 +582,10 @@ public final class FixedWingMouseAimInput {
    }
 
    @SubscribeEvent(priority = EventPriority.HIGH, receiveCanceled = true)
+   public static void __sub_mouse_4(@NotNull Pre event) {
+      INSTANCE.mouse(event);
+   }
+
    public final void mouse(@NotNull Pre event) {
       Intrinsics.checkNotNullParameter(event, "event");
       Key var10001 = Type.MOUSE.getOrCreate(event.getButton());
@@ -578,6 +594,10 @@ public final class FixedWingMouseAimInput {
    }
 
    @SubscribeEvent
+   public static void __sub_screen_5(@NotNull Opening event) {
+      INSTANCE.screen(event);
+   }
+
    public final void screen(@NotNull Opening event) {
       Intrinsics.checkNotNullParameter(event, "event");
       if (event.getNewScreen() != null) {

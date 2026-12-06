@@ -95,6 +95,10 @@ public abstract class EnergyMenu extends AbstractContainerMenu {
       }
 
       @SubscribeEvent
+      public static void __sub_onEnergyMenuOpened_1(@NotNull Open event) {
+         Companion.onEnergyMenuOpened(event);
+      }
+
       public final void onEnergyMenuOpened(@NotNull Open event) {
          Intrinsics.checkNotNullParameter(event, "event");
          AbstractContainerMenu toSync = event.getContainer();
@@ -119,6 +123,10 @@ public abstract class EnergyMenu extends AbstractContainerMenu {
       }
 
       @SubscribeEvent
+      public static void __sub_onEnergyMenuClosed_2(@NotNull Close event) {
+         Companion.onEnergyMenuClosed(event);
+      }
+
       public final void onEnergyMenuClosed(@NotNull Close event) {
          Intrinsics.checkNotNullParameter(event, "event");
          AbstractContainerMenu var4 = event.getContainer();

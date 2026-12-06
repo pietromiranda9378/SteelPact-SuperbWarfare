@@ -103,6 +103,10 @@ public final class VehicleReloadSounds {
    }
 
    @SubscribeEvent
+   public static void __sub_tick_1(@NotNull ClientTickEvent event) {
+      INSTANCE.tick(event);
+   }
+
    public final void tick(@NotNull ClientTickEvent event) {
       Intrinsics.checkNotNullParameter(event, "event");
       if (event.phase == Phase.END && !Minecraft.getInstance().isPaused()) {
@@ -111,6 +115,10 @@ public final class VehicleReloadSounds {
    }
 
    @SubscribeEvent
+   public static void __sub_sourceReady_2(@NotNull PlaySoundSourceEvent event) {
+      INSTANCE.sourceReady(event);
+   }
+
    public final void sourceReady(@NotNull PlaySoundSourceEvent event) {
       Intrinsics.checkNotNullParameter(event, "event");
       SoundInstance var3 = event.getSound();
@@ -124,6 +132,10 @@ public final class VehicleReloadSounds {
    }
 
    @SubscribeEvent
+   public static void __sub_streamReady_3(@NotNull PlayStreamingSourceEvent event) {
+      INSTANCE.streamReady(event);
+   }
+
    public final void streamReady(@NotNull PlayStreamingSourceEvent event) {
       Intrinsics.checkNotNullParameter(event, "event");
       SoundInstance var3 = event.getSound();

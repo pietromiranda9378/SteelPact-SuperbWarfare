@@ -17,6 +17,10 @@ public final class AircraftLoadoutHud {
    }
 
    @SubscribeEvent
+   public static void __sub_beforeHud_1(@NotNull Pre event) {
+      INSTANCE.beforeHud(event);
+   }
+
    public final void beforeHud(@NotNull Pre event) {
       Intrinsics.checkNotNullParameter(event, "event");
       if (Minecraft.getInstance().screen instanceof AircraftLoadoutScreen) {

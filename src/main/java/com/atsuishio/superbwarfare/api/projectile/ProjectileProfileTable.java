@@ -189,6 +189,10 @@ public final class ProjectileProfileTable {
       }
 
       @SubscribeEvent
+      public static void __sub_logout_1(@NotNull LoggingOut event) {
+         INSTANCE.logout(event);
+      }
+
       public final void logout(@NotNull LoggingOut event) {
          Intrinsics.checkNotNullParameter(event, "event");
          ProjectileProfileTable.received.clear();

@@ -386,6 +386,10 @@ public final class BedrockModelLoader {
    }
 
    @SubscribeEvent
+   public static void __sub_onRegisterBedrockModels_1(@NotNull RegisterBedrockModelEvent event) {
+      INSTANCE.onRegisterBedrockModels(event);
+   }
+
    public final void onRegisterBedrockModels(@NotNull RegisterBedrockModelEvent event) {
       Intrinsics.checkNotNullParameter(event, "event");
       RegisterBedrockModelEvent $this$onRegisterBedrockModels_u24lambda_u243 = event;
@@ -418,6 +422,10 @@ public final class BedrockModelLoader {
    }
 
    @SubscribeEvent
+   public static void __sub_onRegisterBedrockAnimations_2(@NotNull RegisterBedrockAnimationEvent event) {
+      INSTANCE.onRegisterBedrockAnimations(event);
+   }
+
    public final void onRegisterBedrockAnimations(@NotNull RegisterBedrockAnimationEvent event) {
       Intrinsics.checkNotNullParameter(event, "event");
       RegisterBedrockAnimationEvent $this$onRegisterBedrockAnimations_u24lambda_u245 = event;
@@ -434,6 +442,10 @@ public final class BedrockModelLoader {
    }
 
    @SubscribeEvent(priority = EventPriority.LOW)
+   public static void __sub_onModelLoaded_3(@NotNull RegisterBedrockModelReloadListenerEvent event) {
+      INSTANCE.onModelLoaded(event);
+   }
+
    public final void onModelLoaded(@NotNull RegisterBedrockModelReloadListenerEvent event) {
       Intrinsics.checkNotNullParameter(event, "event");
       event.register(BedrockModelLoader::onModelLoaded$lambda$7);

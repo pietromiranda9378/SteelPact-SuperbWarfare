@@ -102,6 +102,10 @@ public final class RoundParityScenario {
    }
 
    @SubscribeEvent
+   public static void __sub_commands_1(@NotNull RegisterCommandsEvent event) {
+      INSTANCE.commands(event);
+   }
+
    public final void commands(@NotNull RegisterCommandsEvent event) {
       Intrinsics.checkNotNullParameter(event, "event");
       if (DebugFeaturePolicy.allowsDebugTools() && Intrinsics.areEqual(System.getProperty("sbw.lagbot"), "true")) {
@@ -292,6 +296,10 @@ public final class RoundParityScenario {
    }
 
    @SubscribeEvent(priority = EventPriority.LOWEST)
+   public static void __sub_joined_2(@NotNull EntityJoinLevelEvent event) {
+      INSTANCE.joined(event);
+   }
+
    public final void joined(@NotNull EntityJoinLevelEvent event) {
       Intrinsics.checkNotNullParameter(event, "event");
       if (run != null) {
@@ -357,6 +365,10 @@ public final class RoundParityScenario {
    }
 
    @SubscribeEvent
+   public static void __sub_damaged_3(@NotNull LivingDamageEvent event) {
+      INSTANCE.damaged(event);
+   }
+
    public final void damaged(@NotNull LivingDamageEvent event) {
       Intrinsics.checkNotNullParameter(event, "event");
       if (run != null) {
@@ -383,6 +395,10 @@ public final class RoundParityScenario {
    }
 
    @SubscribeEvent
+   public static void __sub_died_4(@NotNull LivingDeathEvent event) {
+      INSTANCE.died(event);
+   }
+
    public final void died(@NotNull LivingDeathEvent event) {
       Intrinsics.checkNotNullParameter(event, "event");
       if (run != null) {
@@ -394,6 +410,10 @@ public final class RoundParityScenario {
    }
 
    @SubscribeEvent
+   public static void __sub_tick_5(@NotNull ServerTickEvent event) {
+      INSTANCE.tick(event);
+   }
+
    public final void tick(@NotNull ServerTickEvent event) {
       Intrinsics.checkNotNullParameter(event, "event");
       if (run != null) {

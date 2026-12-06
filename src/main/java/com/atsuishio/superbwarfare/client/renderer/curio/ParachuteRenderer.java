@@ -93,6 +93,10 @@ public final class ParachuteRenderer implements ICurioRenderer {
       }
 
       @SubscribeEvent
+      public static void __sub_onRenderLevelStage_1(@NotNull RenderLevelStageEvent event) {
+         Companion.onRenderLevelStage(event);
+      }
+
       public final void onRenderLevelStage(@NotNull RenderLevelStageEvent event) {
          Intrinsics.checkNotNullParameter(event, "event");
          RenderBuffers buffers = MinecraftUtil.getMc().renderBuffers();
@@ -133,6 +137,10 @@ public final class ParachuteRenderer implements ICurioRenderer {
       }
 
       @SubscribeEvent
+      public static void __sub_onRenderLiving_2(@NotNull Post<LivingEntity, EntityModel<LivingEntity>> event) {
+         Companion.onRenderLiving(event);
+      }
+
       public final void onRenderLiving(@NotNull Post<LivingEntity, EntityModel<LivingEntity>> event) {
          Intrinsics.checkNotNullParameter(event, "event");
          LivingEntity var10000 = event.getEntity();

@@ -90,6 +90,10 @@ public final class ThermalShaderHandler implements ResourceManagerReloadListener
       }
 
       @SubscribeEvent
+      public static void __sub_onThermalShaderRenderLevel_1(@NotNull RenderLevelStageEvent event) {
+         Companion.onThermalShaderRenderLevel(event);
+      }
+
       public final void onThermalShaderRenderLevel(@NotNull RenderLevelStageEvent event) {
          Intrinsics.checkNotNullParameter(event, "event");
          RenderSystem.setShaderGameTime(0L, event.getPartialTick());

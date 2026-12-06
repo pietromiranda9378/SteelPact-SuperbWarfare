@@ -67,6 +67,10 @@ public final class FuMO25ScreenHelper {
    }
 
    @SubscribeEvent
+   public static void __sub_onClientTick_1(@NotNull ClientTickEvent event) {
+      INSTANCE.onClientTick(event);
+   }
+
    public final void onClientTick(@NotNull ClientTickEvent event) {
       Intrinsics.checkNotNullParameter(event, "event");
       if (event.side == LogicalSide.CLIENT) {

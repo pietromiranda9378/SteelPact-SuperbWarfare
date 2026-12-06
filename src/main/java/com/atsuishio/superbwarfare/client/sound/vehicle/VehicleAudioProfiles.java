@@ -370,6 +370,10 @@ public final class VehicleAudioProfiles extends SimplePreparableReloadListener<M
    }
 
    @SubscribeEvent
+   public static void __sub_register_1(@NotNull RegisterClientReloadListenersEvent event) {
+      INSTANCE.register(event);
+   }
+
    public final void register(@NotNull RegisterClientReloadListenersEvent event) {
       Intrinsics.checkNotNullParameter(event, "event");
       event.registerReloadListener((PreparableReloadListener)this);

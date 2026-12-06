@@ -266,6 +266,10 @@ public final class BlastEffects {
    }
 
    @SubscribeEvent
+   public static void __sub_onClientTick_1(@NotNull ClientTickEvent event) {
+      INSTANCE.onClientTick(event);
+   }
+
    public final void onClientTick(@NotNull ClientTickEvent event) {
       Intrinsics.checkNotNullParameter(event, "event");
       if (event.phase == Phase.END) {
@@ -283,6 +287,10 @@ public final class BlastEffects {
    }
 
    @SubscribeEvent(priority = EventPriority.LOWEST)
+   public static void __sub_onRender_2(@NotNull RenderLevelStageEvent event) {
+      INSTANCE.onRender(event);
+   }
+
    public final void onRender(@NotNull RenderLevelStageEvent event) {
       Intrinsics.checkNotNullParameter(event, "event");
       if (Intrinsics.areEqual(event.getStage(), Stage.AFTER_PARTICLES)) {

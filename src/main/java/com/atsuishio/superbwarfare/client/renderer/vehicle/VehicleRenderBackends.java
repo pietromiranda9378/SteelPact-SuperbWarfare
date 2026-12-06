@@ -65,6 +65,10 @@ public final class VehicleRenderBackends {
    }
 
    @SubscribeEvent
+   public static void __sub_onRegisterReloadListeners_1(@NotNull RegisterClientReloadListenersEvent event) {
+      INSTANCE.onRegisterReloadListeners(event);
+   }
+
    public final void onRegisterReloadListeners(@NotNull RegisterClientReloadListenersEvent event) {
       Intrinsics.checkNotNullParameter(event, "event");
       event.registerReloadListener((net.minecraft.server.packs.resources.ResourceManagerReloadListener)(_a0 -> VehicleRenderBackends.onRegisterReloadListeners$lambda$2((ResourceManager)_a0)));

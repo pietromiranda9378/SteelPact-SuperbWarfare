@@ -310,6 +310,10 @@ public final class ClickEventHandler {
    }
 
    @SubscribeEvent
+   public static void __sub_onButtonReleased_1(@NotNull Pre event) {
+      INSTANCE.onButtonReleased(event);
+   }
+
    public final void onButtonReleased(@NotNull Pre event) {
       Intrinsics.checkNotNullParameter(event, "event");
       if (event.getAction() == 0) {
@@ -360,6 +364,10 @@ public final class ClickEventHandler {
    }
 
    @SubscribeEvent
+   public static void __sub_onButtonPressed_2(@NotNull Pre event) {
+      INSTANCE.onButtonPressed(event);
+   }
+
    public final void onButtonPressed(@NotNull Pre event) {
       Intrinsics.checkNotNullParameter(event, "event");
       if (VehicleWeaponSelectionInput.handleInput(this.mouseInput(event.getButton()), event.getAction())) {
@@ -481,6 +489,10 @@ public final class ClickEventHandler {
    }
 
    @SubscribeEvent
+   public static void __sub_stopSwing_3(@NotNull InteractionKeyMappingTriggered event) {
+      INSTANCE.stopSwing(event);
+   }
+
    public final void stopSwing(@NotNull InteractionKeyMappingTriggered event) {
       Intrinsics.checkNotNullParameter(event, "event");
       LocalPlayer var10000 = MinecraftUtil.getLocalPlayer();
@@ -493,6 +505,10 @@ public final class ClickEventHandler {
    }
 
    @SubscribeEvent
+   public static void __sub_onMouseScrolling_4(@NotNull MouseScrollingEvent event) {
+      INSTANCE.onMouseScrolling(event);
+   }
+
    public final void onMouseScrolling(@NotNull MouseScrollingEvent event) {
       Intrinsics.checkNotNullParameter(event, "event");
       LocalPlayer var10000 = MinecraftUtil.getLocalPlayer();
@@ -570,6 +586,10 @@ public final class ClickEventHandler {
    }
 
    @SubscribeEvent
+   public static void __sub_flushPendingScroll_5(@NotNull ClientTickEvent event) {
+      INSTANCE.flushPendingScroll(event);
+   }
+
    public final void flushPendingScroll(@NotNull ClientTickEvent event) {
       Intrinsics.checkNotNullParameter(event, "event");
       if (event.phase == Phase.END) {
@@ -591,6 +611,10 @@ public final class ClickEventHandler {
    }
 
    @SubscribeEvent
+   public static void __sub_onKeyPressed_6(@NotNull net.minecraftforge.client.event.InputEvent.Key event) {
+      INSTANCE.onKeyPressed(event);
+   }
+
    public final void onKeyPressed(@NotNull net.minecraftforge.client.event.InputEvent.Key event) {
       Intrinsics.checkNotNullParameter(event, "event");
       int key = event.getKey();

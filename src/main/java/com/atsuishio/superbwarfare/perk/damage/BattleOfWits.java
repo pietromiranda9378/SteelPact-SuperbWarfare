@@ -89,6 +89,10 @@ public final class BattleOfWits extends Perk {
    }
 
    @SubscribeEvent
+   public static void __sub_onChatEvent_1(@NotNull ServerChatEvent event) {
+      INSTANCE.onChatEvent(event);
+   }
+
    public final void onChatEvent(@NotNull ServerChatEvent event) {
       Intrinsics.checkNotNullParameter(event, "event");
       ServerPlayer player = event.getPlayer();

@@ -106,6 +106,10 @@ public final class LivingEventHandler {
    }
 
    @SubscribeEvent
+   public static void __sub_onLivingChangeTargetEvent_1(@NotNull LivingChangeTargetEvent event) {
+      INSTANCE.onLivingChangeTargetEvent(event);
+   }
+
    public final void onLivingChangeTargetEvent(@NotNull LivingChangeTargetEvent event) {
       Intrinsics.checkNotNullParameter(event, "event");
       LivingEntity entity = event.getEntity();
@@ -130,6 +134,10 @@ public final class LivingEventHandler {
    }
 
    @SubscribeEvent
+   public static void __sub_onEntityAttacked_2(@NotNull LivingAttackEvent event) {
+      INSTANCE.onEntityAttacked(event);
+   }
+
    public final void onEntityAttacked(@NotNull LivingAttackEvent event) {
       Intrinsics.checkNotNullParameter(event, "event");
       DamageSource source = event.getSource();
@@ -153,6 +161,10 @@ public final class LivingEventHandler {
    }
 
    @SubscribeEvent
+   public static void __sub_onEntityHurt_3(@NotNull LivingHurtEvent event) {
+      INSTANCE.onEntityHurt(event);
+   }
+
    public final void onEntityHurt(@NotNull LivingHurtEvent event) {
       Intrinsics.checkNotNullParameter(event, "event");
       if (event.getEntity() != null) {
@@ -166,6 +178,10 @@ public final class LivingEventHandler {
    }
 
    @SubscribeEvent
+   public static void __sub_onEntityDeath_4(@NotNull LivingDeathEvent event) {
+      INSTANCE.onEntityDeath(event);
+   }
+
    public final void onEntityDeath(@NotNull LivingDeathEvent event) {
       Intrinsics.checkNotNullParameter(event, "event");
       if (event.getEntity() != null) {
@@ -440,6 +456,10 @@ public final class LivingEventHandler {
    }
 
    @SubscribeEvent
+   public static void __sub_handleChangeSlot_5(@NotNull LivingEquipmentChangeEvent event) {
+      INSTANCE.handleChangeSlot(event);
+   }
+
    public final void handleChangeSlot(@NotNull LivingEquipmentChangeEvent event) {
       Intrinsics.checkNotNullParameter(event, "event");
       LivingEntity entity = event.getEntity();
@@ -733,6 +753,10 @@ public final class LivingEventHandler {
    }
 
    @SubscribeEvent
+   public static void __sub_onPickup_6(@NotNull EntityItemPickupEvent event) {
+      INSTANCE.onPickup(event);
+   }
+
    public final void onPickup(@NotNull EntityItemPickupEvent event) {
       Intrinsics.checkNotNullParameter(event, "event");
       if ((Boolean)VehicleConfig.VEHICLE_ITEM_PICKUP.get()) {
@@ -761,6 +785,10 @@ public final class LivingEventHandler {
    }
 
    @SubscribeEvent
+   public static void __sub_onLivingDrops_7(@NotNull LivingDropsEvent event) {
+      INSTANCE.onLivingDrops(event);
+   }
+
    public final void onLivingDrops(@NotNull LivingDropsEvent event) {
       Intrinsics.checkNotNullParameter(event, "event");
       this.playerDropAmmoBox(event);
@@ -845,6 +873,10 @@ public final class LivingEventHandler {
    }
 
    @SubscribeEvent
+   public static void __sub_onLivingExperienceDrop_8(@NotNull LivingExperienceDropEvent event) {
+      INSTANCE.onLivingExperienceDrop(event);
+   }
+
    public final void onLivingExperienceDrop(@NotNull LivingExperienceDropEvent event) {
       Intrinsics.checkNotNullParameter(event, "event");
       Player var10000 = event.getAttackingPlayer();
@@ -858,6 +890,10 @@ public final class LivingEventHandler {
    }
 
    @SubscribeEvent
+   public static void __sub_onKnockback_9(@NotNull LivingKnockBackEvent event) {
+      INSTANCE.onKnockback(event);
+   }
+
    public final void onKnockback(@NotNull LivingKnockBackEvent event) {
       Intrinsics.checkNotNullParameter(event, "event");
       ICustomKnockback.Companion var10000 = ICustomKnockback.Companion;
@@ -870,6 +906,10 @@ public final class LivingEventHandler {
    }
 
    @SubscribeEvent
+   public static void __sub_onEntityFall_10(@NotNull LivingFallEvent event) {
+      INSTANCE.onEntityFall(event);
+   }
+
    public final void onEntityFall(@NotNull LivingFallEvent event) {
       Intrinsics.checkNotNullParameter(event, "event");
       LivingEntity living = event.getEntity();
@@ -879,6 +919,10 @@ public final class LivingEventHandler {
    }
 
    @SubscribeEvent
+   public static void __sub_onPreSendKillMessage_11(@NotNull PreKillEvent.SendKillMessage event) {
+      INSTANCE.onPreSendKillMessage(event);
+   }
+
    public final void onPreSendKillMessage(@NotNull PreKillEvent.SendKillMessage event) {
       Intrinsics.checkNotNullParameter(event, "event");
       if (event.getSource().getDirectEntity() instanceof AutoAimableEntity && !(event.getTarget() instanceof Player)) {
@@ -887,6 +931,10 @@ public final class LivingEventHandler {
    }
 
    @SubscribeEvent
+   public static void __sub_onPreIndicator_12(@NotNull PreKillEvent.Indicator event) {
+      INSTANCE.onPreIndicator(event);
+   }
+
    public final void onPreIndicator(@NotNull PreKillEvent.Indicator event) {
       Intrinsics.checkNotNullParameter(event, "event");
       if (event.getSource().getDirectEntity() instanceof AutoAimableEntity && !(event.getTarget() instanceof Player)) {
@@ -895,6 +943,10 @@ public final class LivingEventHandler {
    }
 
    @SubscribeEvent
+   public static void __sub_onEffectApply_13(@NotNull Applicable event) {
+      INSTANCE.onEffectApply(event);
+   }
+
    public final void onEffectApply(@NotNull Applicable event) {
       Intrinsics.checkNotNullParameter(event, "event");
       LivingEntity entity = event.getEntity();
@@ -911,6 +963,10 @@ public final class LivingEventHandler {
    }
 
    @SubscribeEvent
+   public static void __sub_stripScreenEffectsInVehicle_14(@NotNull PlayerTickEvent event) {
+      INSTANCE.stripScreenEffectsInVehicle(event);
+   }
+
    public final void stripScreenEffectsInVehicle(@NotNull PlayerTickEvent event) {
       Intrinsics.checkNotNullParameter(event, "event");
       Player player = event.player;
@@ -948,6 +1004,10 @@ public final class LivingEventHandler {
    }
 
    @SubscribeEvent
+   public static void __sub_onExplosionDetonate_15(@NotNull Detonate event) {
+      INSTANCE.onExplosionDetonate(event);
+   }
+
    public final void onExplosionDetonate(@NotNull Detonate event) {
       Intrinsics.checkNotNullParameter(event, "event");
       Explosion entity = event.getExplosion();

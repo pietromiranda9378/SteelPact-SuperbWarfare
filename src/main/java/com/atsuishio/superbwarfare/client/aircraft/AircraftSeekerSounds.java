@@ -101,6 +101,10 @@ public final class AircraftSeekerSounds {
    }
 
    @SubscribeEvent
+   public static void __sub_sourceReady_1(@NotNull PlaySoundSourceEvent event) {
+      INSTANCE.sourceReady(event);
+   }
+
    public final void sourceReady(@NotNull PlaySoundSourceEvent event) {
       Intrinsics.checkNotNullParameter(event, "event");
       SoundInstance growl = event.getSound();

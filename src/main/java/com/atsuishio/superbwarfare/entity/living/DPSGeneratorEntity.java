@@ -561,6 +561,10 @@ public class DPSGeneratorEntity extends LivingEntity {
       }
 
       @SubscribeEvent
+      public static void __sub_onDPSGeneratorDown_1(@NotNull LivingDeathEvent event) {
+         Companion.onDPSGeneratorDown(event);
+      }
+
       public final void onDPSGeneratorDown(@NotNull LivingDeathEvent event) {
          Intrinsics.checkNotNullParameter(event, "event");
          LivingEntity var4 = event.getEntity();

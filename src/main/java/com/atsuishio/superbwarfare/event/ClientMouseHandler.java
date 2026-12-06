@@ -85,6 +85,10 @@ public final class ClientMouseHandler {
    }
 
    @SubscribeEvent
+   public static void __sub_handleClientTick_1(@NotNull ClientTickEvent event) {
+      INSTANCE.handleClientTick(event);
+   }
+
    public final void handleClientTick(@NotNull ClientTickEvent event) {
       Intrinsics.checkNotNullParameter(event, "event");
       if (event.phase != Phase.START) {
@@ -285,6 +289,10 @@ public final class ClientMouseHandler {
    }
 
    @SubscribeEvent
+   public static void __sub_handleClientTick_2(@NotNull ComputeCameraAngles event) {
+      INSTANCE.handleClientTick(event);
+   }
+
    public final void handleClientTick(@NotNull ComputeCameraAngles event) {
       Intrinsics.checkNotNullParameter(event, "event");
       if (!AircraftSensorRenderPass.active()) {

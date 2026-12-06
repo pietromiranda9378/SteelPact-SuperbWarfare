@@ -44,6 +44,10 @@ public final class AircraftProximityIndex {
    }
 
    @SubscribeEvent
+   public static void __sub_onJoin_1(@NotNull EntityJoinLevelEvent event) {
+      INSTANCE.onJoin(event);
+   }
+
    public final void onJoin(@NotNull EntityJoinLevelEvent event) {
       Intrinsics.checkNotNullParameter(event, "event");
       if (!event.getLevel().isClientSide) {
@@ -68,6 +72,10 @@ public final class AircraftProximityIndex {
    }
 
    @SubscribeEvent
+   public static void __sub_onLeave_2(@NotNull EntityLeaveLevelEvent event) {
+      INSTANCE.onLeave(event);
+   }
+
    public final void onLeave(@NotNull EntityLeaveLevelEvent event) {
       Intrinsics.checkNotNullParameter(event, "event");
       Level var4 = event.getLevel();
@@ -87,6 +95,10 @@ public final class AircraftProximityIndex {
    }
 
    @SubscribeEvent
+   public static void __sub_onWorldUnload_3(@NotNull Unload event) {
+      INSTANCE.onWorldUnload(event);
+   }
+
    public final void onWorldUnload(@NotNull Unload event) {
       Intrinsics.checkNotNullParameter(event, "event");
       LevelAccessor var3 = event.getLevel();
@@ -98,6 +110,10 @@ public final class AircraftProximityIndex {
    }
 
    @SubscribeEvent
+   public static void __sub_onServerStopped_4(@NotNull ServerStoppedEvent event) {
+      INSTANCE.onServerStopped(event);
+   }
+
    public final void onServerStopped(@NotNull ServerStoppedEvent event) {
       Intrinsics.checkNotNullParameter(event, "event");
       levels.clear();

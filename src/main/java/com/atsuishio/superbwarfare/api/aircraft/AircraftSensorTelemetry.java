@@ -182,6 +182,10 @@ public final class AircraftSensorTelemetry {
    }
 
    @SubscribeEvent(priority = EventPriority.LOWEST)
+   public static void __sub_joined_1(@NotNull EntityJoinLevelEvent event) {
+      INSTANCE.joined(event);
+   }
+
    public final void joined(@NotNull EntityJoinLevelEvent event) {
       Intrinsics.checkNotNullParameter(event, "event");
       List var10000 = capture.get();
@@ -277,6 +281,10 @@ public final class AircraftSensorTelemetry {
    }
 
    @SubscribeEvent
+   public static void __sub_tick_2(@NotNull ServerTickEvent event) {
+      INSTANCE.tick(event);
+   }
+
    public final void tick(@NotNull ServerTickEvent event) {
       Intrinsics.checkNotNullParameter(event, "event");
       if (event.phase == Phase.END) {
@@ -310,6 +318,10 @@ public final class AircraftSensorTelemetry {
    }
 
    @SubscribeEvent
+   public static void __sub_stopped_3(@NotNull ServerStoppedEvent event) {
+      INSTANCE.stopped(event);
+   }
+
    public final void stopped(@NotNull ServerStoppedEvent event) {
       Intrinsics.checkNotNullParameter(event, "event");
       tracks.clear();

@@ -563,6 +563,10 @@ public final class EliteDiagnostics {
    }
 
    @SubscribeEvent
+   public static void __sub_login_1(@NotNull PlayerLoggedInEvent event) {
+      INSTANCE.login(event);
+   }
+
    public final void login(@NotNull PlayerLoggedInEvent event) {
       Intrinsics.checkNotNullParameter(event, "event");
       Player var4 = event.getEntity();
@@ -583,6 +587,10 @@ public final class EliteDiagnostics {
    }
 
    @SubscribeEvent
+   public static void __sub_tick_2(@NotNull ServerTickEvent event) {
+      INSTANCE.tick(event);
+   }
+
    public final void tick(@NotNull ServerTickEvent event) {
       Intrinsics.checkNotNullParameter(event, "event");
       if (event.phase == Phase.END && serverSink != null) {
@@ -595,6 +603,10 @@ public final class EliteDiagnostics {
    }
 
    @SubscribeEvent
+   public static void __sub_shutdown_3(@NotNull ServerStoppingEvent event) {
+      INSTANCE.shutdown(event);
+   }
+
    public final void shutdown(@NotNull ServerStoppingEvent event) {
       Intrinsics.checkNotNullParameter(event, "event");
       MinecraftServer var10001 = event.getServer();

@@ -6098,6 +6098,10 @@ public final class AircraftArmamentManager {
    }
 
    @SubscribeEvent
+   public static void __sub_tick_1(@NotNull PlayerTickEvent event) {
+      INSTANCE.tick(event);
+   }
+
    public final void tick(@NotNull PlayerTickEvent event) {
       Intrinsics.checkNotNullParameter(event, "event");
       if (event.phase == Phase.END) {
@@ -6162,6 +6166,10 @@ public final class AircraftArmamentManager {
    }
 
    @SubscribeEvent
+   public static void __sub_mounted_2(@NotNull EntityMountEvent event) {
+      INSTANCE.mounted(event);
+   }
+
    public final void mounted(@NotNull EntityMountEvent event) {
       Intrinsics.checkNotNullParameter(event, "event");
       Entity var2 = event.getEntityMounting();
@@ -6181,6 +6189,10 @@ public final class AircraftArmamentManager {
    }
 
    @SubscribeEvent
+   public static void __sub_tracking_3(@NotNull StartTracking event) {
+      INSTANCE.tracking(event);
+   }
+
    public final void tracking(@NotNull StartTracking event) {
       Intrinsics.checkNotNullParameter(event, "event");
       Entity stamp = event.getTarget();
@@ -6236,6 +6248,10 @@ public final class AircraftArmamentManager {
    }
 
    @SubscribeEvent
+   public static void __sub_untracking_4(@NotNull StopTracking event) {
+      INSTANCE.untracking(event);
+   }
+
    public final void untracking(@NotNull StopTracking event) {
       Intrinsics.checkNotNullParameter(event, "event");
       Entity var3 = event.getTarget();
@@ -6252,6 +6268,10 @@ public final class AircraftArmamentManager {
    }
 
    @SubscribeEvent
+   public static void __sub_logout_5(@NotNull PlayerLoggedOutEvent event) {
+      INSTANCE.logout(event);
+   }
+
    public final void logout(@NotNull PlayerLoggedOutEvent event) {
       Intrinsics.checkNotNullParameter(event, "event");
       Player $i$f$forEach = event.getEntity();
@@ -6282,6 +6302,10 @@ public final class AircraftArmamentManager {
    }
 
    @SubscribeEvent
+   public static void __sub_dimensionChanged_6(@NotNull PlayerChangedDimensionEvent event) {
+      INSTANCE.dimensionChanged(event);
+   }
+
    public final void dimensionChanged(@NotNull PlayerChangedDimensionEvent event) {
       Intrinsics.checkNotNullParameter(event, "event");
       Player var2 = event.getEntity();
@@ -6294,6 +6318,10 @@ public final class AircraftArmamentManager {
    }
 
    @SubscribeEvent
+   public static void __sub_clone_7(@NotNull Clone event) {
+      INSTANCE.clone(event);
+   }
+
    public final void clone(@NotNull Clone event) {
       Intrinsics.checkNotNullParameter(event, "event");
       if (event.getOriginal().getPersistentData().contains("BvpAircraftPresets")) {
@@ -6302,6 +6330,10 @@ public final class AircraftArmamentManager {
    }
 
    @SubscribeEvent
+   public static void __sub_stopped_8(@NotNull ServerStoppedEvent event) {
+      INSTANCE.stopped(event);
+   }
+
    public final void stopped(@NotNull ServerStoppedEvent event) {
       Intrinsics.checkNotNullParameter(event, "event");
       Collection var10000 = leases.values();

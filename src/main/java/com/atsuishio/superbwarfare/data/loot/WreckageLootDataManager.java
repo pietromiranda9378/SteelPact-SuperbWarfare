@@ -80,6 +80,10 @@ public final class WreckageLootDataManager extends SimpleJsonResourceReloadListe
    }
 
    @SubscribeEvent
+   public static void __sub_onAddReloadListeners_1(@NotNull AddReloadListenerEvent event) {
+      INSTANCE.onAddReloadListeners(event);
+   }
+
    public final void onAddReloadListeners(@NotNull AddReloadListenerEvent event) {
       Intrinsics.checkNotNullParameter(event, "event");
       event.addListener((PreparableReloadListener)this);

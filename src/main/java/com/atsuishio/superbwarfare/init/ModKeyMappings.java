@@ -442,6 +442,10 @@ public final class ModKeyMappings {
    }
 
    @SubscribeEvent
+   public static void __sub_registerKeyMappings_1(@NotNull RegisterKeyMappingsEvent event) {
+      INSTANCE.registerKeyMappings(event);
+   }
+
    public final void registerKeyMappings(@NotNull RegisterKeyMappingsEvent event) {
       Intrinsics.checkNotNullParameter(event, "event");
       Iterable $this$forEach$iv = KEYS;

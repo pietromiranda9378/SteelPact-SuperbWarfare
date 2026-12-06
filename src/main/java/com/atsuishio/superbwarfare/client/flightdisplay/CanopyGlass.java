@@ -438,6 +438,10 @@ public final class CanopyGlass {
    }
 
    @SubscribeEvent
+   public static void __sub_onStage_1(@NotNull RenderLevelStageEvent event) {
+      INSTANCE.onStage(event);
+   }
+
    public final void onStage(@NotNull RenderLevelStageEvent event) {
       Intrinsics.checkNotNullParameter(event, "event");
       Stage var2 = event.getStage();

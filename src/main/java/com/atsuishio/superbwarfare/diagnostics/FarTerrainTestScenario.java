@@ -78,6 +78,10 @@ public final class FarTerrainTestScenario {
    }
 
    @SubscribeEvent
+   public static void __sub_register_1(@NotNull RegisterCommandsEvent event) {
+      INSTANCE.register(event);
+   }
+
    public final void register(@NotNull RegisterCommandsEvent event) {
       Intrinsics.checkNotNullParameter(event, "event");
       event.getDispatcher()

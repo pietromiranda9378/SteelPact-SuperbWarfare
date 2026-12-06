@@ -88,6 +88,10 @@ public final class RetainedProjectileModels {
    }
 
    @SubscribeEvent
+   public static void __sub_joined_1(@NotNull EntityJoinLevelEvent event) {
+      INSTANCE.joined(event);
+   }
+
    public final void joined(@NotNull EntityJoinLevelEvent event) {
       Intrinsics.checkNotNullParameter(event, "event");
       Level var3 = event.getLevel();
@@ -101,6 +105,10 @@ public final class RetainedProjectileModels {
    }
 
    @SubscribeEvent
+   public static void __sub_left_2(@NotNull EntityLeaveLevelEvent event) {
+      INSTANCE.left(event);
+   }
+
    public final void left(@NotNull EntityLeaveLevelEvent event) {
       Intrinsics.checkNotNullParameter(event, "event");
       Level var3 = event.getLevel();
@@ -118,6 +126,10 @@ public final class RetainedProjectileModels {
    }
 
    @SubscribeEvent(priority = EventPriority.HIGHEST)
+   public static void __sub_render_3(@NotNull RenderLevelStageEvent event) {
+      INSTANCE.render(event);
+   }
+
    public final void render(@NotNull RenderLevelStageEvent event) {
       Intrinsics.checkNotNullParameter(event, "event");
       if (Intrinsics.areEqual(event.getStage(), Stage.AFTER_ENTITIES)) {

@@ -77,6 +77,10 @@ public final class PerfProbe {
    }
 
    @SubscribeEvent
+   public static void __sub_onRenderTick_1(@NotNull RenderTickEvent event) {
+      INSTANCE.onRenderTick(event);
+   }
+
    public final void onRenderTick(@NotNull RenderTickEvent event) {
       Intrinsics.checkNotNullParameter(event, "event");
       if (capture != null) {
@@ -97,6 +101,10 @@ public final class PerfProbe {
    }
 
    @SubscribeEvent
+   public static void __sub_onEntityJoin_2(@NotNull EntityJoinLevelEvent event) {
+      INSTANCE.onEntityJoin(event);
+   }
+
    public final void onEntityJoin(@NotNull EntityJoinLevelEvent event) {
       Intrinsics.checkNotNullParameter(event, "event");
       if (FramePhases.active && event.getLevel().isClientSide) {
@@ -105,6 +113,10 @@ public final class PerfProbe {
    }
 
    @SubscribeEvent
+   public static void __sub_onClientTick_3(@NotNull ClientTickEvent event) {
+      INSTANCE.onClientTick(event);
+   }
+
    public final void onClientTick(@NotNull ClientTickEvent event) {
       Intrinsics.checkNotNullParameter(event, "event");
       if (FramePhases.active) {

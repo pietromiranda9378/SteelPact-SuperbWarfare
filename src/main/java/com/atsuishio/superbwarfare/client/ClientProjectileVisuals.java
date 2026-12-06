@@ -276,6 +276,10 @@ public final class ClientProjectileVisuals {
    }
 
    @SubscribeEvent
+   public static void __sub_tick_1(@NotNull ClientTickEvent event) {
+      INSTANCE.tick(event);
+   }
+
    public final void tick(@NotNull ClientTickEvent event) {
       Intrinsics.checkNotNullParameter(event, "event");
       if (event.phase == Phase.END && !Minecraft.getInstance().isPaused()) {
@@ -309,6 +313,10 @@ public final class ClientProjectileVisuals {
    }
 
    @SubscribeEvent
+   public static void __sub_unloaded_2(@NotNull Unload event) {
+      INSTANCE.unloaded(event);
+   }
+
    public final void unloaded(@NotNull Unload event) {
       Intrinsics.checkNotNullParameter(event, "event");
       if (event.getLevel() == world) {
@@ -317,6 +325,10 @@ public final class ClientProjectileVisuals {
    }
 
    @SubscribeEvent
+   public static void __sub_logout_3(@NotNull LoggingOut event) {
+      INSTANCE.logout(event);
+   }
+
    public final void logout(@NotNull LoggingOut event) {
       Intrinsics.checkNotNullParameter(event, "event");
       this.reset();

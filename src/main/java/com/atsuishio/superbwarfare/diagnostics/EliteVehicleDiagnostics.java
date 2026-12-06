@@ -42,6 +42,10 @@ public final class EliteVehicleDiagnostics {
    }
 
    @SubscribeEvent
+   public static void __sub_loaded_1(@NotNull EntityJoinLevelEvent event) {
+      INSTANCE.loaded(event);
+   }
+
    public final void loaded(@NotNull EntityJoinLevelEvent event) {
       Intrinsics.checkNotNullParameter(event, "event");
       Entity entity = event.getEntity();
@@ -58,6 +62,10 @@ public final class EliteVehicleDiagnostics {
    }
 
    @SubscribeEvent
+   public static void __sub_unloaded_2(@NotNull EntityLeaveLevelEvent event) {
+      INSTANCE.unloaded(event);
+   }
+
    public final void unloaded(@NotNull EntityLeaveLevelEvent event) {
       Intrinsics.checkNotNullParameter(event, "event");
       Entity entity = event.getEntity();

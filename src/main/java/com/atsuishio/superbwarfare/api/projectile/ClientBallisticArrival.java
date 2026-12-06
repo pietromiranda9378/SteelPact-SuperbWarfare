@@ -86,6 +86,10 @@ public final class ClientBallisticArrival {
    }
 
    @SubscribeEvent
+   public static void __sub_tickStarted_1(@NotNull ClientTickEvent event) {
+      INSTANCE.tickStarted(event);
+   }
+
    public final void tickStarted(@NotNull ClientTickEvent event) {
       Intrinsics.checkNotNullParameter(event, "event");
       if (event.phase == Phase.START && !pending.isEmpty()) {

@@ -39,6 +39,10 @@ public final class VehicleTerminalKeys {
    }
 
    @SubscribeEvent
+   public static void __sub_register_1(@NotNull RegisterKeyMappingsEvent event) {
+      INSTANCE.register(event);
+   }
+
    public final void register(@NotNull RegisterKeyMappingsEvent event) {
       Intrinsics.checkNotNullParameter(event, "event");
       event.register(OPEN);

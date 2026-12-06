@@ -20,6 +20,10 @@ public final class BlastShaders {
    }
 
    @SubscribeEvent
+   public static void __sub_register_1(@NotNull RegisterShadersEvent event) {
+      INSTANCE.register(event);
+   }
+
    public final void register(@NotNull RegisterShadersEvent event) {
       Intrinsics.checkNotNullParameter(event, "event");
       try {

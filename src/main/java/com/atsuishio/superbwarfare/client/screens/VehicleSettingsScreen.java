@@ -322,6 +322,10 @@ public final class VehicleSettingsScreen extends Screen {
       }
 
       @SubscribeEvent
+      public static void __sub_onVehicleSettingsMenuInit_1(@NotNull Post event) {
+         INSTANCE.onVehicleSettingsMenuInit(event);
+      }
+
       public final void onVehicleSettingsMenuInit(@NotNull Post event) {
          Intrinsics.checkNotNullParameter(event, "event");
          Screen placement = event.getScreen();

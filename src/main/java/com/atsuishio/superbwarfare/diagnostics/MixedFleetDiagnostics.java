@@ -106,6 +106,10 @@ public final class MixedFleetDiagnostics {
    }
 
    @SubscribeEvent
+   public static void __sub_commands_1(@NotNull RegisterCommandsEvent event) {
+      INSTANCE.commands(event);
+   }
+
    public final void commands(@NotNull RegisterCommandsEvent event) {
       Intrinsics.checkNotNullParameter(event, "event");
       if (DebugFeaturePolicy.isDiagnosticPropertyEnabled("bvp.diagnostics.scenarios")) {
@@ -123,6 +127,10 @@ public final class MixedFleetDiagnostics {
    }
 
    @SubscribeEvent
+   public static void __sub_tick_2(@NotNull ServerTickEvent event) {
+      INSTANCE.tick(event);
+   }
+
    public final void tick(@NotNull ServerTickEvent event) {
       Intrinsics.checkNotNullParameter(event, "event");
       if (active != null) {
@@ -142,6 +150,10 @@ public final class MixedFleetDiagnostics {
    }
 
    @SubscribeEvent
+   public static void __sub_stopping_3(@NotNull ServerStoppingEvent event) {
+      INSTANCE.stopping(event);
+   }
+
    public final void stopping(@NotNull ServerStoppingEvent event) {
       MinecraftServer var2;
       label19: {

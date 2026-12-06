@@ -1033,6 +1033,10 @@ public final class AircraftArmamentClient {
    }
 
    @SubscribeEvent
+   public static void __sub_tick_1(@NotNull ClientTickEvent event) {
+      INSTANCE.tick(event);
+   }
+
    public final void tick(@NotNull ClientTickEvent event) {
       Intrinsics.checkNotNullParameter(event, "event");
       if (event.phase == Phase.END) {
@@ -1184,6 +1188,10 @@ public final class AircraftArmamentClient {
    }
 
    @SubscribeEvent
+   public static void __sub_renderTick_2(@NotNull RenderTickEvent event) {
+      INSTANCE.renderTick(event);
+   }
+
    public final void renderTick(@NotNull RenderTickEvent event) {
       Intrinsics.checkNotNullParameter(event, "event");
       if (event.phase == Phase.START) {
@@ -1614,6 +1622,10 @@ public final class AircraftArmamentClient {
    }
 
    @SubscribeEvent
+   public static void __sub_key_3(@NotNull net.minecraftforge.client.event.InputEvent.Key event) {
+      INSTANCE.key(event);
+   }
+
    public final void key(@NotNull net.minecraftforge.client.event.InputEvent.Key event) {
       Intrinsics.checkNotNullParameter(event, "event");
       Key key = InputConstants.getKey(event.getKey(), event.getScanCode());
@@ -1627,6 +1639,10 @@ public final class AircraftArmamentClient {
    }
 
    @SubscribeEvent
+   public static void __sub_mouse_4(@NotNull Pre event) {
+      INSTANCE.mouse(event);
+   }
+
    public final void mouse(@NotNull Pre event) {
       Intrinsics.checkNotNullParameter(event, "event");
       Key button = Type.MOUSE.getOrCreate(event.getButton());
@@ -1649,6 +1665,10 @@ public final class AircraftArmamentClient {
    }
 
    @SubscribeEvent(priority = EventPriority.HIGHEST)
+   public static void __sub_scroll_5(@NotNull MouseScrollingEvent event) {
+      INSTANCE.scroll(event);
+   }
+
    public final void scroll(@NotNull MouseScrollingEvent event) {
       Intrinsics.checkNotNullParameter(event, "event");
       if (this.controlsActive() && AircraftTvClient.INSTANCE.scroll(event.getScrollDelta())) {
@@ -1934,6 +1954,10 @@ public final class AircraftArmamentClient {
    }
 
    @SubscribeEvent(priority = EventPriority.LOWEST)
+   public static void __sub_cameraRoll_6(@NotNull ComputeCameraAngles event) {
+      INSTANCE.cameraRoll(event);
+   }
+
    public final void cameraRoll(@NotNull ComputeCameraAngles event) {
       Intrinsics.checkNotNullParameter(event, "event");
       if (isPodActive(podVehicle)
@@ -2063,6 +2087,10 @@ public final class AircraftArmamentClient {
    }
 
    @SubscribeEvent
+   public static void __sub_unload_7(@NotNull Unload event) {
+      INSTANCE.unload(event);
+   }
+
    public final void unload(@NotNull Unload event) {
       Intrinsics.checkNotNullParameter(event, "event");
       if (event.getLevel() == level) {
@@ -2071,6 +2099,10 @@ public final class AircraftArmamentClient {
    }
 
    @SubscribeEvent
+   public static void __sub_logout_8(@NotNull LoggingOut event) {
+      INSTANCE.logout(event);
+   }
+
    public final void logout(@NotNull LoggingOut event) {
       Intrinsics.checkNotNullParameter(event, "event");
       this.reset();

@@ -360,6 +360,10 @@ public final class VehicleSettings {
    }
 
    @SubscribeEvent
+   public static void __sub_onVehicleSettingsTick_1(@NotNull ClientTickEvent event) {
+      INSTANCE.onVehicleSettingsTick(event);
+   }
+
    public final void onVehicleSettingsTick(@NotNull ClientTickEvent event) {
       Intrinsics.checkNotNullParameter(event, "event");
       if (event.phase == Phase.START) {

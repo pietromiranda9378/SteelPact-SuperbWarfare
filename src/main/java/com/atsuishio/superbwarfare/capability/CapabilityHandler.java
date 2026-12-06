@@ -40,6 +40,10 @@ public final class CapabilityHandler {
    }
 
    @SubscribeEvent
+   public static void __sub_registerCapabilities_1(@NotNull AttachCapabilitiesEvent<Entity> event) {
+      INSTANCE.registerCapabilities(event);
+   }
+
    public final void registerCapabilities(@NotNull AttachCapabilitiesEvent<Entity> event) {
       Intrinsics.checkNotNullParameter(event, "event");
       Entity entity = (Entity)event.getObject();
@@ -61,6 +65,10 @@ public final class CapabilityHandler {
    }
 
    @SubscribeEvent
+   public static void __sub_onPlayerLoggedIn_2(@NotNull PlayerLoggedInEvent event) {
+      INSTANCE.onPlayerLoggedIn(event);
+   }
+
    public final void onPlayerLoggedIn(@NotNull PlayerLoggedInEvent event) {
       Intrinsics.checkNotNullParameter(event, "event");
       Player player = event.getEntity();
@@ -72,6 +80,10 @@ public final class CapabilityHandler {
    }
 
    @SubscribeEvent
+   public static void __sub_onPlayerRespawn_3(@NotNull PlayerRespawnEvent event) {
+      INSTANCE.onPlayerRespawn(event);
+   }
+
    public final void onPlayerRespawn(@NotNull PlayerRespawnEvent event) {
       Intrinsics.checkNotNullParameter(event, "event");
       Player player = event.getEntity();
@@ -83,6 +95,10 @@ public final class CapabilityHandler {
    }
 
    @SubscribeEvent
+   public static void __sub_onPlayerChangeDimension_4(@NotNull PlayerChangedDimensionEvent event) {
+      INSTANCE.onPlayerChangeDimension(event);
+   }
+
    public final void onPlayerChangeDimension(@NotNull PlayerChangedDimensionEvent event) {
       Intrinsics.checkNotNullParameter(event, "event");
       Player player = event.getEntity();
@@ -94,6 +110,10 @@ public final class CapabilityHandler {
    }
 
    @SubscribeEvent
+   public static void __sub_clonePlayer_5(@NotNull Clone event) {
+      INSTANCE.clonePlayer(event);
+   }
+
    public final void clonePlayer(@NotNull Clone event) {
       Intrinsics.checkNotNullParameter(event, "event");
       event.getOriginal().revive();

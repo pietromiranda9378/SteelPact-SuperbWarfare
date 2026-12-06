@@ -395,6 +395,10 @@ public final class FarVehicleClient {
    }
 
    @SubscribeEvent
+   public static void __sub_tick_1(@NotNull ClientTickEvent event) {
+      INSTANCE.tick(event);
+   }
+
    public final void tick(@NotNull ClientTickEvent event) {
       Intrinsics.checkNotNullParameter(event, "event");
       if (event.phase == Phase.END && this.currentLevel() != null && !Minecraft.getInstance().isPaused()) {
@@ -406,6 +410,10 @@ public final class FarVehicleClient {
    }
 
    @SubscribeEvent
+   public static void __sub_logout_2(@NotNull LoggingOut event) {
+      INSTANCE.logout(event);
+   }
+
    public final void logout(@NotNull LoggingOut event) {
       Intrinsics.checkNotNullParameter(event, "event");
       this.clear();

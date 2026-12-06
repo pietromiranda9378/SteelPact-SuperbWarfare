@@ -487,6 +487,10 @@ public final class FlightDisplays {
    }
 
    @SubscribeEvent
+   public static void __sub_onClientTick_1(@NotNull ClientTickEvent event) {
+      INSTANCE.onClientTick(event);
+   }
+
    public final void onClientTick(@NotNull ClientTickEvent event) {
       Intrinsics.checkNotNullParameter(event, "event");
       if (event.phase == Phase.END) {
@@ -693,6 +697,10 @@ public final class FlightDisplays {
    }
 
    @SubscribeEvent
+   public static void __sub_onRenderTick_2(@NotNull RenderTickEvent event) {
+      INSTANCE.onRenderTick(event);
+   }
+
    public final void onRenderTick(@NotNull RenderTickEvent event) {
       Intrinsics.checkNotNullParameter(event, "event");
       if (event.phase == Phase.START && !AircraftSensorRenderPass.active()) {

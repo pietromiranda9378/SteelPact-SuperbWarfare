@@ -518,6 +518,10 @@ public final class TestAircraftManager {
    }
 
    @SubscribeEvent
+   public static void __sub_tick_1(@NotNull ServerTickEvent event) {
+      INSTANCE.tick(event);
+   }
+
    public final void tick(@NotNull ServerTickEvent event) {
       Intrinsics.checkNotNullParameter(event, "event");
       if (event.phase == Phase.START && !runs.isEmpty()) {
@@ -622,6 +626,10 @@ public final class TestAircraftManager {
    }
 
    @SubscribeEvent
+   public static void __sub_joined_2(@NotNull EntityJoinLevelEvent event) {
+      INSTANCE.joined(event);
+   }
+
    public final void joined(@NotNull EntityJoinLevelEvent event) {
       Intrinsics.checkNotNullParameter(event, "event");
       if (event.getLevel() instanceof ServerLevel && event.getEntity().getTags().contains("sbw_test_aircraft") && !runs.containsKey(event.getEntity())) {
@@ -631,6 +639,10 @@ public final class TestAircraftManager {
    }
 
    @SubscribeEvent
+   public static void __sub_stopping_3(@NotNull ServerStoppingEvent event) {
+      INSTANCE.stopping(event);
+   }
+
    public final void stopping(@NotNull ServerStoppingEvent event) {
       Intrinsics.checkNotNullParameter(event, "event");
       Collection var10000 = runs.values();

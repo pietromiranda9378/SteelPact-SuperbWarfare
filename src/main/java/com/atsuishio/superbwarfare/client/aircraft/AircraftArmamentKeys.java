@@ -138,6 +138,10 @@ public final class AircraftArmamentKeys {
    }
 
    @SubscribeEvent
+   public static void __sub_register_1(@NotNull RegisterKeyMappingsEvent event) {
+      INSTANCE.register(event);
+   }
+
    public final void register(@NotNull RegisterKeyMappingsEvent event) {
       Intrinsics.checkNotNullParameter(event, "event");
       Object[] $this$forEach$iv = all;
@@ -153,12 +157,20 @@ public final class AircraftArmamentKeys {
    }
 
    @SubscribeEvent
+   public static void __sub_reload_2(@NotNull RegisterClientReloadListenersEvent event) {
+      INSTANCE.reload(event);
+   }
+
    public final void reload(@NotNull RegisterClientReloadListenersEvent event) {
       Intrinsics.checkNotNullParameter(event, "event");
       event.registerReloadListener((net.minecraft.server.packs.resources.ResourceManagerReloadListener)(_a0 -> AircraftArmamentKeys.reload$lambda$1((ResourceManager)_a0)));
    }
 
    @SubscribeEvent
+   public static void __sub_overlays_3(@NotNull RegisterGuiOverlaysEvent event) {
+      INSTANCE.overlays(event);
+   }
+
    public final void overlays(@NotNull RegisterGuiOverlaysEvent event) {
       Intrinsics.checkNotNullParameter(event, "event");
       event.registerAboveAll("aircraft_armament", AircraftArmamentKeys::overlays$lambda$2);

@@ -162,6 +162,10 @@ public final class ClientImpactRemoval {
    }
 
    @SubscribeEvent
+   public static void __sub_frameEnded_1(@NotNull RenderTickEvent event) {
+      INSTANCE.frameEnded(event);
+   }
+
    public final void frameEnded(@NotNull RenderTickEvent event) {
       Intrinsics.checkNotNullParameter(event, "event");
       if (event.phase == Phase.END) {
@@ -174,6 +178,10 @@ public final class ClientImpactRemoval {
    }
 
    @SubscribeEvent
+   public static void __sub_clientTick_2(@NotNull ClientTickEvent event) {
+      INSTANCE.clientTick(event);
+   }
+
    public final void clientTick(@NotNull ClientTickEvent event) {
       Intrinsics.checkNotNullParameter(event, "event");
       long now = System.nanoTime();
@@ -265,6 +273,10 @@ public final class ClientImpactRemoval {
    }
 
    @SubscribeEvent
+   public static void __sub_loggedOut_3(@NotNull LoggingOut event) {
+      INSTANCE.loggedOut(event);
+   }
+
    public final void loggedOut(@NotNull LoggingOut event) {
       Intrinsics.checkNotNullParameter(event, "event");
       StallHoldReport.flush();

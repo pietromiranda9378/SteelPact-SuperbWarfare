@@ -120,6 +120,10 @@ public final class DataLoader {
    }
 
    @SubscribeEvent
+   public static void __sub_addDataReloadListener_1(@NotNull AddReloadListenerEvent event) {
+      INSTANCE.addDataReloadListener(event);
+   }
+
    public final void addDataReloadListener(@NotNull AddReloadListenerEvent event) {
       Intrinsics.checkNotNullParameter(event, "event");
       event.addListener((PreparableReloadListener)SERVER_LISTENER);
@@ -324,6 +328,10 @@ public final class DataLoader {
    }
 
    @SubscribeEvent
+   public static void __sub_onDataPackSync_2(@NotNull OnDatapackSyncEvent event) {
+      INSTANCE.onDataPackSync(event);
+   }
+
    public final void onDataPackSync(@NotNull OnDatapackSyncEvent event) {
       Intrinsics.checkNotNullParameter(event, "event");
       MinecraftServer server = event.getPlayerList().getServer();
@@ -485,6 +493,10 @@ public final class DataLoader {
       }
 
       @SubscribeEvent
+      public static void __sub_addResourceReloadListener_3(@NotNull RegisterClientReloadListenersEvent event) {
+         INSTANCE.addResourceReloadListener(event);
+      }
+
       public final void addResourceReloadListener(@NotNull RegisterClientReloadListenersEvent event) {
          Intrinsics.checkNotNullParameter(event, "event");
          event.registerReloadListener((PreparableReloadListener)DataLoader.INSTANCE.getCLIENT_LISTENER());

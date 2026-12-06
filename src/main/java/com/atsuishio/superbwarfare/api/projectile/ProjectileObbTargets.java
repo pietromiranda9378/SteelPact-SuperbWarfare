@@ -115,6 +115,10 @@ public final class ProjectileObbTargets {
    }
 
    @SubscribeEvent(priority = EventPriority.LOWEST)
+   public static void __sub_joined_1(@NotNull EntityJoinLevelEvent event) {
+      INSTANCE.joined(event);
+   }
+
    public final void joined(@NotNull EntityJoinLevelEvent event) {
       Intrinsics.checkNotNullParameter(event, "event");
       if (!event.isCanceled()) {
@@ -226,6 +230,10 @@ public final class ProjectileObbTargets {
    }
 
    @SubscribeEvent
+   public static void __sub_left_2(@NotNull EntityLeaveLevelEvent event) {
+      INSTANCE.left(event);
+   }
+
    public final void left(@NotNull EntityLeaveLevelEvent event) {
       Intrinsics.checkNotNullParameter(event, "event");
       ProjectileObbTargets.State var10000 = levels.get(event.getLevel());
@@ -245,6 +253,10 @@ public final class ProjectileObbTargets {
    }
 
    @SubscribeEvent
+   public static void __sub_unloaded_3(@NotNull Unload event) {
+      INSTANCE.unloaded(event);
+   }
+
    public final void unloaded(@NotNull Unload event) {
       Intrinsics.checkNotNullParameter(event, "event");
       LevelAccessor var3 = event.getLevel();

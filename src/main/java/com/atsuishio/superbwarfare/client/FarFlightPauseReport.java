@@ -148,6 +148,10 @@ public final class FarFlightPauseReport {
    }
 
    @SubscribeEvent
+   public static void __sub_loggedOut_1(@NotNull LoggingOut event) {
+      INSTANCE.loggedOut(event);
+   }
+
    public final void loggedOut(@NotNull LoggingOut event) {
       Intrinsics.checkNotNullParameter(event, "event");
       if (moved > 0 || inPlace > 0) {

@@ -200,6 +200,10 @@ public final class GroundSamLauncher {
    }
 
    @SubscribeEvent
+   public static void __sub_tick_1(@NotNull PlayerTickEvent event) {
+      INSTANCE.tick(event);
+   }
+
    public final void tick(@NotNull PlayerTickEvent event) {
       Intrinsics.checkNotNullParameter(event, "event");
       if (event.phase == Phase.END) {
@@ -291,6 +295,10 @@ public final class GroundSamLauncher {
    }
 
    @SubscribeEvent
+   public static void __sub_loggedOut_2(@NotNull PlayerLoggedOutEvent event) {
+      INSTANCE.loggedOut(event);
+   }
+
    public final void loggedOut(@NotNull PlayerLoggedOutEvent event) {
       Intrinsics.checkNotNullParameter(event, "event");
       Player var2 = event.getEntity();
@@ -303,6 +311,10 @@ public final class GroundSamLauncher {
    }
 
    @SubscribeEvent
+   public static void __sub_stopped_3(@NotNull ServerStoppedEvent event) {
+      INSTANCE.stopped(event);
+   }
+
    public final void stopped(@NotNull ServerStoppedEvent event) {
       Intrinsics.checkNotNullParameter(event, "event");
       active.clear();
@@ -407,6 +419,10 @@ public final class GroundSamLauncher {
    }
 
    @SubscribeEvent
+   public static void __sub_reload_4(@NotNull AddReloadListenerEvent event) {
+      INSTANCE.reload(event);
+   }
+
    public final void reload(@NotNull AddReloadListenerEvent event) {
       Intrinsics.checkNotNullParameter(event, "event");
       event.addListener((PreparableReloadListener)(new GroundSamLauncher.Listener()));

@@ -344,6 +344,10 @@ public final class AircraftTvClient {
    }
 
    @SubscribeEvent
+   public static void __sub_tick_1(@NotNull ClientTickEvent event) {
+      INSTANCE.tick(event);
+   }
+
    public final void tick(@NotNull ClientTickEvent event) {
       Intrinsics.checkNotNullParameter(event, "event");
       if (event.phase == Phase.END && active()) {
@@ -421,6 +425,10 @@ public final class AircraftTvClient {
    }
 
    @SubscribeEvent
+   public static void __sub_hand_2(@NotNull RenderHandEvent event) {
+      INSTANCE.hand(event);
+   }
+
    public final void hand(@NotNull RenderHandEvent event) {
       Intrinsics.checkNotNullParameter(event, "event");
       if (active()) {
@@ -429,6 +437,10 @@ public final class AircraftTvClient {
    }
 
    @SubscribeEvent(priority = EventPriority.HIGH)
+   public static void __sub_overlays_3(@NotNull Pre event) {
+      INSTANCE.overlays(event);
+   }
+
    public final void overlays(@NotNull Pre event) {
       Intrinsics.checkNotNullParameter(event, "event");
       if (active()) {

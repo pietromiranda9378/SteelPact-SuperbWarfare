@@ -77,6 +77,10 @@ public final class FlightRoundVisuals {
    }
 
    @SubscribeEvent
+   public static void __sub_stopped_1(@NotNull ServerStoppedEvent event) {
+      INSTANCE.stopped(event);
+   }
+
    public final void stopped(@NotNull ServerStoppedEvent event) {
       Intrinsics.checkNotNullParameter(event, "event");
       active.clear();

@@ -48,6 +48,10 @@ public final class ModParticles {
    }
 
    @SubscribeEvent
+   public static void __sub_registerParticles_1(@NotNull RegisterParticleProvidersEvent event) {
+      INSTANCE.registerParticles(event);
+   }
+
    public final void registerParticles(@NotNull RegisterParticleProvidersEvent event) {
       Intrinsics.checkNotNullParameter(event, "event");
       ExplosionBurstPresentations.registerClientEmitter(p0 -> ExplosionBurstClient.spawn(p0));

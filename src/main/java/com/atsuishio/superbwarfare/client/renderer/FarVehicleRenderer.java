@@ -131,6 +131,10 @@ public final class FarVehicleRenderer {
    }
 
    @SubscribeEvent
+   public static void __sub_start_1(@NotNull RenderTickEvent event) {
+      INSTANCE.start(event);
+   }
+
    public final void start(@NotNull RenderTickEvent event) {
       Intrinsics.checkNotNullParameter(event, "event");
       if (event.phase == Phase.START) {
@@ -139,6 +143,10 @@ public final class FarVehicleRenderer {
    }
 
    @SubscribeEvent
+   public static void __sub_render_2(@NotNull RenderLevelStageEvent event) {
+      INSTANCE.render(event);
+   }
+
    public final void render(@NotNull RenderLevelStageEvent event) {
       Intrinsics.checkNotNullParameter(event, "event");
       if (Intrinsics.areEqual(event.getStage(), Stage.AFTER_ENTITIES)) {

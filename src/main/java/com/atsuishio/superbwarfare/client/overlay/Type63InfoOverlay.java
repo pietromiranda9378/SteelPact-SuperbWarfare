@@ -74,6 +74,10 @@ public final class Type63InfoOverlay extends CommonOverlay {
    }
 
    @SubscribeEvent
+   public static void __sub_tracingEntity_1(@NotNull ClientTickEvent event) {
+      INSTANCE.tracingEntity(event);
+   }
+
    public final void tracingEntity(@NotNull ClientTickEvent event) {
       Intrinsics.checkNotNullParameter(event, "event");
       if (event.phase != Phase.START) {

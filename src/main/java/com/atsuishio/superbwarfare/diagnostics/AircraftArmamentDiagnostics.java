@@ -74,6 +74,10 @@ public final class AircraftArmamentDiagnostics {
    }
 
    @SubscribeEvent
+   public static void __sub_commands_1(@NotNull RegisterCommandsEvent event) {
+      INSTANCE.commands(event);
+   }
+
    public final void commands(@NotNull RegisterCommandsEvent event) {
       Intrinsics.checkNotNullParameter(event, "event");
       if (DebugFeaturePolicy.isDiagnosticPropertyEnabled("bvp.diagnostics.scenarios")) {
@@ -99,6 +103,10 @@ public final class AircraftArmamentDiagnostics {
    }
 
    @SubscribeEvent
+   public static void __sub_tick_2(@NotNull ServerTickEvent event) {
+      INSTANCE.tick(event);
+   }
+
    public final void tick(@NotNull ServerTickEvent event) {
       Intrinsics.checkNotNullParameter(event, "event");
       if (event.phase == Phase.END) {
@@ -119,6 +127,10 @@ public final class AircraftArmamentDiagnostics {
    }
 
    @SubscribeEvent
+   public static void __sub_stop_3(@NotNull ServerStoppingEvent event) {
+      INSTANCE.stop(event);
+   }
+
    public final void stop(@NotNull ServerStoppingEvent event) {
       Intrinsics.checkNotNullParameter(event, "event");
       if (run != null) {

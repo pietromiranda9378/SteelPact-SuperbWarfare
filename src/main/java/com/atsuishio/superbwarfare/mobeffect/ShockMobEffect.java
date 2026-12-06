@@ -81,6 +81,10 @@ public final class ShockMobEffect extends MobEffect {
    }
 
    @SubscribeEvent
+   public static void __sub_onEffectAdded_1(@NotNull Added event) {
+      INSTANCE.onEffectAdded(event);
+   }
+
    public final void onEffectAdded(@NotNull Added event) {
       Intrinsics.checkNotNullParameter(event, "event");
       LivingEntity living = event.getEntity();
@@ -128,6 +132,10 @@ public final class ShockMobEffect extends MobEffect {
    }
 
    @SubscribeEvent
+   public static void __sub_onEffectExpired_2(@NotNull Expired event) {
+      INSTANCE.onEffectExpired(event);
+   }
+
    public final void onEffectExpired(@NotNull Expired event) {
       Intrinsics.checkNotNullParameter(event, "event");
       LivingEntity living = event.getEntity();
@@ -141,6 +149,10 @@ public final class ShockMobEffect extends MobEffect {
    }
 
    @SubscribeEvent
+   public static void __sub_onEffectRemoved_3(@NotNull Remove event) {
+      INSTANCE.onEffectRemoved(event);
+   }
+
    public final void onEffectRemoved(@NotNull Remove event) {
       Intrinsics.checkNotNullParameter(event, "event");
       LivingEntity living = event.getEntity();
@@ -154,6 +166,10 @@ public final class ShockMobEffect extends MobEffect {
    }
 
    @SubscribeEvent
+   public static void __sub_onLivingTick_4(@NotNull LivingTickEvent event) {
+      INSTANCE.onLivingTick(event);
+   }
+
    public final void onLivingTick(@NotNull LivingTickEvent event) {
       Intrinsics.checkNotNullParameter(event, "event");
       LivingEntity living = event.getEntity();
@@ -164,6 +180,10 @@ public final class ShockMobEffect extends MobEffect {
    }
 
    @SubscribeEvent
+   public static void __sub_onEntityAttacked_5(@NotNull LivingAttackEvent event) {
+      INSTANCE.onEntityAttacked(event);
+   }
+
    public final void onEntityAttacked(@NotNull LivingAttackEvent event) {
       Intrinsics.checkNotNullParameter(event, "event");
       if (event.getEntity() != null) {

@@ -30,6 +30,10 @@ public final class PhosphorusFireRenderer {
    }
 
    @SubscribeEvent
+   public static void __sub_onRenderCurseFlame_1(@NotNull RenderLivingEvent<LivingEntity, ? extends EntityModel<LivingEntity>> event) {
+      INSTANCE.onRenderCurseFlame(event);
+   }
+
    public final void onRenderCurseFlame(@NotNull RenderLivingEvent<LivingEntity, ? extends EntityModel<LivingEntity>> event) {
       Intrinsics.checkNotNullParameter(event, "event");
       LivingEntity entity = event.getEntity();

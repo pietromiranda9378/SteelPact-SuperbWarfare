@@ -545,6 +545,10 @@ public final class MissileMotorTable {
    }
 
    @SubscribeEvent
+   public static void __sub_reload_1(@NotNull AddReloadListenerEvent event) {
+      INSTANCE.reload(event);
+   }
+
    public final void reload(@NotNull AddReloadListenerEvent event) {
       Intrinsics.checkNotNullParameter(event, "event");
       event.addListener((PreparableReloadListener)(new MissileMotorTable.Listener()));

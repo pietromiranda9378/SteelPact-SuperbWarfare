@@ -209,6 +209,10 @@ public final class ModPerks {
    }
 
    @SubscribeEvent
+   public static void __sub_registry_1(@NotNull NewRegistryEvent event) {
+      INSTANCE.registry(event);
+   }
+
    public final void registry(@NotNull NewRegistryEvent event) {
       Intrinsics.checkNotNullParameter(event, "event");
       event.create(new RegistryBuilder().setName(LOCATION).setDefaultKey(Mod.Companion.loc("ap_bullet")).hasTags());

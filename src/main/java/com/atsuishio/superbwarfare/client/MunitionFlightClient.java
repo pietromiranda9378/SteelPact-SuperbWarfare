@@ -59,6 +59,10 @@ public final class MunitionFlightClient {
    }
 
    @SubscribeEvent(priority = EventPriority.HIGHEST)
+   public static void __sub_tick_1(@NotNull ClientTickEvent event) {
+      INSTANCE.tick(event);
+   }
+
    public final void tick(@NotNull ClientTickEvent event) {
       Intrinsics.checkNotNullParameter(event, "event");
       if (event.phase == Phase.END && !flights.isEmpty()) {
@@ -102,6 +106,10 @@ public final class MunitionFlightClient {
    }
 
    @SubscribeEvent
+   public static void __sub_left_2(@NotNull EntityLeaveLevelEvent event) {
+      INSTANCE.left(event);
+   }
+
    public final void left(@NotNull EntityLeaveLevelEvent event) {
       Intrinsics.checkNotNullParameter(event, "event");
       if (event.getLevel().isClientSide) {

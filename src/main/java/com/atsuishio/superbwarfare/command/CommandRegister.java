@@ -24,6 +24,10 @@ public final class CommandRegister {
    }
 
    @SubscribeEvent
+   public static void __sub_registerCommand_1(@NotNull RegisterCommandsEvent event) {
+      INSTANCE.registerCommand(event);
+   }
+
    public final void registerCommand(@NotNull RegisterCommandsEvent event) {
       Intrinsics.checkNotNullParameter(event, "event");
       ArgumentBuilder command = CommandBuilderKt.buildCommand("sbw", CommandRegister::registerCommand$lambda$0);

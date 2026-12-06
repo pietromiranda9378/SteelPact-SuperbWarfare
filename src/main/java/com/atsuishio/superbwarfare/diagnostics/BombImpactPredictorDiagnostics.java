@@ -81,6 +81,10 @@ public final class BombImpactPredictorDiagnostics {
    }
 
    @SubscribeEvent
+   public static void __sub_commands_1(@NotNull RegisterCommandsEvent event) {
+      INSTANCE.commands(event);
+   }
+
    public final void commands(@NotNull RegisterCommandsEvent event) {
       Intrinsics.checkNotNullParameter(event, "event");
       if (DebugFeaturePolicy.isDiagnosticPropertyEnabled("bvp.diagnostics.scenarios")) {
@@ -94,6 +98,10 @@ public final class BombImpactPredictorDiagnostics {
    }
 
    @SubscribeEvent
+   public static void __sub_tick_2(@NotNull ServerTickEvent event) {
+      INSTANCE.tick(event);
+   }
+
    public final void tick(@NotNull ServerTickEvent event) {
       Intrinsics.checkNotNullParameter(event, "event");
       if (event.phase == Phase.END) {
@@ -112,6 +120,10 @@ public final class BombImpactPredictorDiagnostics {
    }
 
    @SubscribeEvent
+   public static void __sub_impact_3(@NotNull ProjectileImpactEvent event) {
+      INSTANCE.impact(event);
+   }
+
    public final void impact(@NotNull ProjectileImpactEvent event) {
       Intrinsics.checkNotNullParameter(event, "event");
       if (active != null) {
@@ -138,6 +150,10 @@ public final class BombImpactPredictorDiagnostics {
    }
 
    @SubscribeEvent
+   public static void __sub_stop_4(@NotNull ServerStoppingEvent event) {
+      INSTANCE.stop(event);
+   }
+
    public final void stop(@NotNull ServerStoppingEvent event) {
       Intrinsics.checkNotNullParameter(event, "event");
       if (active != null) {

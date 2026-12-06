@@ -757,6 +757,10 @@ public final class ClientRenderHandler {
    }
 
    @SubscribeEvent
+   public static void __sub_registerTooltip_1(@NotNull RegisterClientTooltipComponentFactoriesEvent event) {
+      INSTANCE.registerTooltip(event);
+   }
+
    public final void registerTooltip(@NotNull RegisterClientTooltipComponentFactoriesEvent event) {
       Intrinsics.checkNotNullParameter(event, "event");
       event.register(GunImageComponent.class, _a0 -> ClientRenderHandler.registerTooltip$lambda$6((GunImageComponent)_a0));
@@ -768,6 +772,10 @@ public final class ClientRenderHandler {
    }
 
    @SubscribeEvent
+   public static void __sub_registerRenderers_2(@NotNull RegisterRenderers event) {
+      INSTANCE.registerRenderers(event);
+   }
+
    public final void registerRenderers(@NotNull RegisterRenderers event) {
       Intrinsics.checkNotNullParameter(event, "event");
       event.registerBlockEntityRenderer((BlockEntityType)ModBlockEntities.CONTAINER.get(), ClientRenderHandler::registerRenderers$lambda$18);
@@ -780,6 +788,10 @@ public final class ClientRenderHandler {
    }
 
    @SubscribeEvent
+   public static void __sub_registerGuiOverlays_3(@NotNull RegisterGuiOverlaysEvent event) {
+      INSTANCE.registerGuiOverlays(event);
+   }
+
    public final void registerGuiOverlays(@NotNull RegisterGuiOverlaysEvent event) {
       Intrinsics.checkNotNullParameter(event, "event");
       event.registerBelowAll(KillMessageOverlay.INSTANCE.getID(), KillMessageOverlay.INSTANCE);
@@ -814,6 +826,10 @@ public final class ClientRenderHandler {
    }
 
    @SubscribeEvent
+   public static void __sub_registerItemDecorations_4(@NotNull RegisterItemDecorationsEvent event) {
+      INSTANCE.registerItemDecorations(event);
+   }
+
    public final void registerItemDecorations(@NotNull RegisterItemDecorationsEvent event) {
       Intrinsics.checkNotNullParameter(event, "event");
       event.register((ItemLike)ModItems.CONTAINER.get(), new ContainerItemDecorator());
@@ -821,12 +837,20 @@ public final class ClientRenderHandler {
    }
 
    @SubscribeEvent
+   public static void __sub_onClientSetup_5(@Nullable FMLClientSetupEvent event) {
+      INSTANCE.onClientSetup(event);
+   }
+
    public final void onClientSetup(@Nullable FMLClientSetupEvent event) {
       CuriosRendererRegistry.register((Item)ModItems.PARACHUTE.get(), ClientRenderHandler::onClientSetup$lambda$25);
       CuriosRendererRegistry.register((Item)ModItems.THERMAL_IMAGING_GOGGLES.get(), ClientRenderHandler::onClientSetup$lambda$26);
    }
 
    @SubscribeEvent
+   public static void __sub_registerLayer_6(@NotNull RegisterLayerDefinitions event) {
+      INSTANCE.registerLayer(event);
+   }
+
    public final void registerLayer(@NotNull RegisterLayerDefinitions event) {
       Intrinsics.checkNotNullParameter(event, "event");
       event.registerLayerDefinition(ParachuteModel.Companion.getLAYER_LOCATION(), ClientRenderHandler::registerLayer$lambda$27);

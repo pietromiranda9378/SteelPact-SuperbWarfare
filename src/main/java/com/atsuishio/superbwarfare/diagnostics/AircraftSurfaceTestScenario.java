@@ -100,6 +100,10 @@ public final class AircraftSurfaceTestScenario {
    }
 
    @SubscribeEvent
+   public static void __sub_register_1(@NotNull RegisterCommandsEvent e) {
+      INSTANCE.register(e);
+   }
+
    public final void register(@NotNull RegisterCommandsEvent e) {
       Intrinsics.checkNotNullParameter(e, "e");
       LiteralArgumentBuilder root = (LiteralArgumentBuilder)Commands.literal("sbw_aircraft_surface_test")
@@ -158,6 +162,10 @@ public final class AircraftSurfaceTestScenario {
    }
 
    @SubscribeEvent
+   public static void __sub_tick_2(@NotNull ServerTickEvent e) {
+      INSTANCE.tick(e);
+   }
+
    public final void tick(@NotNull ServerTickEvent e) {
       Intrinsics.checkNotNullParameter(e, "e");
       if (e.phase == Phase.END) {
@@ -175,6 +183,10 @@ public final class AircraftSurfaceTestScenario {
    }
 
    @SubscribeEvent
+   public static void __sub_stopping_3(@NotNull ServerStoppingEvent e) {
+      INSTANCE.stopping(e);
+   }
+
    public final void stopping(@NotNull ServerStoppingEvent e) {
       Intrinsics.checkNotNullParameter(e, "e");
       if (active != null) {

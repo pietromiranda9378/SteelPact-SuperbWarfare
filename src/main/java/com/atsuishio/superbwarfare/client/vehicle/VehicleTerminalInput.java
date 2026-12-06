@@ -104,6 +104,10 @@ public final class VehicleTerminalInput {
    }
 
    @SubscribeEvent(priority = EventPriority.LOWEST)
+   public static void __sub_key_1(@NotNull net.minecraftforge.client.event.InputEvent.Key event) {
+      INSTANCE.key(event);
+   }
+
    public final void key(@NotNull net.minecraftforge.client.event.InputEvent.Key event) {
       Intrinsics.checkNotNullParameter(event, "event");
       Key var10001 = InputConstants.getKey(event.getKey(), event.getScanCode());
@@ -112,6 +116,10 @@ public final class VehicleTerminalInput {
    }
 
    @SubscribeEvent(priority = EventPriority.LOWEST)
+   public static void __sub_mouse_2(@NotNull Pre event) {
+      INSTANCE.mouse(event);
+   }
+
    public final void mouse(@NotNull Pre event) {
       Intrinsics.checkNotNullParameter(event, "event");
       Key var10001 = Type.MOUSE.getOrCreate(event.getButton());

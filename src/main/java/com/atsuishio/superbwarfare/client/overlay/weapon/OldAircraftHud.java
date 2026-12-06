@@ -94,6 +94,10 @@ public final class OldAircraftHud {
    }
 
    @SubscribeEvent
+   public static void __sub_onOldAircraftHudClientTick_1(@NotNull ClientTickEvent event) {
+      INSTANCE.onOldAircraftHudClientTick(event);
+   }
+
    public final void onOldAircraftHudClientTick(@NotNull ClientTickEvent event) {
       Intrinsics.checkNotNullParameter(event, "event");
       if (event.phase != Phase.START) {

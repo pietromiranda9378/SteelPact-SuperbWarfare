@@ -109,6 +109,10 @@ public final class VehicleMainWeaponHudOverlay extends CommonOverlay {
    }
 
    @SubscribeEvent
+   public static void __sub_onVehicleMainWeaponHudOverlayClientTick_1(@NotNull ClientTickEvent event) {
+      INSTANCE.onVehicleMainWeaponHudOverlayClientTick(event);
+   }
+
    public final void onVehicleMainWeaponHudOverlayClientTick(@NotNull ClientTickEvent event) {
       Intrinsics.checkNotNullParameter(event, "event");
       if (event.phase != Phase.START) {

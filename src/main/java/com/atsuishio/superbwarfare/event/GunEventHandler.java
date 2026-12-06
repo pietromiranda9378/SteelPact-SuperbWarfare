@@ -760,6 +760,10 @@ public final class GunEventHandler {
    }
 
    @SubscribeEvent
+   public static void __sub_onMissingMappings_1(@NotNull MissingMappingsEvent event) {
+      INSTANCE.onMissingMappings(event);
+   }
+
    public final void onMissingMappings(@NotNull MissingMappingsEvent event) {
       Intrinsics.checkNotNullParameter(event, "event");
 

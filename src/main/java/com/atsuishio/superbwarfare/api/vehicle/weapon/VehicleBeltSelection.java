@@ -623,6 +623,10 @@ public final class VehicleBeltSelection {
    }
 
    @SubscribeEvent
+   public static void __sub_onPlayerTick_1(@NotNull PlayerTickEvent event) {
+      INSTANCE.onPlayerTick(event);
+   }
+
    public final void onPlayerTick(@NotNull PlayerTickEvent event) {
       Intrinsics.checkNotNullParameter(event, "event");
       if (event.phase == Phase.END) {

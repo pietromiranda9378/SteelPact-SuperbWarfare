@@ -364,6 +364,10 @@ public final class NetworkTelemetry {
    }
 
    @SubscribeEvent
+   public static void __sub_onServerTick_1(@NotNull ServerTickEvent event) {
+      INSTANCE.onServerTick(event);
+   }
+
    public final void onServerTick(@NotNull ServerTickEvent event) {
       Intrinsics.checkNotNullParameter(event, "event");
       if (event.phase == Phase.END) {

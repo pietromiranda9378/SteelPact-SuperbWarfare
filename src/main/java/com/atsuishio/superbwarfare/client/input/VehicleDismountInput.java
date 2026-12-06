@@ -158,6 +158,10 @@ public final class VehicleDismountInput {
    }
 
    @SubscribeEvent
+   public static void __sub_mount_1(@NotNull EntityMountEvent event) {
+      INSTANCE.mount(event);
+   }
+
    public final void mount(@NotNull EntityMountEvent event) {
       Intrinsics.checkNotNullParameter(event, "event");
       if (event.getEntityMounting() == MinecraftUtil.getMc().player) {

@@ -441,6 +441,10 @@ public final class AfterburnerPlumes {
    }
 
    @SubscribeEvent
+   public static void __sub_onRender_1(@NotNull RenderLevelStageEvent event) {
+      INSTANCE.onRender(event);
+   }
+
    public final void onRender(@NotNull RenderLevelStageEvent event) {
       Intrinsics.checkNotNullParameter(event, "event");
       if (Intrinsics.areEqual(event.getStage(), Stage.AFTER_PARTICLES)) {

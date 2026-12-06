@@ -78,6 +78,10 @@ public final class BlastRadiusDebug {
    }
 
    @SubscribeEvent
+   public static void __sub_onRegisterClientCommands_1(@NotNull RegisterClientCommandsEvent event) {
+      INSTANCE.onRegisterClientCommands(event);
+   }
+
    public final void onRegisterClientCommands(@NotNull RegisterClientCommandsEvent event) {
       Intrinsics.checkNotNullParameter(event, "event");
       event.getDispatcher()
@@ -182,6 +186,10 @@ public final class BlastRadiusDebug {
 
    // $VF: Extended synchronized range to monitorexit
    @SubscribeEvent
+   public static void __sub_onRender_2(@NotNull RenderLevelStageEvent event) {
+      INSTANCE.onRender(event);
+   }
+
    public final void onRender(@NotNull RenderLevelStageEvent event) {
       Intrinsics.checkNotNullParameter(event, "event");
       if (Intrinsics.areEqual(event.getStage(), Stage.AFTER_PARTICLES) && enabled) {

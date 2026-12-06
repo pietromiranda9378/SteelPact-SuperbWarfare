@@ -397,6 +397,10 @@ public final class RoundManager {
    }
 
    @SubscribeEvent(priority = EventPriority.LOWEST)
+   public static void __sub_serverTick_1(@NotNull ServerTickEvent event) {
+      INSTANCE.serverTick(event);
+   }
+
    public final void serverTick(@NotNull ServerTickEvent event) {
       Intrinsics.checkNotNullParameter(event, "event");
       if (event.phase == Phase.END) {
@@ -453,6 +457,10 @@ public final class RoundManager {
    }
 
    @SubscribeEvent
+   public static void __sub_unloaded_2(@NotNull Unload event) {
+      INSTANCE.unloaded(event);
+   }
+
    public final void unloaded(@NotNull Unload event) {
       Intrinsics.checkNotNullParameter(event, "event");
       Map round = levels;
@@ -476,6 +484,10 @@ public final class RoundManager {
    }
 
    @SubscribeEvent
+   public static void __sub_stopped_3(@NotNull ServerStoppedEvent event) {
+      INSTANCE.stopped(event);
+   }
+
    public final void stopped(@NotNull ServerStoppedEvent event) {
       Intrinsics.checkNotNullParameter(event, "event");
       levels.clear();
@@ -485,6 +497,10 @@ public final class RoundManager {
    }
 
    @SubscribeEvent
+   public static void __sub_loggedOut_4(@NotNull PlayerLoggedOutEvent event) {
+      INSTANCE.loggedOut(event);
+   }
+
    public final void loggedOut(@NotNull PlayerLoggedOutEvent event) {
       Intrinsics.checkNotNullParameter(event, "event");
       Player rounds = event.getEntity();

@@ -124,6 +124,10 @@ public final class FarEffectsClient {
    }
 
    @SubscribeEvent
+   public static void __sub_capture_1(@NotNull RenderTickEvent event) {
+      INSTANCE.capture(event);
+   }
+
    public final void capture(@NotNull RenderTickEvent event) {
       Intrinsics.checkNotNullParameter(event, "event");
       if (event.phase == Phase.END) {
@@ -209,6 +213,10 @@ public final class FarEffectsClient {
    }
 
    @SubscribeEvent
+   public static void __sub_view_2(@NotNull RenderLevelStageEvent event) {
+      INSTANCE.view(event);
+   }
+
    public final void view(@NotNull RenderLevelStageEvent event) {
       Intrinsics.checkNotNullParameter(event, "event");
       if (Intrinsics.areEqual(event.getStage(), Stage.AFTER_SKY)) {
@@ -217,6 +225,10 @@ public final class FarEffectsClient {
    }
 
    @SubscribeEvent
+   public static void __sub_tickView_3(@NotNull ClientTickEvent event) {
+      INSTANCE.tickView(event);
+   }
+
    public final void tickView(@NotNull ClientTickEvent event) {
       Intrinsics.checkNotNullParameter(event, "event");
       if (event.phase == Phase.START) {
@@ -275,6 +287,10 @@ public final class FarEffectsClient {
    }
 
    @SubscribeEvent
+   public static void __sub_pruneRetained_4(@NotNull ClientTickEvent event) {
+      INSTANCE.pruneRetained(event);
+   }
+
    public final void pruneRetained(@NotNull ClientTickEvent event) {
       Intrinsics.checkNotNullParameter(event, "event");
       if (event.phase == Phase.END) {

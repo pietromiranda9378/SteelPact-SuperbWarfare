@@ -89,6 +89,10 @@ public class IffItem extends Item implements ICurioItem {
       }
 
       @SubscribeEvent
+      public static void __sub_onIFFItemServerTick_1(@NotNull ServerTickEvent event) {
+         Companion.onIFFItemServerTick(event);
+      }
+
       public final void onIFFItemServerTick(@NotNull ServerTickEvent event) {
          Intrinsics.checkNotNullParameter(event, "event");
          if (event.phase != Phase.START) {

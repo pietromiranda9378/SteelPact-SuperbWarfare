@@ -451,6 +451,10 @@ public final class ClientEventHandler {
    }
 
    @SubscribeEvent
+   public static void __sub_handleWeaponTurn_1(@NotNull RenderHandEvent event) {
+      INSTANCE.handleWeaponTurn(event);
+   }
+
    public final void handleWeaponTurn(@NotNull RenderHandEvent event) {
       Intrinsics.checkNotNullParameter(event, "event");
       LocalPlayer var10000 = MinecraftUtil.getLocalPlayer();
@@ -487,6 +491,10 @@ public final class ClientEventHandler {
    }
 
    @SubscribeEvent
+   public static void __sub_handleClientTick_2(@NotNull ClientTickEvent event) {
+      INSTANCE.handleClientTick(event);
+   }
+
    public final void handleClientTick(@NotNull ClientTickEvent event) {
       Intrinsics.checkNotNullParameter(event, "event");
       if (event.phase != Phase.START) {
@@ -1584,6 +1592,10 @@ public final class ClientEventHandler {
    }
 
    @SubscribeEvent
+   public static void __sub_handleWeaponFire_3(@NotNull RenderTickEvent event) {
+      INSTANCE.handleWeaponFire(event);
+   }
+
    public final void handleWeaponFire(@NotNull RenderTickEvent event) {
       Intrinsics.checkNotNullParameter(event, "event");
       if (MinecraftUtil.getClientLevel() != null) {
@@ -1899,6 +1911,10 @@ public final class ClientEventHandler {
    }
 
    @SubscribeEvent
+   public static void __sub_handleVehicleFire_4(@NotNull RenderTickEvent event) {
+      INSTANCE.handleVehicleFire(event);
+   }
+
    public final void handleVehicleFire(@NotNull RenderTickEvent event) {
       Intrinsics.checkNotNullParameter(event, "event");
       if (MinecraftUtil.getClientLevel() != null) {
@@ -1946,6 +1962,10 @@ public final class ClientEventHandler {
    }
 
    @SubscribeEvent
+   public static void __sub_captureHelicopterAtgmCameraRay_5(@NotNull Post event) {
+      INSTANCE.captureHelicopterAtgmCameraRay(event);
+   }
+
    public final void captureHelicopterAtgmCameraRay(@NotNull Post event) {
       Intrinsics.checkNotNullParameter(event, "event");
       VehicleHelicopterAtgmCameraRayClient.capturePresented();
@@ -1964,6 +1984,10 @@ public final class ClientEventHandler {
    }
 
    @SubscribeEvent
+   public static void __sub_handleWeaponBreathSway_6(@NotNull RenderTickEvent event) {
+      INSTANCE.handleWeaponBreathSway(event);
+   }
+
    public final void handleWeaponBreathSway(@NotNull RenderTickEvent event) {
       Intrinsics.checkNotNullParameter(event, "event");
       LocalPlayer var10000 = MinecraftUtil.getLocalPlayer();
@@ -2028,6 +2052,10 @@ public final class ClientEventHandler {
    }
 
    @SubscribeEvent
+   public static void __sub_computeCameraAngles_7(@NotNull ComputeCameraAngles event) {
+      INSTANCE.computeCameraAngles(event);
+   }
+
    public final void computeCameraAngles(@NotNull ComputeCameraAngles event) {
       Intrinsics.checkNotNullParameter(event, "event");
       if (MinecraftUtil.getClientLevel() != null) {
@@ -2090,6 +2118,10 @@ public final class ClientEventHandler {
    }
 
    @SubscribeEvent(priority = EventPriority.HIGHEST)
+   public static void __sub_onRenderHand_8(@NotNull RenderHandEvent event) {
+      INSTANCE.onRenderHand(event);
+   }
+
    public final void onRenderHand(@NotNull RenderHandEvent event) {
       Intrinsics.checkNotNullParameter(event, "event");
       LocalPlayer var10000 = MinecraftUtil.getLocalPlayer();
@@ -2851,6 +2883,10 @@ public final class ClientEventHandler {
    }
 
    @SubscribeEvent(priority = EventPriority.LOWEST)
+   public static void __sub_captureFov_9(@NotNull ComputeFov event) {
+      INSTANCE.captureFov(event);
+   }
+
    public final void captureFov(@NotNull ComputeFov event) {
       Intrinsics.checkNotNullParameter(event, "event");
       if (event.usedConfiguredFov()) {
@@ -2859,6 +2895,10 @@ public final class ClientEventHandler {
    }
 
    @SubscribeEvent
+   public static void __sub_onFovUpdate_10(@NotNull ComputeFov event) {
+      INSTANCE.onFovUpdate(event);
+   }
+
    public final void onFovUpdate(@NotNull ComputeFov event) {
       Intrinsics.checkNotNullParameter(event, "event");
       LocalPlayer var10000 = MinecraftUtil.getLocalPlayer();
@@ -3042,6 +3082,10 @@ public final class ClientEventHandler {
    }
 
    @SubscribeEvent
+   public static void __sub_setPlayerInvisible_11(@NotNull Pre event) {
+      INSTANCE.setPlayerInvisible(event);
+   }
+
    public final void setPlayerInvisible(@NotNull Pre event) {
       Intrinsics.checkNotNullParameter(event, "event");
       Player otherPlayer = event.getEntity();
@@ -3060,6 +3104,10 @@ public final class ClientEventHandler {
    }
 
    @SubscribeEvent
+   public static void __sub_handleRenderCrossHair_12(@NotNull net.minecraftforge.client.event.RenderGuiOverlayEvent.Pre event) {
+      INSTANCE.handleRenderCrossHair(event);
+   }
+
    public final void handleRenderCrossHair(@NotNull net.minecraftforge.client.event.RenderGuiOverlayEvent.Pre event) {
       Intrinsics.checkNotNullParameter(event, "event");
       if (Intrinsics.areEqual(event.getOverlay(), VanillaGuiOverlay.CROSSHAIR.type())) {
@@ -3090,6 +3138,10 @@ public final class ClientEventHandler {
    }
 
    @SubscribeEvent
+   public static void __sub_handleAvoidRenderingHotbar_13(@NotNull net.minecraftforge.client.event.RenderGuiOverlayEvent.Pre event) {
+      INSTANCE.handleAvoidRenderingHotbar(event);
+   }
+
    public final void handleAvoidRenderingHotbar(@NotNull net.minecraftforge.client.event.RenderGuiOverlayEvent.Pre event) {
       Intrinsics.checkNotNullParameter(event, "event");
       if (Intrinsics.areEqual(event.getOverlay(), VanillaGuiOverlay.HOTBAR.type())) {
@@ -3263,6 +3315,10 @@ public final class ClientEventHandler {
    }
 
    @SubscribeEvent
+   public static void __sub_onRenderNameTag_14(@NotNull RenderNameTagEvent event) {
+      INSTANCE.onRenderNameTag(event);
+   }
+
    public final void onRenderNameTag(@NotNull RenderNameTagEvent event) {
       Intrinsics.checkNotNullParameter(event, "event");
       Entity var4 = event.getEntity();
@@ -3284,6 +3340,10 @@ public final class ClientEventHandler {
    }
 
    @SubscribeEvent(priority = EventPriority.LOWEST)
+   public static void __sub_onPlayerLoggedIn_15(@NotNull PlayerLoggedInEvent event) {
+      INSTANCE.onPlayerLoggedIn(event);
+   }
+
    public final void onPlayerLoggedIn(@NotNull PlayerLoggedInEvent event) {
       Intrinsics.checkNotNullParameter(event, "event");
       if ((Boolean)DisplayConfig.ENABLE_VERSION_CHECK_WARNING.get()) {
@@ -3317,6 +3377,10 @@ public final class ClientEventHandler {
    }
 
    @SubscribeEvent
+   public static void __sub_onClientLoggingOut_16(@NotNull LoggingOut event) {
+      INSTANCE.onClientLoggingOut(event);
+   }
+
    public final void onClientLoggingOut(@NotNull LoggingOut event) {
       Intrinsics.checkNotNullParameter(event, "event");
       ClientPacketBudget.INSTANCE.reset();
@@ -3327,6 +3391,10 @@ public final class ClientEventHandler {
    }
 
    @SubscribeEvent
+   public static void __sub_onClientLevelUnload_17(@NotNull Unload event) {
+      INSTANCE.onClientLevelUnload(event);
+   }
+
    public final void onClientLevelUnload(@NotNull Unload event) {
       Intrinsics.checkNotNullParameter(event, "event");
       if (event.getLevel().isClientSide()) {
@@ -3337,6 +3405,10 @@ public final class ClientEventHandler {
    }
 
    @SubscribeEvent
+   public static void __sub_onFogColor_18(@NotNull ComputeFogColor event) {
+      INSTANCE.onFogColor(event);
+   }
+
    public final void onFogColor(@NotNull ComputeFogColor event) {
       Intrinsics.checkNotNullParameter(event, "event");
       if (activeThermalImaging) {

@@ -129,6 +129,10 @@ public final class SnapshotWarningScreen extends Screen {
       }
 
       @SubscribeEvent(priority = EventPriority.HIGH)
+      public static void __sub_onTitleScreenOpen_1(@NotNull Post event) {
+         Companion.onTitleScreenOpen(event);
+      }
+
       public final void onTitleScreenOpen(@NotNull Post event) {
          Intrinsics.checkNotNullParameter(event, "event");
          if (FMLEnvironment.production) {

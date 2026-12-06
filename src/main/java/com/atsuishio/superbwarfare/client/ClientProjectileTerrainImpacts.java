@@ -552,6 +552,10 @@ public final class ClientProjectileTerrainImpacts {
    }
 
    @SubscribeEvent
+   public static void __sub_joined_1(@NotNull EntityJoinLevelEvent event) {
+      INSTANCE.joined(event);
+   }
+
    public final void joined(@NotNull EntityJoinLevelEvent event) {
       Intrinsics.checkNotNullParameter(event, "event");
       Level var4 = event.getLevel();
@@ -567,6 +571,10 @@ public final class ClientProjectileTerrainImpacts {
    }
 
    @SubscribeEvent
+   public static void __sub_left_2(@NotNull EntityLeaveLevelEvent event) {
+      INSTANCE.left(event);
+   }
+
    public final void left(@NotNull EntityLeaveLevelEvent event) {
       Intrinsics.checkNotNullParameter(event, "event");
       Entity entity = event.getEntity();
@@ -689,6 +697,10 @@ public final class ClientProjectileTerrainImpacts {
    }
 
    @SubscribeEvent
+   public static void __sub_tick_3(@NotNull ClientTickEvent event) {
+      INSTANCE.tick(event);
+   }
+
    public final void tick(@NotNull ClientTickEvent event) {
       Intrinsics.checkNotNullParameter(event, "event");
       if (event.phase == Phase.END) {
@@ -709,6 +721,10 @@ public final class ClientProjectileTerrainImpacts {
    }
 
    @SubscribeEvent
+   public static void __sub_unloaded_4(@NotNull Unload event) {
+      INSTANCE.unloaded(event);
+   }
+
    public final void unloaded(@NotNull Unload event) {
       Intrinsics.checkNotNullParameter(event, "event");
       if (event.getLevel() == world) {

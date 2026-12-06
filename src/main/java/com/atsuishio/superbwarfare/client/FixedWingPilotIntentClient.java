@@ -124,6 +124,10 @@ public final class FixedWingPilotIntentClient {
    }
 
    @SubscribeEvent(priority = EventPriority.LOWEST)
+   public static void __sub_tick_1(@NotNull ClientTickEvent event) {
+      INSTANCE.tick(event);
+   }
+
    public final void tick(@NotNull ClientTickEvent event) {
       Intrinsics.checkNotNullParameter(event, "event");
       if (event.phase == Phase.END) {
@@ -161,6 +165,10 @@ public final class FixedWingPilotIntentClient {
    }
 
    @SubscribeEvent(priority = EventPriority.LOWEST)
+   public static void __sub_mount_2(@NotNull EntityMountEvent event) {
+      INSTANCE.mount(event);
+   }
+
    public final void mount(@NotNull EntityMountEvent event) {
       Intrinsics.checkNotNullParameter(event, "event");
       if (!event.isCanceled() && event.getEntityMounting() == Minecraft.getInstance().player) {

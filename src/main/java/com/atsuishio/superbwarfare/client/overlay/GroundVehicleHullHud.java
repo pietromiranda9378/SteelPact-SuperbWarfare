@@ -58,6 +58,10 @@ public final class GroundVehicleHullHud {
    }
 
    @SubscribeEvent
+   public static void __sub_reload_1(@NotNull RegisterClientReloadListenersEvent event) {
+      INSTANCE.reload(event);
+   }
+
    public final void reload(@NotNull RegisterClientReloadListenersEvent event) {
       Intrinsics.checkNotNullParameter(event, "event");
       event.registerReloadListener((net.minecraft.server.packs.resources.ResourceManagerReloadListener)(_a0 -> GroundVehicleHullHud.reload$lambda$1((ResourceManager)_a0)));

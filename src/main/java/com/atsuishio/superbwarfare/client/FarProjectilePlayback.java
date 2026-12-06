@@ -79,6 +79,10 @@ public final class FarProjectilePlayback {
    }
 
    @SubscribeEvent
+   public static void __sub_joined_1(@NotNull EntityJoinLevelEvent event) {
+      INSTANCE.joined(event);
+   }
+
    public final void joined(@NotNull EntityJoinLevelEvent event) {
       Intrinsics.checkNotNullParameter(event, "event");
       if (event.getLevel().isClientSide) {
@@ -98,6 +102,10 @@ public final class FarProjectilePlayback {
    }
 
    @SubscribeEvent
+   public static void __sub_left_2(@NotNull EntityLeaveLevelEvent event) {
+      INSTANCE.left(event);
+   }
+
    public final void left(@NotNull EntityLeaveLevelEvent event) {
       Intrinsics.checkNotNullParameter(event, "event");
       if (event.getLevel().isClientSide) {
@@ -110,6 +118,10 @@ public final class FarProjectilePlayback {
    }
 
    @SubscribeEvent
+   public static void __sub_tickStarted_3(@NotNull ClientTickEvent event) {
+      INSTANCE.tickStarted(event);
+   }
+
    public final void tickStarted(@NotNull ClientTickEvent event) {
       Intrinsics.checkNotNullParameter(event, "event");
       if (event.phase == Phase.START && !afterSpawn.isEmpty()) {

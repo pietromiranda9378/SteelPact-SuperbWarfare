@@ -216,6 +216,10 @@ public final class AircraftMobileRadar {
    }
 
    @SubscribeEvent
+   public static void __sub_joined_1(@NotNull EntityJoinLevelEvent event) {
+      INSTANCE.joined(event);
+   }
+
    public final void joined(@NotNull EntityJoinLevelEvent event) {
       Intrinsics.checkNotNullParameter(event, "event");
       Entity var10000 = event.getEntity();
@@ -249,6 +253,10 @@ public final class AircraftMobileRadar {
    }
 
    @SubscribeEvent
+   public static void __sub_left_2(@NotNull EntityLeaveLevelEvent event) {
+      INSTANCE.left(event);
+   }
+
    public final void left(@NotNull EntityLeaveLevelEvent event) {
       Intrinsics.checkNotNullParameter(event, "event");
       Entity var2 = event.getEntity();
@@ -285,6 +293,10 @@ public final class AircraftMobileRadar {
    }
 
    @SubscribeEvent
+   public static void __sub_tick_3(@NotNull LevelTickEvent event) {
+      INSTANCE.tick(event);
+   }
+
    public final void tick(@NotNull LevelTickEvent event) {
       Intrinsics.checkNotNullParameter(event, "event");
       if (event.phase == Phase.END && !event.level.isClientSide) {
@@ -337,6 +349,10 @@ public final class AircraftMobileRadar {
    }
 
    @SubscribeEvent
+   public static void __sub_stopped_4(@NotNull ServerStoppedEvent event) {
+      INSTANCE.stopped(event);
+   }
+
    public final void stopped(@NotNull ServerStoppedEvent event) {
       Intrinsics.checkNotNullParameter(event, "event");
       states.clear();

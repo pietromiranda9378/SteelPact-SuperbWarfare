@@ -42,6 +42,10 @@ public final class ContainerBlockPreview {
    }
 
    @SubscribeEvent
+   public static void __sub_render_1(@NotNull RenderLevelStageEvent event) {
+      INSTANCE.render(event);
+   }
+
    public final void render(@NotNull RenderLevelStageEvent event) {
       Intrinsics.checkNotNullParameter(event, "event");
       if (Intrinsics.areEqual(event.getStage(), Stage.AFTER_TRANSLUCENT_BLOCKS)) {

@@ -227,6 +227,10 @@ public final class FixedWingPilotIntentTransport {
    }
 
    @SubscribeEvent
+   public static void __sub_tick_1(@NotNull ServerTickEvent event) {
+      INSTANCE.tick(event);
+   }
+
    public final void tick(@NotNull ServerTickEvent event) {
       Intrinsics.checkNotNullParameter(event, "event");
       MinecraftServer var10000 = ServerLifecycleHooks.getCurrentServer();
@@ -529,6 +533,10 @@ public final class FixedWingPilotIntentTransport {
    }
 
    @SubscribeEvent
+   public static void __sub_logout_2(@NotNull PlayerLoggedOutEvent event) {
+      INSTANCE.logout(event);
+   }
+
    public final void logout(@NotNull PlayerLoggedOutEvent event) {
       Intrinsics.checkNotNullParameter(event, "event");
       Player var3 = event.getEntity();
@@ -545,6 +553,10 @@ public final class FixedWingPilotIntentTransport {
    }
 
    @SubscribeEvent(priority = EventPriority.LOWEST)
+   public static void __sub_mount_3(@NotNull EntityMountEvent event) {
+      INSTANCE.mount(event);
+   }
+
    public final void mount(@NotNull EntityMountEvent event) {
       Intrinsics.checkNotNullParameter(event, "event");
       Entity var3 = event.getEntityMounting();
@@ -561,6 +573,10 @@ public final class FixedWingPilotIntentTransport {
    }
 
    @SubscribeEvent(priority = EventPriority.LOWEST)
+   public static void __sub_death_4(@NotNull LivingDeathEvent event) {
+      INSTANCE.death(event);
+   }
+
    public final void death(@NotNull LivingDeathEvent event) {
       Intrinsics.checkNotNullParameter(event, "event");
       LivingEntity var3 = event.getEntity();
@@ -577,6 +593,10 @@ public final class FixedWingPilotIntentTransport {
    }
 
    @SubscribeEvent
+   public static void __sub_leaveLevel_5(@NotNull EntityLeaveLevelEvent event) {
+      INSTANCE.leaveLevel(event);
+   }
+
    public final void leaveLevel(@NotNull EntityLeaveLevelEvent event) {
       Intrinsics.checkNotNullParameter(event, "event");
       if (!event.getLevel().isClientSide) {
@@ -602,6 +622,10 @@ public final class FixedWingPilotIntentTransport {
    }
 
    @SubscribeEvent
+   public static void __sub_stopping_6(@NotNull ServerStoppingEvent event) {
+      INSTANCE.stopping(event);
+   }
+
    public final void stopping(@NotNull ServerStoppingEvent event) {
       Intrinsics.checkNotNullParameter(event, "event");
       Collection var10000 = sessions.values();
@@ -617,6 +641,10 @@ public final class FixedWingPilotIntentTransport {
    }
 
    @SubscribeEvent
+   public static void __sub_stopped_7(@NotNull ServerStoppedEvent event) {
+      INSTANCE.stopped(event);
+   }
+
    public final void stopped(@NotNull ServerStoppedEvent event) {
       Intrinsics.checkNotNullParameter(event, "event");
       Collection var10000 = sessions.values();

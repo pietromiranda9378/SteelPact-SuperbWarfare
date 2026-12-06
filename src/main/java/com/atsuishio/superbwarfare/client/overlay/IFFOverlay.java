@@ -169,6 +169,10 @@ public final class IFFOverlay extends CommonOverlay {
    }
 
    @SubscribeEvent
+   public static void __sub_onIFFClientTick_1(@NotNull ClientTickEvent event) {
+      INSTANCE.onIFFClientTick(event);
+   }
+
    public final void onIFFClientTick(@NotNull ClientTickEvent event) {
       Intrinsics.checkNotNullParameter(event, "event");
       if (event.phase != Phase.START) {

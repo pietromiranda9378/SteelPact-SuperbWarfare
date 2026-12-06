@@ -120,6 +120,10 @@ public final class FixedWingLandingGearInput {
    }
 
    @SubscribeEvent
+   public static void __sub_key_1(@NotNull net.minecraftforge.client.event.InputEvent.Key event) {
+      INSTANCE.key(event);
+   }
+
    public final void key(@NotNull net.minecraftforge.client.event.InputEvent.Key event) {
       Intrinsics.checkNotNullParameter(event, "event");
       Key var10001 = InputConstants.getKey(event.getKey(), event.getScanCode());
@@ -128,6 +132,10 @@ public final class FixedWingLandingGearInput {
    }
 
    @SubscribeEvent(priority = EventPriority.HIGH, receiveCanceled = true)
+   public static void __sub_mouse_2(@NotNull Pre event) {
+      INSTANCE.mouse(event);
+   }
+
    public final void mouse(@NotNull Pre event) {
       Intrinsics.checkNotNullParameter(event, "event");
       Key var10001 = Type.MOUSE.getOrCreate(event.getButton());
@@ -136,6 +144,10 @@ public final class FixedWingLandingGearInput {
    }
 
    @SubscribeEvent
+   public static void __sub_tick_3(@NotNull ClientTickEvent event) {
+      INSTANCE.tick(event);
+   }
+
    public final void tick(@NotNull ClientTickEvent event) {
       Intrinsics.checkNotNullParameter(event, "event");
       if (event.phase == Phase.END && !Intrinsics.areEqual(context, this.current())) {
@@ -144,6 +156,10 @@ public final class FixedWingLandingGearInput {
    }
 
    @SubscribeEvent
+   public static void __sub_screen_4(@NotNull Opening event) {
+      INSTANCE.screen(event);
+   }
+
    public final void screen(@NotNull Opening event) {
       Intrinsics.checkNotNullParameter(event, "event");
       if (event.getNewScreen() != null) {
