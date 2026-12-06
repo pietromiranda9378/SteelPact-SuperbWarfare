@@ -123,6 +123,7 @@ public final class Mod {
       }
 
       MinecraftForge.EVENT_BUS.register(this);
+      com.atsuishio.superbwarfare.init.JavaEventSubscriberRegistry.registerAll(bus);
       CustomData.INSTANCE.load();
    }
 
