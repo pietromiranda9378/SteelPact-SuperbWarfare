@@ -21,7 +21,7 @@ public final class ModParticleTypes {
    @NotNull
    public static final ModParticleTypes INSTANCE = new ModParticleTypes();
    @NotNull
-   private static final DeferredRegister<ParticleType<?>> REGISTRY;
+   private static final DeferredRegister<ParticleType<?>> REGISTRY = DeferredRegister.create(ForgeRegistries.PARTICLE_TYPES, "superbwarfare");
    @JvmField
    @NotNull
    public static final RegistryObject<SimpleParticleType> FIRE_STAR = registerSimpleParticle$default(INSTANCE, "fire_star", false, 2, null);
@@ -122,9 +122,6 @@ public final class ModParticleTypes {
    }
 
    static {
-      DeferredRegister var10000 = DeferredRegister.create(ForgeRegistries.PARTICLE_TYPES, "superbwarfare");
-      Intrinsics.checkNotNullExpressionValue(var10000, "create(...)");
-      REGISTRY = var10000;
       RegistryObject var0 = REGISTRY.register("bullet_decal", ModParticleTypes::BULLET_DECAL$lambda$0);
       Intrinsics.checkNotNullExpressionValue(var0, "register(...)");
       BULLET_DECAL = var0;

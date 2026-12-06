@@ -17,7 +17,7 @@ public final class ModMobEffects {
    @NotNull
    public static final ModMobEffects INSTANCE = new ModMobEffects();
    @NotNull
-   private static final DeferredRegister<MobEffect> REGISTRY;
+   private static final DeferredRegister<MobEffect> REGISTRY = DeferredRegister.create(ForgeRegistries.MOB_EFFECTS, "superbwarfare");
    @JvmField
    @NotNull
    public static final RegistryObject<MobEffect> SHOCK = INSTANCE.register("shock", ShockMobEffect.INSTANCE);
@@ -56,9 +56,4 @@ public final class ModMobEffects {
       return $effect;
    }
 
-   static {
-      DeferredRegister var10000 = DeferredRegister.create(ForgeRegistries.MOB_EFFECTS, "superbwarfare");
-      Intrinsics.checkNotNullExpressionValue(var10000, "create(...)");
-      REGISTRY = var10000;
-   }
 }

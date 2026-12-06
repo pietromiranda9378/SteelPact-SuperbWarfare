@@ -68,10 +68,10 @@ public final class ModPerks {
    public static final ResourceLocation LOCATION = Mod.Companion.loc("perk");
    @JvmField
    @NotNull
-   public static final ResourceKey<Registry<Perk>> PERK_KEY;
+   public static final ResourceKey<Registry<Perk>> PERK_KEY = ResourceKey.createRegistryKey(LOCATION);
    @JvmField
    @NotNull
-   public static final DeferredRegister<Perk> AMMO_PERKS;
+   public static final DeferredRegister<Perk> AMMO_PERKS = DeferredRegister.create(LOCATION, "superbwarfare");
    @JvmField
    @NotNull
    public static final RegistryObject<Perk> AP_BULLET = INSTANCE.registerAmmoPerk("ap_bullet", ModPerks::AP_BULLET$lambda$1);
@@ -120,7 +120,7 @@ public final class ModPerks {
    );
    @JvmField
    @NotNull
-   public static final DeferredRegister<Perk> FUNC_PERKS;
+   public static final DeferredRegister<Perk> FUNC_PERKS = DeferredRegister.create(LOCATION, "superbwarfare");
    @JvmField
    @NotNull
    public static final RegistryObject<Perk> HEAL_CLIP = INSTANCE.registerFuncPerk("heal_clip", ModPerks::HEAL_CLIP$lambda$17);
@@ -158,7 +158,7 @@ public final class ModPerks {
    public static final RegistryObject<Perk> CAST_NO_SHADOWS = INSTANCE.registerFuncPerk("cast_no_shadows", ModPerks::CAST_NO_SHADOWS$lambda$27);
    @JvmField
    @NotNull
-   public static final DeferredRegister<Perk> DAMAGE_PERKS;
+   public static final DeferredRegister<Perk> DAMAGE_PERKS = DeferredRegister.create(LOCATION, "superbwarfare");
    @JvmField
    @NotNull
    public static final RegistryObject<Perk> KILL_CLIP = INSTANCE.registerDamagePerk("kill_clip", ModPerks::KILL_CLIP$lambda$29);
@@ -425,18 +425,4 @@ public final class ModPerks {
       return BattleOfWits.INSTANCE;
    }
 
-   static {
-      ResourceKey var10000 = ResourceKey.createRegistryKey(LOCATION);
-      Intrinsics.checkNotNullExpressionValue(var10000, "createRegistryKey(...)");
-      PERK_KEY = var10000;
-      DeferredRegister var0 = DeferredRegister.create(LOCATION, "superbwarfare");
-      Intrinsics.checkNotNullExpressionValue(var0, "create(...)");
-      AMMO_PERKS = var0;
-      DeferredRegister var1 = DeferredRegister.create(LOCATION, "superbwarfare");
-      Intrinsics.checkNotNullExpressionValue(var1, "create(...)");
-      FUNC_PERKS = var1;
-      DeferredRegister var2 = DeferredRegister.create(LOCATION, "superbwarfare");
-      Intrinsics.checkNotNullExpressionValue(var2, "create(...)");
-      DAMAGE_PERKS = var2;
-   }
 }
