@@ -171,9 +171,9 @@ public final class RoundManager {
                int $i$a$_getOrPut_RoundManager$add$rounds$1 = 0;
                Object answer$iv = new RoundManager.Rounds(level);
                $this$getOrPut$iv.put(level, answer$iv);
-               var10000 = (RoundManager)answer$iv;
+               var10000 = answer$iv;
             } else {
-               var10000 = (RoundManager)value$iv;
+               var10000 = value$iv;
             }
 
             RoundManager.Rounds rounds = (RoundManager.Rounds)var10000;

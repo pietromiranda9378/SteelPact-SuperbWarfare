@@ -69,9 +69,9 @@ public final class VehicleAimPresentationController {
                            int $i$a$_getOrPut_VehicleAimPresentationController$tick$channelStates$1 = 0;
                            Object answer$iv = new EnumMap<>(VehicleAimChannel.class);
                            $this$getOrPut$iv.put(vehicle, answer$iv);
-                           var10000 = (VehicleAimPresentationController)answer$iv;
+                           var10000 = answer$iv;
                         } else {
-                           var10000 = (VehicleAimPresentationController)value$iv;
+                           var10000 = value$iv;
                         }
 
                         EnumMap channelStates = (EnumMap)var10000;

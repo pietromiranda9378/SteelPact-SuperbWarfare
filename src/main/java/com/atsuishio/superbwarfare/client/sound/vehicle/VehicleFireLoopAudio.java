@@ -157,7 +157,7 @@ public final class VehicleFireLoopAudio {
          $this$getOrPut$iv.put(key$iv, destination$iv$iv);
          var65 = destination$iv$iv;
       } else {
-         var65 = (SoundEvent)value$iv;
+         var65 = value$iv;
       }
 
       return (Map<FireLoopChannel<ResourceLocation>, VehicleFireLoopAudio.LoopChannel>)var65;

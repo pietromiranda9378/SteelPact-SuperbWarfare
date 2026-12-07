@@ -977,9 +977,9 @@ public final class AircraftLoadoutScreen extends Screen {
 
          Object answer$iv = var18;
          $this$getOrPut$iv.put(ammo, answer$iv);
-         var22 = (LocalPlayer)answer$iv;
+         var22 = answer$iv;
       } else {
-         var22 = (LocalPlayer)value$iv;
+         var22 = value$iv;
       }
 
       return ((Number)var22).intValue();

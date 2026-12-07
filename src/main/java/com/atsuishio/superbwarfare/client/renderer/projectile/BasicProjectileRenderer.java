@@ -95,9 +95,9 @@ public class BasicProjectileRenderer<T extends Entity & BasicGeoProjectileEntity
          String[] var7 = new String[]{"."};
          Object answer$iv = Mod.Companion.loc("textures/bedrock/projectile/" + StringsKt.split(var10, var7, false, 0).get(2) + ".png");
          $this$getOrPut$iv.put(key$iv, answer$iv);
-         var9 = (Mod.Companion)answer$iv;
+         var9 = answer$iv;
       } else {
-         var9 = (Mod.Companion)value$iv;
+         var9 = value$iv;
       }
 
       Intrinsics.checkNotNullExpressionValue(var9, "getOrPut(...)");
