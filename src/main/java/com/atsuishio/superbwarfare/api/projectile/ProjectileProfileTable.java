@@ -47,9 +47,9 @@ public final class ProjectileProfileTable {
    @JvmStatic
    public static final int handleOf(@NotNull ResolvedProjectileProfile profile) {
       Intrinsics.checkNotNullParameter(profile, "profile");
-      Map var10000 = handles;
+      Object var10000 = handles;
       Intrinsics.checkNotNullExpressionValue(handles, "handles");
-      Map $this$getOrPut$iv = var10000;
+      Map $this$getOrPut$iv = (Map)var10000;
       int $i$f$getOrPut = 0;
       Object value$iv = $this$getOrPut$iv.get(profile);
       if (value$iv == null) {
@@ -74,9 +74,9 @@ public final class ProjectileProfileTable {
                snapshots.put(var12, snapshot);
                Object answer$iv = var12;
                $this$getOrPut$ivx.put(snapshot, answer$iv);
-               var10000 = (Map)answer$iv;
+               var10000 = answer$iv;
             } else {
-               var10000 = (Map)value$ivx;
+               var10000 = value$ivx;
             }
 
             Integer var17 = ((Number)var10000).intValue();
@@ -85,9 +85,9 @@ public final class ProjectileProfileTable {
 
          Object answer$iv = var20;
          $this$getOrPut$iv.put(profile, answer$iv);
-         var10000 = (Map)answer$iv;
+         var10000 = answer$iv;
       } else {
-         var10000 = (Map)value$iv;
+         var10000 = value$iv;
       }
 
       return ((Number)var10000).intValue();
