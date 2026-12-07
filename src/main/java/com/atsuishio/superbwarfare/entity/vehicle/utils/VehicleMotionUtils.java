@@ -672,9 +672,9 @@ public final class VehicleMotionUtils {
                && !(entity instanceof Minecart)
                && (!(entity instanceof TurretWreckEntity) || ((TurretWreckEntity)entity).tickCount <= 5)
                && (!(entity instanceof LivingEntity) || entity instanceof Player && ((Player)entity).isSpectator())) {
-               var10000 = (ResourceLocation)VehicleConfig.COLLISION_ENTITY_WHITELIST.get();
-               Intrinsics.checkNotNullExpressionValue(var10000, "get(...)");
-               if (!CollectionsKt.contains((Iterable)var10000, type.toString())) {
+               List whitelist = VehicleConfig.COLLISION_ENTITY_WHITELIST.get();
+               Intrinsics.checkNotNullExpressionValue(whitelist, "get(...)");
+               if (!CollectionsKt.contains((Iterable)whitelist, type.toString())) {
                   return false;
                }
             }
@@ -725,9 +725,9 @@ public final class VehicleMotionUtils {
                && !(entity instanceof Minecart)
                && (!(entity instanceof TurretWreckEntity) || ((TurretWreckEntity)entity).tickCount <= 5)
                && (!(entity instanceof LivingEntity) || entity instanceof Player && ((Player)entity).isSpectator())) {
-               var10000 = (ResourceLocation)VehicleConfig.COLLISION_ENTITY_WHITELIST.get();
-               Intrinsics.checkNotNullExpressionValue(var10000, "get(...)");
-               if (!CollectionsKt.contains((Iterable)var10000, type.toString())) {
+               List whitelist = VehicleConfig.COLLISION_ENTITY_WHITELIST.get();
+               Intrinsics.checkNotNullExpressionValue(whitelist, "get(...)");
+               if (!CollectionsKt.contains((Iterable)whitelist, type.toString())) {
                   return false;
                }
             }
@@ -770,9 +770,9 @@ public final class VehicleMotionUtils {
             && !(entity instanceof Minecart)
             && (!(entity instanceof TurretWreckEntity) || ((TurretWreckEntity)entity).tickCount <= 5)
             && (!(entity instanceof LivingEntity) || entity instanceof Player && ((Player)entity).isSpectator())) {
-            var10000 = (ResourceLocation)VehicleConfig.COLLISION_ENTITY_WHITELIST.get();
-            Intrinsics.checkNotNullExpressionValue(var10000, "get(...)");
-            if (!CollectionsKt.contains((Iterable)var10000, type.toString())) {
+            List whitelist = VehicleConfig.COLLISION_ENTITY_WHITELIST.get();
+            Intrinsics.checkNotNullExpressionValue(whitelist, "get(...)");
+            if (!CollectionsKt.contains((Iterable)whitelist, type.toString())) {
                return false;
             }
          }
