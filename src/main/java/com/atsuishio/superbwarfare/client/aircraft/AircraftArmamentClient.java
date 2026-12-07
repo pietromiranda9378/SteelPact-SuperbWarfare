@@ -1760,7 +1760,7 @@ public final class AircraftArmamentClient {
    @Nullable
    public static final Double podMagnification(@NotNull VehicleEntity vehicle) {
       Intrinsics.checkNotNullParameter(vehicle, "vehicle");
-      return AircraftTvClient.activeFor(vehicle) ? AircraftTvClient.magnification() : (isPodActive(vehicle) ? podZoom : sightMagnification(vehicle));
+      return AircraftTvClient.activeFor(vehicle) ? AircraftTvClient.magnification() : (isPodActive(vehicle) ? Double.valueOf(podZoom) : sightMagnification(vehicle));
    }
 
    @JvmStatic
