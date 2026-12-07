@@ -1216,7 +1216,7 @@ public final class VehicleCrosshairOverlay extends CommonOverlay {
 
                         Double zeroRange;
                         label461: {
-                           zeroRange = ((Number)var107).doubleValue();
+                           zeroRange = var107 != null ? ((Number)var107).doubleValue() : null;
                            if (zero != null) {
                               int $i$a$_takeIf_VehicleCrosshairOverlay$resolveBarrelAim$zeroElevation$1 = 0;
                               VehicleGeometricZeroDistanceClient.ActiveFcsView impact = zero.getStatus() == VehicleGeometricZeroWireStatus.SOLUTION
@@ -1232,7 +1232,7 @@ public final class VehicleCrosshairOverlay extends CommonOverlay {
                         }
 
                         Double zeroElevation;
-                        zeroElevation = ((Number)var108).doubleValue();
+                        zeroElevation = var108 != null ? ((Number)var108).doubleValue() : null;
                         label454:
                         if (sight != null && zeroRange != null) {
                            NominalShotCaptureResult capture = VehicleShotPredictionService.captureClientNominalSnapshotIfFiredNow(

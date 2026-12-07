@@ -1238,7 +1238,7 @@ public final class FlightDisplayState {
                         }
 
                         Double rotorRpm;
-                        rotorRpm = ((Number)var298).doubleValue();
+                        rotorRpm = var298 != null ? ((Number)var298).doubleValue() : null;
                         label709:
                         if (rotor != null) {
                            double surfaces = rotor.getCollective();
@@ -1260,7 +1260,7 @@ public final class FlightDisplayState {
                         Level level;
                         int ground;
                         label688: {
-                           torque = ((Number)var299).doubleValue();
+                           torque = var299 != null ? ((Number)var299).doubleValue() : null;
                            surfaces = snapshot != null ? snapshot.getControlSurfaces() : null;
                            level = vehicle.level();
                            ground = level.getHeight(Types.MOTION_BLOCKING, Mth.floor(vehicle.getX()), Mth.floor(vehicle.getZ()));
@@ -1282,7 +1282,7 @@ public final class FlightDisplayState {
 
                         Double fuel;
                         label925: {
-                           fuel = ((Number)var300).doubleValue();
+                           fuel = var300 != null ? ((Number)var300).doubleValue() : null;
                            if (!vehicle.hasFixedWingLandingGear()) {
                               JsonElement gear = vehicle.computed().getEngineInfo().get("HasGear");
                               boolean var301;
