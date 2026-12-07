@@ -4,7 +4,7 @@
  "Title": "LAV-25: M36 day sight, ballistic reticle",
  "Scale": {"Units": "nato_mil", "RatedMagnification": 7.0},
  "Stroke": 0.231,
- "Day": {"Ink": "#FF101010", "Halo": "#70FFFFFF"},
+ "Day": {"Ink": "#FF39FF5A", "Halo": "#80002408"},
  "Thermal": {"Ink": "#FFF4F4F4", "Halo": "#B0000000"},
  "Marks": [
   {"Line": [-3.0, 0.0, 3.0, 0.0], "Anchor": "Bore"},

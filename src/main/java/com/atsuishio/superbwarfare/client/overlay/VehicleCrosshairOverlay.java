@@ -110,6 +110,8 @@ public final class VehicleCrosshairOverlay extends CommonOverlay {
    private static final ResourceOnceLogger LOGGER = new ResourceOnceLogger();
    @NotNull
    private static final Map<String, ResourceLocation> CROSSHAIR_MAP;
+   @NotNull
+   private static final ResourceLocation TANK_GUNNER_VIGNETTE = Mod.Companion.loc("textures/overlay/vehicle/tank_gunner_vignette.png");
    private static float scopeScale = 1.0F;
    private static final float THIRD_CROSS_CORE_GUI_PX = 0.56F;
    private static final float THIRD_CROSS_GAP_GUI_PX = 4.0F;
@@ -262,6 +264,9 @@ public final class VehicleCrosshairOverlay extends CommonOverlay {
 
                boolean hasBaseCrosshair = showCrosshairA && (familyStation || !Intrinsics.areEqual(crosshairPath, "@Empty"));
                if (!hasBaseCrosshair) {
+                  float vx = barrelReticle != null ? (float)barrelReticle.getReticleX() : $this$render.getScreenWidth() / 2.0F;
+                  float vy = barrelReticle != null ? (float)barrelReticle.getReticleY() : $this$render.getScreenHeight() / 2.0F;
+                  this.renderTankGunnerVignette($this$render, (VehicleEntity)entity, index, vx, vy);
                   this.renderCcipIndicator($this$render, (VehicleEntity)entity);
                   if (hasAimStateMarker) {
                      renderAimStateMarker$default(this, $this$render, (VehicleEntity)entity, index, barrelReticle, false, 8, null);
@@ -376,6 +381,7 @@ public final class VehicleCrosshairOverlay extends CommonOverlay {
                            float y = reticleOnBarrel && barrelReticle != null
                               ? (float)barrelReticle.getReticleY()
                               : (groundCameraCommandAtCenter ? $this$render.getScreenHeight() / 2.0F : (float)p.y);
+                           this.renderTankGunnerVignette($this$render, (VehicleEntity)entity, index, x, y);
                            boolean commandPointVisible = groundCameraCommandAtCenter || VectorToolKt.canSee(pos);
                            if (barrelEdgeAngle == null || !familyStation && Intrinsics.areEqual(crosshairPath, "@NoCross")) {
                               if (sightReticle instanceof VehicleReticles.Choice.Family && commandPointVisible) {
@@ -926,6 +932,44 @@ public final class VehicleCrosshairOverlay extends CommonOverlay {
       }
 
       var0.renderAimStateMarker(var1, var2, var3, var4, var5);
+   }
+
+   private final void renderTankGunnerVignette(RenderContext context, VehicleEntity vehicle, int seatIndex, float reticleX, float reticleY) {
+      CameraType camType = Minecraft.getInstance().options.getCameraType();
+      if (camType != CameraType.FIRST_PERSON && !ClientEventHandler.zoomVehicle) {
+         return;
+      }
+      if (vehicle.getGunData(seatIndex) == null) {
+         return;
+      }
+      VehicleType vt = vehicle.getVehicleType();
+      if (vt == VehicleType.AIRPLANE || vt == VehicleType.HELICOPTER || vt == VehicleType.DRONE) {
+         return;
+      }
+      var seat = vehicle.getSeat(seatIndex);
+      if (seat == null || seat.getExposedToFire()) {
+         return;
+      }
+      boolean enclosed = seat.isEnclosed() != null ? Boolean.TRUE.equals(seat.isEnclosed()) : seat.getHidePassenger();
+      if (!enclosed) {
+         return;
+      }
+
+      int sw = context.getScreenWidth();
+      int sh = context.getScreenHeight();
+      float padX = sw * 0.15F;
+      float padY = sh * 0.15F;
+      float dx = Mth.clamp(reticleX - sw / 2.0F, -padX, padX);
+      float dy = Mth.clamp(reticleY - sh / 2.0F, -padY, padY);
+      int drawX = (int)java.lang.Math.floor(-padX + dx);
+      int drawY = (int)java.lang.Math.floor(-padY + dy);
+      int drawW = (int)java.lang.Math.ceil(sw + padX * 2.0F);
+      int drawH = (int)java.lang.Math.ceil(sh + padY * 2.0F);
+
+      RenderSystem.enableBlend();
+      RenderSystem.defaultBlendFunc();
+      RenderSystem.setShaderColor(1.0F, 1.0F, 1.0F, 1.0F);
+      context.getGuiGraphics().blit(TANK_GUNNER_VIGNETTE, drawX, drawY, drawW, drawH, 0.0F, 0.0F, 1024, 571, 1024, 571);
    }
 
    private final void renderHelicopterBarrelCross(RenderContext $this$renderHelicopterBarrelCross, VehicleEntity entity, int seatIndex) {
