@@ -60,9 +60,9 @@ public final class AircraftStoreWeapons {
          $this$withReleaseRate_u24lambda_u241_u24lambda_u240.setMagazine(Math.max(1, capacity));
          $this$withReleaseRate_u24lambda_u241_u24lambda_u240.setEmptyReloadTime(0);
          $this$withReleaseRate_u24lambda_u241_u24lambda_u240.setNormalReloadTime(0);
-         $this$withReleaseRate_u24lambda_u241 = (AircraftStoreWeapons)((Object)((DefaultGunData)var7));
+         $this$withReleaseRate_u24lambda_u241 = (DefaultGunData)var7;
       } catch (Throwable var10) {
-         $this$withReleaseRate_u24lambda_u241 = (AircraftStoreWeapons)((Object)(ResultKt.createFailure(var10)));
+         $this$withReleaseRate_u24lambda_u241 = ResultKt.createFailure(var10);
       }
 
       Object var10000;
