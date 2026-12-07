@@ -353,13 +353,13 @@ public final class VehicleHullRaster {
 
                         Vector3d itx = (Vector3d)var112.next();
                         int $i$a$_maxOf_VehicleHullRaster$create$maxX$1 = 0;
-                        double span = itx.x;
+                        double maxXVal = itx.x;
 
                         while (var112.hasNext()) {
                            Vector3d itxx = (Vector3d)var112.next();
                            int $i$a$_maxOf_VehicleHullRaster$create$maxX$1x = 0;
                            double var148 = itxx.x;
-                           span = Math.max(span, var148);
+                           maxXVal = Math.max(maxXVal, var148);
                         }
 
                         Iterator var122 = points.iterator();
@@ -394,13 +394,13 @@ public final class VehicleHullRaster {
                            var150 = Math.max(var150, var171);
                         }
 
-                        span = Math.max(span - var116, var150 - var138);
+                        double span = Math.max(maxXVal - var116, var150 - var138);
                         if (span < 1.0E-6) {
                            return null;
                         }
 
                         double scale = (size - 4) / span;
-                        double cx = (var116 + span) / 2;
+                        double cx = (var116 + maxXVal) / 2;
                         double cz = (var138 + var150) / 2;
                         byte[] mask = new byte[size * size];
                         Iterator var201 = polygons.iterator();
