@@ -273,8 +273,8 @@ public final class IncomingMissileOverlay extends CommonOverlay {
          }
 
          int width = var35 + 6;
-         int x1 = $this$aircraft.getW() - 8;
-         int x0 = x1 - width;
+         int x0 = 8;
+         int x1 = x0 + width;
          boolean flash = AircraftCountermeasureHud.INSTANCE.flashOn(now);
          Iterator var40 = rows.iterator();
          int var43 = 0;

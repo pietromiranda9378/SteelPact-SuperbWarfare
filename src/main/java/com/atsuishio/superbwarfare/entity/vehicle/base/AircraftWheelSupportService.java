@@ -388,9 +388,8 @@ public final class AircraftWheelSupportService {
          for (Object element$iv$iv$iv : $this$associateByTo$iv$iv$iv) {
             Entry var95 = (Entry)element$iv$iv$iv;
             int $i$a$_associateByTo_MapsKt__MapsKt$mapValuesTo$1$iv$iv = 0;
-            var10001 = (List)var95.getKey();
             Entry var28 = (Entry)element$iv$iv$iv;
-            Object var46 = var10001;
+            Object var46 = var95.getKey();
             int $i$a$_mapValues_AircraftWheelSupportService$afterMove$emitted$1 = 0;
             List rows = (List)var28.getValue();
             Iterable $this$map$iv = rows;
