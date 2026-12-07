@@ -4,7 +4,7 @@
  "Title": "ZSU-23-4: ZSU-23-4 optical sighting device (back-up to the RPK-2 radar)",
  "Scale": {"Units": "ussr_thousandth", "RatedMagnification": 3.5},
  "Stroke": 0.4365,
- "Day": {"Ink": "#FF101010", "Halo": "#70FFFFFF"},
+ "Day": {"Ink": "#FF101010", "Halo": "#00000000"},
  "Thermal": {"Ink": "#FFF4F4F4", "Halo": "#B0000000"},
  "Marks": [
   {"Circle": [0.0, 0.0, 48.6787]},

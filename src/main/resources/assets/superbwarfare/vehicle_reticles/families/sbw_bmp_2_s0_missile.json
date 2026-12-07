@@ -4,7 +4,7 @@
  "Title": "BMP-2: 9Sh119M1 launcher sight of the 9P135M (Konkurs / Fagot) (9M113)",
  "Scale": {"Units": "ussr_thousandth", "RatedMagnification": 10.0},
  "Stroke": 0.1514,
- "Day": {"Ink": "#FF101010", "Halo": "#70FFFFFF"},
+ "Day": {"Ink": "#FF101010", "Halo": "#00000000"},
  "Thermal": {"Ink": "#FFF4F4F4", "Halo": "#B0000000"},
  "Marks": [
   {"Line": [-32.2917, 0.0, -4.7667, 0.0]},

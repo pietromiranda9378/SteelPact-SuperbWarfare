@@ -4,7 +4,7 @@
  "Title": "Dongfeng Mengshi CSK131: QJC-88 (W85) anti-aircraft ring sight",
  "Scale": {"Units": "ussr_thousandth", "RatedMagnification": 2.0},
  "Stroke": 0.8921,
- "Day": {"Ink": "#FF101010", "Halo": "#70FFFFFF"},
+ "Day": {"Ink": "#FF39FF5A", "Halo": "#80002408"},
  "Thermal": {"Ink": "#FFF4F4F4", "Halo": "#B0000000"},
  "Marks": [
   {"Circle": [0.0, 0.0, 61.2473], "Weight": 1.3, "Anchor": "Bore"},

@@ -4,7 +4,7 @@
  "Title": "T-55A: TSh2B-32P articulated telescopic sight",
  "Scale": {"Units": "ussr_thousandth", "RatedMagnification": 7.0},
  "Stroke": 0.2166,
- "Day": {"Ink": "#FF101010", "Halo": "#70FFFFFF"},
+ "Day": {"Ink": "#FF101010", "Halo": "#00000000"},
  "Thermal": {"Ink": "#FFF4F4F4", "Halo": "#B0000000"},
  "Marks": [],
  "DayMarks": [

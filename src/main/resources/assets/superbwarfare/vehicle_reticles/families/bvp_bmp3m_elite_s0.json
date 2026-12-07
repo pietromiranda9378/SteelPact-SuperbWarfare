@@ -4,7 +4,7 @@
  "Title": "BMP-3M: 1K13-2 sight and guidance device (1D16-3 laser rangefinder, 1V539 computer)",
  "Scale": {"Units": "ussr_thousandth", "RatedMagnification": 8.0},
  "Stroke": 0.1894,
- "Day": {"Ink": "#FF101010", "Halo": "#70FFFFFF"},
+ "Day": {"Ink": "#FFFF2A20", "Halo": "#80000000"},
  "Thermal": {"Ink": "#FFF4F4F4", "Halo": "#B0000000"},
  "Marks": [
   {"Line": [-24.0, 0.0, -2.0, 0.0]},

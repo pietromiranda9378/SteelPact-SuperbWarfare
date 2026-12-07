@@ -4,7 +4,7 @@
  "Title": "GAZ-233014 Tigr: Kord 6P50 open sights on a pintle",
  "Scale": {"Units": "ussr_thousandth", "RatedMagnification": 2.0},
  "Stroke": 0.8921,
- "Day": {"Ink": "#FF101010", "Halo": "#70FFFFFF"},
+ "Day": {"Ink": "#FF101010", "Halo": "#00000000"},
  "Thermal": {"Ink": "#FFF4F4F4", "Halo": "#B0000000"},
  "Marks": [
   {"Path": [-20.0725, 0.0, -3.6242, 0.0, -3.6242, 5.5757, 3.6242, 5.5757, 3.6242, 0.0, 20.0725, 0.0], "Weight": 2.0, "Anchor": "Bore"},

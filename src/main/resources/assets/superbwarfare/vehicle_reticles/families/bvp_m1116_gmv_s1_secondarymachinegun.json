@@ -4,7 +4,7 @@
  "Title": "M1116 GMV: FN MAG (L7 / L37 / M240 / ksp 58) open sights: folding leaf rear sight, front blade (7.62mm M240B MG)",
  "Scale": {"Units": "nato_mil", "RatedMagnification": 2.0},
  "Stroke": 0.9516,
- "Day": {"Ink": "#FF101010", "Halo": "#70FFFFFF"},
+ "Day": {"Ink": "#FF101010", "Halo": "#00000000"},
  "Thermal": {"Ink": "#FFF4F4F4", "Halo": "#B0000000"},
  "Marks": [
   {"Circle": [0.0, 0.0, 22.6002], "Weight": 2.2, "Anchor": "Bore"},

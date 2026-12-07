@@ -4,7 +4,7 @@
  "Title": "BL 5.5-inch Medium Gun: Dial Sight No. 7 (later No. 9) on the Probert-pattern calibrating sight",
  "Scale": {"Units": "nato_mil", "RatedMagnification": 4.0},
  "Stroke": 0.4065,
- "Day": {"Ink": "#FF101010", "Halo": "#70FFFFFF"},
+ "Day": {"Ink": "#FF101010", "Halo": "#00000000"},
  "Thermal": {"Ink": "#FFF4F4F4", "Halo": "#B0000000"},
  "Marks": [
   {"Line": [0.0, -141.0986, 0.0, -3.0]},

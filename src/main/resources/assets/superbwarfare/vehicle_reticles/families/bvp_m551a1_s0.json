@@ -4,7 +4,7 @@
  "Title": "M551A1 Sheridan: M127 gunner's telescope, CONV reticle",
  "Scale": {"Units": "nato_mil", "RatedMagnification": 8.0},
  "Stroke": 0.202,
- "Day": {"Ink": "#FF101010", "Halo": "#70FFFFFF"},
+ "Day": {"Ink": "#FF101010", "Halo": "#00000000"},
  "Thermal": {"Ink": "#FFF4F4F4", "Halo": "#B0000000"},
  "Marks": [
   {"Path": [-1.5, -1.5, 1.5, -1.5, 1.5, 1.5, -1.5, 1.5, -1.5, -1.5], "Anchor": "Bore"},

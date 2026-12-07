@@ -4,7 +4,7 @@
  "Title": "Merkava Mk.1: Merkava Mk 1 gunner's sight (Matador fire control, laser rangefinder)",
  "Scale": {"Units": "nato_mil", "RatedMagnification": 8.0},
  "Stroke": 0.202,
- "Day": {"Ink": "#FF101010", "Halo": "#70FFFFFF"},
+ "Day": {"Ink": "#FF101010", "Halo": "#00000000"},
  "Thermal": {"Ink": "#FFF4F4F4", "Halo": "#B0000000"},
  "Marks": [
   {"Line": [0.6, 0.0, 10.0, 0.0]},

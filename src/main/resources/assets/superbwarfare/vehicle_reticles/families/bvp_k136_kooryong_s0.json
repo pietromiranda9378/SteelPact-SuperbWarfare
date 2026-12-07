@@ -4,7 +4,7 @@
  "Title": "K136 Kooryong: K136 launcher panoramic telescope (not described in the source)",
  "Scale": {"Units": "nato_mil", "RatedMagnification": 2.0},
  "Stroke": 0.8326,
- "Day": {"Ink": "#FF101010", "Halo": "#70FFFFFF"},
+ "Day": {"Ink": "#FF101010", "Halo": "#00000000"},
  "Thermal": {"Ink": "#FFF4F4F4", "Halo": "#B0000000"},
  "Marks": [
   {"Line": [-289.0446, 0.0, -2.0, 0.0], "Anchor": "Bore"},

@@ -4,7 +4,7 @@
  "Title": "AML-90: AML-90 gunner's sight (the source records optical ring sights in front of both turret seats)",
  "Scale": {"Units": "nato_mil", "RatedMagnification": 6.0},
  "Stroke": 0.2698,
- "Day": {"Ink": "#FF101010", "Halo": "#70FFFFFF"},
+ "Day": {"Ink": "#FF101010", "Halo": "#00000000"},
  "Thermal": {"Ink": "#FFF4F4F4", "Halo": "#B0000000"},
  "Marks": [
   {"Line": [-2.6, 0.0, -0.5, 0.0], "Anchor": "Bore"},

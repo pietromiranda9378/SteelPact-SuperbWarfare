@@ -4,7 +4,7 @@
  "Title": "Marder 1A5: PERI Z11 periscopic sight",
  "Scale": {"Units": "nato_mil", "RatedMagnification": 6.0},
  "Stroke": 0.2698,
- "Day": {"Ink": "#FF101010", "Halo": "#70FFFFFF"},
+ "Day": {"Ink": "#FF101010", "Halo": "#00000000"},
  "Thermal": {"Ink": "#FFF4F4F4", "Halo": "#B0000000"},
  "Marks": [
   {"Line": [-1.0, 0.0, 1.0, 0.0]},

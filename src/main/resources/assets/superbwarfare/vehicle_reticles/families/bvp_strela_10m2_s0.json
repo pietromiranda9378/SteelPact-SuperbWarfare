@@ -4,7 +4,7 @@
  "Title": "9K35 Strela-10M2: Strela-10 launcher optical sight",
  "Scale": {"UnitsPerScreen": 1080.0},
  "Stroke": 1.4,
- "Day": {"Ink": "#FF101010", "Halo": "#70FFFFFF"},
+ "Day": {"Ink": "#FF101010", "Halo": "#00000000"},
  "Thermal": {"Ink": "#FFF4F4F4", "Halo": "#B0000000"},
  "Marks": [
   {"Circle": [0.0, 0.0, 170.0]},

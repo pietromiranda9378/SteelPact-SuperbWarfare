@@ -4,7 +4,7 @@
  "Title": "T-84 Oplot-BM: 1G46M sight-rangefinder",
  "Scale": {"Units": "ussr_thousandth", "RatedMagnification": 12.0},
  "Stroke": 0.1261,
- "Day": {"Ink": "#FF101010", "Halo": "#70FFFFFF"},
+ "Day": {"Ink": "#FF101010", "Halo": "#00000000"},
  "Thermal": {"Ink": "#FFF4F4F4", "Halo": "#B0000000"},
  "Marks": [
   {"Circle": [-13.0, 37.9495, 1.0], "Ink": "#FF46FF6A"},

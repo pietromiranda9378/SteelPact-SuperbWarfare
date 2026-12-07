@@ -4,7 +4,7 @@
  "Title": "M1114 Humvee (Mk 19): Mk 19 rear leaf sight",
  "Scale": {"Units": "nato_mil", "RatedMagnification": 2.0},
  "Stroke": 0.9516,
- "Day": {"Ink": "#FF101010", "Halo": "#70FFFFFF"},
+ "Day": {"Ink": "#FF101010", "Halo": "#00000000"},
  "Thermal": {"Ink": "#FFF4F4F4", "Halo": "#B0000000"},
  "Marks": [
   {"Path": [-4.1632, 6.5422, 0.0, 0.0, 4.1632, 6.5422], "Weight": 1.5, "Anchor": "Bore"},

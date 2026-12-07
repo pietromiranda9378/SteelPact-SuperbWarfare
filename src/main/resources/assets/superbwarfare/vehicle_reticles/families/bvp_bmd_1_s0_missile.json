@@ -4,7 +4,7 @@
  "Title": "BMD-1: 1PN22M1 combined day/night sight (9M14 Malyutka ATGM)",
  "Scale": {"Units": "ussr_thousandth", "RatedMagnification": 6.0},
  "Stroke": 0.2529,
- "Day": {"Ink": "#FF101010", "Halo": "#70FFFFFF"},
+ "Day": {"Ink": "#FF101010", "Halo": "#00000000"},
  "Thermal": {"Ink": "#FFF4F4F4", "Halo": "#B0000000"},
  "Marks": [],
  "DayMarks": [

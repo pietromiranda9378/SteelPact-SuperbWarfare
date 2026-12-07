@@ -4,7 +4,7 @@
  "Title": "Scud-B (9K72 Elbrus): 9P117 launcher laying panel (no optical gunsight exists)",
  "Scale": {"Units": "ussr_thousandth", "RatedMagnification": 2.0},
  "Stroke": 0.7806,
- "Day": {"Ink": "#FF101010", "Halo": "#70FFFFFF"},
+ "Day": {"Ink": "#FF101010", "Halo": "#00000000"},
  "Thermal": {"Ink": "#FFF4F4F4", "Halo": "#B0000000"},
  "Marks": [
   {"Line": [-8.0, 0.0, -1.5, 0.0], "Anchor": "Bore"},

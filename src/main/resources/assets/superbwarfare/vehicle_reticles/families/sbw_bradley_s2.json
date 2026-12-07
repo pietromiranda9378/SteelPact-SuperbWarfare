@@ -4,7 +4,7 @@
  "Title": "M2 Bradley: M231 firing port weapon seen through the hull periscope (no sights)",
  "Scale": {"UnitsPerScreen": 1080.0},
  "Stroke": 1.5,
- "Day": {"Ink": "#FF101010", "Halo": "#70FFFFFF"},
+ "Day": {"Ink": "#FF101010", "Halo": "#00000000"},
  "Thermal": {"Ink": "#FFF4F4F4", "Halo": "#B0000000"},
  "Marks": [
   {"Line": [-20.0, 0.0, -9.0, 0.0]},

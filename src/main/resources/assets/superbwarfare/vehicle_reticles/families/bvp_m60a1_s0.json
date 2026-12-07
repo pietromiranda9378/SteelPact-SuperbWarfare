@@ -4,7 +4,7 @@
  "Title": "M60A1: M105D telescope (day) and M32E1 passive periscope (night)",
  "Scale": {"Units": "nato_mil", "RatedMagnification": 8.0},
  "Stroke": 0.202,
- "Day": {"Ink": "#FF101010", "Halo": "#70FFFFFF"},
+ "Day": {"Ink": "#FF101010", "Halo": "#00000000"},
  "Thermal": {"Ink": "#FFF4F4F4", "Halo": "#B0000000"},
  "Marks": [],
  "DayMarks": [

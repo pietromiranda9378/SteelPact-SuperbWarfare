@@ -769,8 +769,8 @@ public final class VehicleCrosshairOverlay extends CommonOverlay {
             minecraft.getWindow().getGuiScale(),
             this.sightRangeText($this$drawSightReticle),
             this.sightZoomText($this$drawSightReticle, entity),
-            $this$drawSightReticle.getScreenWidth() / 2.0,
-            $this$drawSightReticle.getScreenHeight() / 2.0,
+            x,
+            y,
             boreRise
          );
    }

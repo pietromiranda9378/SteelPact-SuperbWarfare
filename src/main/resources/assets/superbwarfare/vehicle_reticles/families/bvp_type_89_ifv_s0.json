@@ -4,7 +4,7 @@
  "Title": "Type 89 IFV: Type 89 IFV gunner's telescopic sight",
  "Scale": {"Units": "nato_mil", "RatedMagnification": 8.0},
  "Stroke": 0.202,
- "Day": {"Ink": "#FF101010", "Halo": "#70FFFFFF"},
+ "Day": {"Ink": "#FF101010", "Halo": "#00000000"},
  "Thermal": {"Ink": "#FFF4F4F4", "Halo": "#B0000000"},
  "Marks": [
   {"Line": [-3.0, 0.0, -0.5, 0.0], "Anchor": "Bore"},

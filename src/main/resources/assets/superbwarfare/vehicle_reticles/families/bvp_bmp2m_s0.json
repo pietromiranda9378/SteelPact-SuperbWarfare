@@ -4,7 +4,7 @@
  "Title": "BMP-2M: B05Ya01 Berezhok module gunner's sight (day, thermal, rangefinder, Kornet guidance)",
  "Scale": {"Units": "ussr_thousandth", "RatedMagnification": 8.0},
  "Stroke": 0.1894,
- "Day": {"Ink": "#FFFFFFFF", "Halo": "#C0000000"},
+ "Day": {"Ink": "#FFFF2A20", "Halo": "#80000000"},
  "Thermal": {"Ink": "#FFFFFFFF", "Halo": "#C0000000"},
  "Marks": [
   {"Path": [-1.8, 2.8, 0.0, 0.0, 1.8, 2.8], "Weight": 1.5},

@@ -4,7 +4,7 @@
  "Title": "5''/54 Mk42: Mk 42 local control (One Man Control) sight",
  "Scale": {"Units": "nato_mil", "RatedMagnification": 5.0},
  "Stroke": 0.3242,
- "Day": {"Ink": "#FF101010", "Halo": "#70FFFFFF"},
+ "Day": {"Ink": "#FF101010", "Halo": "#00000000"},
  "Thermal": {"Ink": "#FFF4F4F4", "Halo": "#B0000000"},
  "Marks": [
   {"Line": [-112.5606, 0.0, -2.5, 0.0], "Anchor": "Bore"},

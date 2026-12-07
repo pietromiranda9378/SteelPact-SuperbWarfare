@@ -4,7 +4,7 @@
  "Title": "HQ-6D: HQ-6D launcher engagement display",
  "Scale": {"UnitsPerScreen": 1080.0},
  "Stroke": 1.4,
- "Day": {"Ink": "#FFFFFFFF", "Halo": "#C0000000"},
+ "Day": {"Ink": "#FF39FF5A", "Halo": "#80002408"},
  "Thermal": {"Ink": "#FFFFFFFF", "Halo": "#C0000000"},
  "Marks": [
   {"Line": [-78.0, -11.7, -11.7, -78.0]},

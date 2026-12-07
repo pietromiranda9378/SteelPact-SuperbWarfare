@@ -4,7 +4,7 @@
  "Title": "BTR-D: TNPP-220 sighting periscope of the bow PKT machine guns",
  "Scale": {"Units": "ussr_thousandth", "RatedMagnification": 2.0},
  "Stroke": 0.7806,
- "Day": {"Ink": "#FF101010", "Halo": "#70FFFFFF"},
+ "Day": {"Ink": "#FF101010", "Halo": "#00000000"},
  "Thermal": {"Ink": "#FFF4F4F4", "Halo": "#B0000000"},
  "Marks": [
   {"Path": [-2.0, 3.0, 0.0, 0.0, 2.0, 3.0], "Weight": 1.5, "Anchor": "Bore"},

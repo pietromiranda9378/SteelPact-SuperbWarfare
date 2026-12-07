@@ -4,7 +4,7 @@
  "Title": "PLZ-05 Self-Propelled Artillery: PLZ-05 direct-fire sight",
  "Scale": {"Units": "ussr_thousandth", "RatedMagnification": 5.0},
  "Stroke": 0.304,
- "Day": {"Ink": "#FFFFFFFF", "Halo": "#C0000000"},
+ "Day": {"Ink": "#FF39FF5A", "Halo": "#80002408"},
  "Thermal": {"Ink": "#FFFFFFFF", "Halo": "#C0000000"},
  "Marks": [
   {"Path": [-2.6, 4.2, 0.0, 0.0, 2.6, 4.2], "Weight": 1.5, "Anchor": "Bore"},

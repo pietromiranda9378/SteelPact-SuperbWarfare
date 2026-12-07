@@ -4,7 +4,7 @@
  "Title": "BMP-2M: PAG-17 optical sight (30 mm AG-30)",
  "Scale": {"Units": "ussr_thousandth", "RatedMagnification": 3.0},
  "Stroke": 0.5112,
- "Day": {"Ink": "#FF101010", "Halo": "#70FFFFFF"},
+ "Day": {"Ink": "#FFFF2A20", "Halo": "#80000000"},
  "Thermal": {"Ink": "#FFF4F4F4", "Halo": "#B0000000"},
  "Marks": [
   {"Line": [-44.0, 0.0, -3.0, 0.0], "Anchor": "Bore"},

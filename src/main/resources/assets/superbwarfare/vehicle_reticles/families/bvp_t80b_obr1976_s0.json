@@ -4,7 +4,7 @@
  "Title": "T-80B Obr. 1976: 1G42 sight-rangefinder of the 1A33 fire control",
  "Scale": {"Units": "ussr_thousandth", "RatedMagnification": 9.0},
  "Stroke": 0.1683,
- "Day": {"Ink": "#FF101010", "Halo": "#70FFFFFF"},
+ "Day": {"Ink": "#FF101010", "Halo": "#00000000"},
  "Thermal": {"Ink": "#FFF4F4F4", "Halo": "#B0000000"},
  "Marks": [
   {"Path": [-2.6, 4.2, 0.0, 0.0, 2.6, 4.2], "Weight": 1.6},

@@ -4,7 +4,7 @@
  "Title": "9K35 Strela-10M2: PKMB pintle machine gun open sights (tangent rear sight with a square notch, protected front post)",
  "Scale": {"Units": "ussr_thousandth", "RatedMagnification": 2.0},
  "Stroke": 0.8921,
- "Day": {"Ink": "#FF101010", "Halo": "#70FFFFFF"},
+ "Day": {"Ink": "#FF101010", "Halo": "#00000000"},
  "Thermal": {"Ink": "#FFF4F4F4", "Halo": "#B0000000"},
  "Marks": [
   {"Path": [-18.9574, 0.0, -3.3454, 0.0, -3.3454, 5.0181, 3.3454, 5.0181, 3.3454, 0.0, 18.9574, 0.0], "Weight": 2.0, "Anchor": "Bore"},

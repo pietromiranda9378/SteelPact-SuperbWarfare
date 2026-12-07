@@ -4,7 +4,7 @@
  "Title": "Strv 103C: Strv 103 combined periscope and binocular sight",
  "Scale": {"Units": "nato_mil", "RatedMagnification": 10.0},
  "Stroke": 0.1615,
- "Day": {"Ink": "#FF101010", "Halo": "#70FFFFFF"},
+ "Day": {"Ink": "#FF101010", "Halo": "#00000000"},
  "Thermal": {"Ink": "#FFF4F4F4", "Halo": "#B0000000"},
  "Marks": [
   {"Line": [-6.0, 0.0, -1.0, 0.0]},

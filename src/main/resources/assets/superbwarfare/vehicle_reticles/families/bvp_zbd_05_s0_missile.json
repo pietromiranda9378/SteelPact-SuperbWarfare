@@ -4,7 +4,7 @@
  "Title": "ZBD-05: HJ-73 launcher sight (HJ-73E)",
  "Scale": {"Units": "ussr_thousandth", "RatedMagnification": 8.0},
  "Stroke": 0.1894,
- "Day": {"Ink": "#FF101010", "Halo": "#70FFFFFF"},
+ "Day": {"Ink": "#FF39FF5A", "Halo": "#80002408"},
  "Thermal": {"Ink": "#FFF4F4F4", "Halo": "#B0000000"},
  "Marks": [
   {"Line": [-48.0, 0.0, -3.0, 0.0]},

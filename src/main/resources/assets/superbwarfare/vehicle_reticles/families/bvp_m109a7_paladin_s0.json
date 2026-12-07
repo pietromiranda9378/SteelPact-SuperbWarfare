@@ -4,7 +4,7 @@
  "Title": "M109A7 Paladin: M118A2 / M118A3 elbow telescope (direct fire)",
  "Scale": {"Units": "nato_mil", "RatedMagnification": 4.0},
  "Stroke": 0.4065,
- "Day": {"Ink": "#FF101010", "Halo": "#70FFFFFF"},
+ "Day": {"Ink": "#FF101010", "Halo": "#00000000"},
  "Thermal": {"Ink": "#FFF4F4F4", "Halo": "#B0000000"},
  "Marks": [
   {"Line": [-144.2341, 0.0, 144.2341, 0.0], "Anchor": "Bore"},

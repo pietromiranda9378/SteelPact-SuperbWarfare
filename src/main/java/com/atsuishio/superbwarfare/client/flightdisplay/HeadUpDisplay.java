@@ -12,11 +12,18 @@ import com.atsuishio.superbwarfare.resource.vehicle.VehicleResource;
 import com.mojang.blaze3d.pipeline.RenderTarget;
 import com.mojang.blaze3d.pipeline.TextureTarget;
 import com.mojang.blaze3d.platform.GlStateManager;
+import com.mojang.blaze3d.platform.GlStateManager.DestFactor;
+import com.mojang.blaze3d.platform.GlStateManager.SourceFactor;
 import com.mojang.blaze3d.systems.RenderSystem;
+import com.mojang.blaze3d.vertex.BufferBuilder;
+import com.mojang.blaze3d.vertex.BufferUploader;
+import com.mojang.blaze3d.vertex.DefaultVertexFormat;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.Tesselator;
 import com.mojang.blaze3d.vertex.VertexConsumer;
+import com.mojang.blaze3d.vertex.VertexFormat.Mode;
 import com.mojang.blaze3d.vertex.VertexSorting;
+import java.util.ArrayList;
 import java.util.Iterator;
 import java.util.LinkedHashSet;
 import java.util.List;
@@ -33,6 +40,7 @@ import kotlin.text.StringsKt;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.player.LocalPlayer;
+import net.minecraft.client.renderer.GameRenderer;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.renderer.MultiBufferSource.BufferSource;
@@ -88,6 +96,86 @@ public final class HeadUpDisplay {
    );
    @NotNull
    private static final LinkedHashSet<DefaultVehicleResource.HeadUpDisplayResource> stillRequested = new LinkedHashSet<>();
+   private static final ArrayList<PendingDraw> pendingDraws = new ArrayList<>();
+
+   private static final class PendingDraw {
+      final Matrix4f matrix;
+      final HeadUpDisplay.Combiner combiner;
+      final ResourceLocation texture;
+      final float halo;
+      final boolean lean;
+      final float[] crop;
+
+      PendingDraw(Matrix4f matrix, HeadUpDisplay.Combiner combiner, ResourceLocation texture, float halo, boolean lean, float[] crop) {
+         this.matrix = matrix;
+         this.combiner = combiner;
+         this.texture = texture;
+         this.halo = halo;
+         this.lean = lean;
+         this.crop = crop;
+      }
+   }
+
+   public final void beginStage() {
+      pendingDraws.clear();
+   }
+
+   public final void endStage() {
+      if (pendingDraws.isEmpty()) {
+         return;
+      }
+      PoseStack modelView = RenderSystem.getModelViewStack();
+      modelView.pushPose();
+      modelView.setIdentity();
+      RenderSystem.applyModelViewMatrix();
+      RenderSystem.setShader(GameRenderer::getPositionTexColorShader);
+      RenderSystem.enableBlend();
+      RenderSystem.blendFunc(SourceFactor.SRC_ALPHA, DestFactor.ONE);
+      RenderSystem.enableDepthTest();
+      RenderSystem.depthMask(false);
+      RenderSystem.disableCull();
+      BufferBuilder builder = Tesselator.getInstance().getBuilder();
+      for (int idx = 0; idx < pendingDraws.size(); idx++) {
+         PendingDraw d = pendingDraws.get(idx);
+         RenderSystem.setShaderTexture(0, d.texture);
+         builder.begin(Mode.QUADS, DefaultVertexFormat.POSITION_TEX_COLOR);
+         if (!d.lean) {
+            float h = d.halo;
+            this.emitStage(builder, d.matrix, d.combiner, 40, h, 0.0F, d.crop);
+            this.emitStage(builder, d.matrix, d.combiner, 40, -h, 0.0F, d.crop);
+            this.emitStage(builder, d.matrix, d.combiner, 40, 0.0F, h, d.crop);
+            this.emitStage(builder, d.matrix, d.combiner, 40, 0.0F, -h, d.crop);
+         }
+         this.emitStage(builder, d.matrix, d.combiner, 255, 0.0F, 0.0F, d.crop);
+         BufferUploader.drawWithShader(builder.end());
+      }
+      RenderSystem.enableCull();
+      RenderSystem.depthMask(true);
+      RenderSystem.defaultBlendFunc();
+      RenderSystem.disableBlend();
+      modelView.popPose();
+      RenderSystem.applyModelViewMatrix();
+      pendingDraws.clear();
+   }
+
+   private void emitStage(VertexConsumer consumer, Matrix4f matrix, HeadUpDisplay.Combiner c, int level, float du, float dv, float[] crop) {
+      for (int i = 0; i < 8; i++) {
+         for (int j = 0; j < 8; j++) {
+            int[][] corners = new int[][]{{i, j}, {i, j + 1}, {i + 1, j + 1}, {i + 1, j}};
+            int[][] orders = new int[][]{{0, 1, 2, 3}, {3, 2, 1, 0}};
+            for (int[] order : orders) {
+               for (int k : order) {
+                  int[] it = corners[k];
+                  Vector3f p = c.getPoints()[it[0]][it[1]];
+                  float[] uv = c.getUvs()[it[0]][it[1]];
+                  float tu = crop == null ? uv[0] : (uv[0] * 512 - crop[0]) / crop[2];
+                  float tv = crop == null ? uv[1] : 1.0F - ((1.0F - uv[1]) * 512 - crop[1]) / crop[2];
+                  consumer.vertex(matrix, p.x, p.y, p.z).uv(tu + du, tv + dv).color(level, level, level, 255).endVertex();
+               }
+            }
+         }
+      }
+   }
    @Nullable
    private static RenderTarget live;
    @Nullable
@@ -365,27 +453,9 @@ public final class HeadUpDisplay {
          }
 
          ResourceLocation texture = var28;
-         Matrix4f matrix = poseStack.last().pose();
-         VertexConsumer glow = buffers.getBuffer(RenderType.eyes(texture));
+         Matrix4f matrix = new Matrix4f(poseStack.last().pose());
          float halo = isLive ? (liveRaster != null ? liveRaster.getHaloUv() : 0.0035F) : 0.0035F;
-         if (!lean) {
-            Pair[] var25 = new Pair[]{TuplesKt.to(halo, 0.0F), TuplesKt.to(-halo, 0.0F), TuplesKt.to(0.0F, halo), TuplesKt.to(0.0F, -halo)};
-            Pair[] $this$render_u24lambda_u247 = var25;
-            int var26 = 0;
-
-            for (int var15 = var25.length; var26 < var15; var26++) {
-               Pair var16 = $this$render_u24lambda_u247[var26];
-               float dx = ((Number)var16.component1()).floatValue();
-               float dy = ((Number)var16.component2()).floatValue();
-               Intrinsics.checkNotNull(glow);
-               Intrinsics.checkNotNull(matrix);
-               this.emit(glow, matrix, c, 40, dx, dy, isLive ? liveCrop : null);
-            }
-         }
-
-         Intrinsics.checkNotNull(glow);
-         Intrinsics.checkNotNull(matrix);
-         this.emit(glow, matrix, c, 255, 0.0F, 0.0F, isLive ? liveCrop : null);
+         pendingDraws.add(new PendingDraw(matrix, c, texture, halo, lean, isLive ? liveCrop : null));
          return;
       }
 

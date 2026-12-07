@@ -4,7 +4,7 @@
  "Title": "138.6mm50 Mle1934 R1938: Mle 1934 mounting local-control telescope",
  "Scale": {"Units": "nato_mil", "RatedMagnification": 5.0},
  "Stroke": 0.3242,
- "Day": {"Ink": "#FF101010", "Halo": "#70FFFFFF"},
+ "Day": {"Ink": "#FF101010", "Halo": "#00000000"},
  "Thermal": {"Ink": "#FFF4F4F4", "Halo": "#B0000000"},
  "Marks": [
   {"Circle": [0.0, 0.0, 2.0], "Anchor": "Bore"},

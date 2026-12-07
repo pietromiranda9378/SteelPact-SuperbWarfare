@@ -4,7 +4,7 @@
  "Title": "ZBD-04: ZBD-04 gunner's day/thermal sight",
  "Scale": {"Units": "ussr_thousandth", "RatedMagnification": 8.0},
  "Stroke": 0.1894,
- "Day": {"Ink": "#FFFFFFFF", "Halo": "#C0000000"},
+ "Day": {"Ink": "#FF39FF5A", "Halo": "#80002408"},
  "Thermal": {"Ink": "#FFFFFFFF", "Halo": "#C0000000"},
  "Marks": [
   {"Line": [2.0, 0.0, 20.0, 0.0]},

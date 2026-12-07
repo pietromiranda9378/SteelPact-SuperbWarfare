@@ -448,6 +448,7 @@ public final class CanopyGlass {
       if (Intrinsics.areEqual(var2, Stage.AFTER_SKY)) {
          collecting = true;
          vertexCount = 0;
+         HeadUpDisplay.INSTANCE.beginStage();
       } else if (Intrinsics.areEqual(var2, Stage.AFTER_PARTICLES)) {
          collecting = false;
          if (vertexCount > 0) {
@@ -455,6 +456,7 @@ public final class CanopyGlass {
          }
 
          vertexCount = 0;
+         HeadUpDisplay.INSTANCE.endStage();
       }
    }
 

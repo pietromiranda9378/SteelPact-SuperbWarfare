@@ -120,10 +120,12 @@ public final class VehicleReticleRenderer {
       pose.scale(s, s, 1.0F);
       float step = (float)(1.0 / guiScale / s);
 
-      for (Pair var22 : HALO_OFFSETS) {
-         int dx = ((Number)var22.component1()).intValue();
-         int dy = ((Number)var22.component2()).intValue();
-         g.drawString(font, value, dx * step, dy * step, halo, false);
+      if ((halo >>> 24) != 0) {
+         for (Pair var22 : HALO_OFFSETS) {
+            int dx = ((Number)var22.component1()).intValue();
+            int dy = ((Number)var22.component2()).intValue();
+            g.drawString(font, value, dx * step, dy * step, halo, false);
+         }
       }
 
       g.drawString(font, value, 0.0F, 0.0F, ink, false);

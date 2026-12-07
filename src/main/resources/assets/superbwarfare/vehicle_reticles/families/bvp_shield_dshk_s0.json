@@ -4,7 +4,7 @@
  "Title": "Shielded DShKM Tripod: DShKM frame rear sight and front post",
  "Scale": {"Units": "ussr_thousandth", "RatedMagnification": 1.5},
  "Stroke": 1.2205,
- "Day": {"Ink": "#FF101010", "Halo": "#70FFFFFF"},
+ "Day": {"Ink": "#FF101010", "Halo": "#00000000"},
  "Thermal": {"Ink": "#FFF4F4F4", "Halo": "#B0000000"},
  "Marks": [
   {"Path": [-30.5123, 0.0, -5.3397, 0.0, -5.3397, 3.814, -5.1577, 5.196, -4.6243, 6.4839, -3.7757, 7.5897, -2.6698, 8.4383, -1.382, 8.9718, 0.0, 9.1537, 1.382, 8.9718, 2.6698, 8.4383, 3.7757, 7.5897, 4.6243, 6.4839, 5.1577, 5.196, 5.3397, 3.814, 5.3397, 0.0, 30.5123, 0.0], "Weight": 2.0, "Anchor": "Bore"},

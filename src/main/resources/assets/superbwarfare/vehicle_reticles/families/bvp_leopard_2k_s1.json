@@ -4,7 +4,7 @@
  "Title": "Leopard 2K: Remote 20 mm Rh 202 sight of the Leopard 2K turret",
  "Scale": {"Units": "nato_mil", "RatedMagnification": 3.0},
  "Stroke": 0.5453,
- "Day": {"Ink": "#FF101010", "Halo": "#70FFFFFF"},
+ "Day": {"Ink": "#FF101010", "Halo": "#00000000"},
  "Thermal": {"Ink": "#FFF4F4F4", "Halo": "#B0000000"},
  "Marks": [
   {"Circle": [0.0, 0.0, 92.3454], "Anchor": "Bore"},

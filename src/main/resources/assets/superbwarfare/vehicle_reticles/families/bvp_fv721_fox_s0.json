@@ -4,7 +4,7 @@
  "Title": "FV721 Fox: Fox gunner's periscopic binocular day sight linked to the gun (designation not sourced)",
  "Scale": {"Units": "nato_mil", "RatedMagnification": 10.0},
  "Stroke": 0.1615,
- "Day": {"Ink": "#FF101010", "Halo": "#70FFFFFF"},
+ "Day": {"Ink": "#FF101010", "Halo": "#00000000"},
  "Thermal": {"Ink": "#FFF4F4F4", "Halo": "#B0000000"},
  "Marks": [
   {"Line": [-2.4, 0.0, -0.45, 0.0], "Anchor": "Bore"},

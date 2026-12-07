@@ -4,7 +4,7 @@
  "Title": "130mm/58 BL-132: 130 mm mounting local-control telescope",
  "Scale": {"Units": "ussr_thousandth", "RatedMagnification": 5.0},
  "Stroke": 0.304,
- "Day": {"Ink": "#FF101010", "Halo": "#70FFFFFF"},
+ "Day": {"Ink": "#FF101010", "Halo": "#00000000"},
  "Thermal": {"Ink": "#FFF4F4F4", "Halo": "#B0000000"},
  "Marks": [
   {"Path": [-2.6, 4.2, 0.0, 0.0, 2.6, 4.2], "Weight": 1.5, "Anchor": "Bore"},

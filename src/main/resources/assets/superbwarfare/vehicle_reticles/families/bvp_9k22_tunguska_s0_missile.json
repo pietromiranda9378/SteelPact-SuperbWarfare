@@ -4,7 +4,7 @@
  "Title": "2S6 Tunguska: 1A29 stabilised optical sight (9M311 SAM)",
  "Scale": {"Units": "ussr_thousandth", "RatedMagnification": 8.0},
  "Stroke": 0.1894,
- "Day": {"Ink": "#FF101010", "Halo": "#70FFFFFF"},
+ "Day": {"Ink": "#FF101010", "Halo": "#00000000"},
  "Thermal": {"Ink": "#FFF4F4F4", "Halo": "#B0000000"},
  "Marks": [
   {"Line": [-36.0, 0.0, -2.4, 0.0]},

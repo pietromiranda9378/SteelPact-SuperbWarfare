@@ -4,7 +4,7 @@
  "Title": "K2A1 Black Panther: M2HB leaf rear sight and covered front blade",
  "Scale": {"Units": "nato_mil", "RatedMagnification": 2.0},
  "Stroke": 0.9516,
- "Day": {"Ink": "#FF101010", "Halo": "#70FFFFFF"},
+ "Day": {"Ink": "#FF101010", "Halo": "#00000000"},
  "Thermal": {"Ink": "#FFF4F4F4", "Halo": "#B0000000"},
  "Marks": [
   {"Circle": [0.0, 0.0, 27.3581], "Weight": 2.2, "Anchor": "Bore"},

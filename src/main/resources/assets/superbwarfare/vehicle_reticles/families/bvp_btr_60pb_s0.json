@@ -4,7 +4,7 @@
  "Title": "BTR-60PB: PP-61AM periscopic sight",
  "Scale": {"Units": "ussr_thousandth", "RatedMagnification": 2.5},
  "Stroke": 0.6173,
- "Day": {"Ink": "#FF101010", "Halo": "#70FFFFFF"},
+ "Day": {"Ink": "#FF101010", "Halo": "#00000000"},
  "Thermal": {"Ink": "#FFF4F4F4", "Halo": "#B0000000"},
  "Marks": [
   {"Line": [-9.0, 0.0, -1.6, 0.0], "Anchor": "Bore"},

@@ -4,7 +4,7 @@
  "Title": "Type 87 SPAA: Type 87 anti-aircraft gun vehicle optical sight",
  "Scale": {"Units": "nato_mil", "RatedMagnification": 6.0},
  "Stroke": 0.2698,
- "Day": {"Ink": "#FF101010", "Halo": "#70FFFFFF"},
+ "Day": {"Ink": "#FF101010", "Halo": "#00000000"},
  "Thermal": {"Ink": "#FFF4F4F4", "Halo": "#B0000000"},
  "Marks": [
   {"Line": [-50.0, 0.0, -3.0, 0.0]},

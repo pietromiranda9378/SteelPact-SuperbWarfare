@@ -4,7 +4,7 @@
  "Title": "Toyota Jihad S-5: Improvised ring-and-post sight for a truck-mounted UB-16/UB-32 rocket pod",
  "Scale": {"Units": "mrad", "RatedMagnification": 2.0},
  "Stroke": 1.051,
- "Day": {"Ink": "#FF101010", "Halo": "#70FFFFFF"},
+ "Day": {"Ink": "#FF101010", "Halo": "#00000000"},
  "Thermal": {"Ink": "#FFF4F4F4", "Halo": "#B0000000"},
  "Marks": [
   {"Circle": [0.0, 0.0, 26.8588], "Weight": 1.6, "Anchor": "Bore"},
