@@ -102,7 +102,7 @@ public final class AmmoConsumer implements DeserializeFromString, PropertyModifi
    @SerializedName("ShouldUnload")
    private boolean shouldUnload;
    @NotNull
-   private transient AmmoConsumer.AmmoConsumeType type;
+   public transient AmmoConsumer.AmmoConsumeType type;
    private transient int loadAmount;
    private transient boolean initialized;
    @Nullable
