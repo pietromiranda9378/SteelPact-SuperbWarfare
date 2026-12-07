@@ -1102,7 +1102,7 @@ public final class FlightDisplayState {
 
                         Double mach = strategy != null
                            ? FixedWingHudMetrics.INSTANCE.mach(snapshot, y, vehicle.level().getSeaLevel(), strategy.getHandling().getSimulationLengthScale())
-                           : speed / 3.6 / 340.3;
+                           : Double.valueOf(speed / 3.6 / 340.3);
                         VehicleFlightInstrumentSnapshot var291;
                         if (!fixedWing) {
                            VehicleFlightInstrumentSnapshot var146 = vehicle.getVehicleFlightPresentationSnapshot(partialTick);

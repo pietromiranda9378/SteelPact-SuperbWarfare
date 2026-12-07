@@ -108,8 +108,8 @@ public final class AircraftHud {
                   vehicle,
                   player,
                   screenWidth,
-                  fixedWing ? (flight != null ? flight.getThrottle() : null) : (double)vehicle.getPower(),
-                  fixedWing ? FixedWingHudMetrics.INSTANCE.speedKmh(flight) : vehicle.getAbsoluteSpeed() * 72
+                  fixedWing ? (flight != null ? flight.getThrottle() : null) : Double.valueOf(vehicle.getPower()),
+                  fixedWing ? FixedWingHudMetrics.INSTANCE.speedKmh(flight) : Double.valueOf(vehicle.getAbsoluteSpeed() * 72)
                );
          }
       }
