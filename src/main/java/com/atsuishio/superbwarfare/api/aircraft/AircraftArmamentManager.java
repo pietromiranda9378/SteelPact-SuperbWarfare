@@ -6207,16 +6207,17 @@ public final class AircraftArmamentManager {
                Map $this$getOrPut$iv = watchers;
                int $i$f$getOrPut = 0;
                Object value$iv = $this$getOrPut$iv.get(vehicle);
+               Object _trackSet;
                if (value$iv == null) {
                   int $i$a$_getOrPut_AircraftArmamentManager$tracking$1 = 0;
                   Object answer$iv = new LinkedHashSet();
                   $this$getOrPut$iv.put(vehicle, answer$iv);
-                  var10000 = (VehicleEntity)answer$iv;
+                  _trackSet = answer$iv;
                } else {
-                  var10000 = (VehicleEntity)value$iv;
+                  _trackSet = value$iv;
                }
 
-               ((Set)var10000).add(player);
+               ((Set)_trackSet).add(player);
                int var10002 = vehicle.getId();
                ResourceLocation var10003 = vehicle.level().dimension().location();
                Intrinsics.checkNotNullExpressionValue(var10003, "location(...)");

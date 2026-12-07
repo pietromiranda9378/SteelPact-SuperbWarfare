@@ -1890,8 +1890,9 @@ public final class WarDiagnostics {
          Iterable $this$firstOrNull$iv = WarDiagnostics.schedule;
          int $i$f$firstOrNull = 0;
          Iterator var24 = $this$firstOrNull$iv.iterator();
-
          Object var10000;
+
+         Pair next = null;
          while (true) {
             if (var24.hasNext()) {
                Object element$iv = var24.next();
@@ -1901,15 +1902,13 @@ public final class WarDiagnostics {
                   continue;
                }
 
-               var10000 = (LinkedHashMap)element$iv;
+               next = it;
                break;
             }
 
-            var10000 = null;
+            next = null;
             break;
          }
-
-         Pair next = (Pair)var10000;
          if (next != null) {
             if (this.phase != null) {
                WarDiagnostics.Phase it = this.phase;

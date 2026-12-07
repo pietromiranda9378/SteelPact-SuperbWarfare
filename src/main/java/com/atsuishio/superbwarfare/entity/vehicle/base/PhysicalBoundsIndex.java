@@ -232,27 +232,22 @@ public final class PhysicalBoundsIndex<T> {
    private static final <T> void query$offer(
       AABB $bounds, ObjectRef<HashSet<PhysicalBoundsIndex.Entry<T>>> seen, ObjectRef<ArrayList<T>> out, PhysicalBoundsIndex.Entry<T> entry
    ) {
-      ArrayList var10000 = (ArrayList)entry.getOwner().get();
-      if (var10000 != null) {
-         Object owner = var10000;
+      T owner = entry.getOwner().get();
+      if (owner != null) {
          if (entry.getBounds().intersects($bounds)) {
-            HashSet unique = (HashSet)seen.element;
+            HashSet<PhysicalBoundsIndex.Entry<T>> unique = seen.element;
             if (unique == null) {
-               HashSet var6 = new HashSet();
-               int $i$a$_also_PhysicalBoundsIndex$query$offer$unique$1 = 0;
-               seen.element = var6;
-               unique = var6;
+               unique = new HashSet<>();
+               seen.element = unique;
             }
             if (unique.add(entry)) {
-               var10000 = (ArrayList)out.element;
-               if ((ArrayList)out.element == null) {
-                  ArrayList var9 = new ArrayList();
-                  int $i$a$_also_PhysicalBoundsIndex$query$offer$1 = 0;
-                  out.element = var9;
-                  var10000 = var9;
+               ArrayList<T> _out = out.element;
+               if (_out == null) {
+                  _out = new ArrayList<>();
+                  out.element = _out;
                }
 
-               var10000.add(owner);
+               _out.add(owner);
             }
          }
       }
