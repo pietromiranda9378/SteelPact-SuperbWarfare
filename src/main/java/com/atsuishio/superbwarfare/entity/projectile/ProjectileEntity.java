@@ -2609,9 +2609,9 @@ public class ProjectileEntity
             Iterator var10 = var10000;
 
             while (var10.hasNext()) {
-               var10000 = (Iterator)var10.next();
-               Intrinsics.checkNotNullExpressionValue(var10000, "next(...)");
-               MobEffectInstance instance = (MobEffectInstance)var10000;
+               Object _next = var10.next();
+               Intrinsics.checkNotNullExpressionValue(_next, "next(...)");
+               MobEffectInstance instance = (MobEffectInstance)_next;
                ((LivingEntity)entityx).addEffect(instance, this.getShooter());
             }
          }

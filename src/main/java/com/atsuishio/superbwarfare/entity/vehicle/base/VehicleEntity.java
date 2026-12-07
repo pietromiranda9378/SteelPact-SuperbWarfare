@@ -4139,9 +4139,9 @@ public abstract class VehicleEntity extends Entity implements VehiclePropertyMod
          Iterator var22 = var23;
 
          while (var22.hasNext()) {
-            var23 = (Iterator)var22.next();
-            Intrinsics.checkNotNullExpressionValue(var23, "next(...)");
-            ServerPlayer player = (ServerPlayer)var23;
+            Object _next = var22.next();
+            Intrinsics.checkNotNullExpressionValue(_next, "next(...)");
+            ServerPlayer player = (ServerPlayer)_next;
             if (player.getVehicle() != this) {
                player.connection
                   .send(

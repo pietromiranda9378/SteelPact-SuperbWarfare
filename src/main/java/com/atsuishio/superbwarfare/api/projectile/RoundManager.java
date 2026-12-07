@@ -1080,9 +1080,9 @@ public final class RoundManager {
          Iterator var3 = var10000;
 
          while (var3.hasNext()) {
-            var10000 = (Iterator)var3.next();
-            Intrinsics.checkNotNullExpressionValue(var10000, "next(...)");
-            ServerPlayer player = (ServerPlayer)var10000;
+            Object _next = var3.next();
+            Intrinsics.checkNotNullExpressionValue(_next, "next(...)");
+            ServerPlayer player = (ServerPlayer)_next;
             RoundManager.INSTANCE.unpaired(entity, player);
          }
 

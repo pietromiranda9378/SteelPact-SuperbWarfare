@@ -77,9 +77,9 @@ public final class ProjectileTargetIndex<T> {
          Iterator $this$sortBy$iv = var10000;
 
          while ($this$sortBy$iv.hasNext()) {
-            var10000 = (Iterator)$this$sortBy$iv.next();
-            Intrinsics.checkNotNullExpressionValue(var10000, "next(...)");
-            Object target = var10000;
+            Object _next = $this$sortBy$iv.next();
+            Intrinsics.checkNotNullExpressionValue(_next, "next(...)");
+            Object target = _next;
             if ((Boolean)((kotlin.jvm.functions.Function1)overlaps).invoke(target)) {
                selected.add(target);
             }

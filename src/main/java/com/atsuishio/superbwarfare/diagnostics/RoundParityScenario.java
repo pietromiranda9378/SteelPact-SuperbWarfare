@@ -429,9 +429,9 @@ public final class RoundParityScenario {
             Iterator var3 = var10000;
 
             while (var3.hasNext()) {
-               var10000 = (Iterator)var3.next();
-               Intrinsics.checkNotNullExpressionValue(var10000, "next(...)");
-               Entity round = (Entity)var10000;
+               Object _next = var3.next();
+               Intrinsics.checkNotNullExpressionValue(_next, "next(...)");
+               Entity round = (Entity)_next;
                Integer var22 = r.getShots().get(round);
                if (var22 != null) {
                   int $i$f$count = var22;
@@ -458,9 +458,9 @@ public final class RoundParityScenario {
             var3 = var10000;
 
             while (var3.hasNext()) {
-               var10000 = (Iterator)var3.next();
-               Intrinsics.checkNotNullExpressionValue(var10000, "next(...)");
-               Entity entity = (Entity)var10000;
+               Object _next = var3.next();
+               Intrinsics.checkNotNullExpressionValue(_next, "next(...)");
+               Entity entity = (Entity)_next;
                VehicleEntity var25 = entity instanceof VehicleEntity ? (VehicleEntity)entity : null;
                float var26;
                if ((entity instanceof VehicleEntity ? (VehicleEntity)entity : null) != null) {
@@ -486,9 +486,9 @@ public final class RoundParityScenario {
                var3 = var10000;
 
                while (var3.hasNext()) {
-                  var10000 = (Iterator)var3.next();
-                  Intrinsics.checkNotNullExpressionValue(var10000, "next(...)");
-                  Entity entityx = (Entity)var10000;
+                  Object _next = var3.next();
+                  Intrinsics.checkNotNullExpressionValue(_next, "next(...)");
+                  Entity entityx = (Entity)_next;
                   this.log(
                      r,
                      "state "
@@ -666,9 +666,9 @@ public final class RoundParityScenario {
       Iterator text = var10000;
 
       while (text.hasNext()) {
-         var10000 = (Iterator)text.next();
-         Intrinsics.checkNotNullExpressionValue(var10000, "next(...)");
-         Entity entity = (Entity)var10000;
+         Object _next = text.next();
+         Intrinsics.checkNotNullExpressionValue(_next, "next(...)");
+         Entity entity = (Entity)_next;
          this.log(
             r,
             "final "
