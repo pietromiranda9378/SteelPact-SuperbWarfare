@@ -643,7 +643,7 @@ public final class RadarDisplayState {
                var150 = CollectionsKt.emptyList();
             }
 
-            for (Entity e : (List<Entity>)var150) {
+            for (Entity e : (Iterable<Entity>)var150) {
                if (e != vehicle && !e.isRemoved()) {
                   if (e instanceof VehicleEntity) {
                      if (FarVehicleClient.INSTANCE.shouldUseRenderCopy((VehicleEntity)e)) {
