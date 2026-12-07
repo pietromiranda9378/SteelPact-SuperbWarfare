@@ -2838,8 +2838,7 @@ public final class AircraftArmamentRegistry {
                      Entry $this$map$iv = (Entry)element$iv$iv$iv;
                      String $i$f$map = var72;
                      int $i$a$_associateByTo_MapsKt__MapsKt$mapKeysTo$1$iv$iv = 0;
-                     list$iv$iv = (Entry)$this$map$iv.getValue();
-                     destination$iv$iv.put($i$f$map, list$iv$iv);
+                     destination$iv$iv.put($i$f$map, $this$map$iv.getValue());
                   }
 
                   var32.validateNativePayloadBindings$superbwarfare(obj, destination$iv$iv);

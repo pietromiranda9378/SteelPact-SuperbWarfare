@@ -235,7 +235,7 @@ public final class GunData implements DefaultDataSupplier<DefaultGunData> {
          this.gunDataTag = this.getOrPut("GunData");
          this.perkTag = this.getOrPut("Perks");
          this.attachmentTag = this.getOrPut("Attachments");
-         this.propertyOverrideString = new StringValue(this.gunDataTag, "Override", null);
+         this.propertyOverrideString = new StringValue(this.gunDataTag, "Override", "");
          this.selectedAmmoType = new IntValue(this.gunDataTag, "SelectedAmmoType", 0);
          this.selectedFireMode = new IntValue(this.gunDataTag, "SelectedFireMode", 0);
          this.fireIndex = new IntValue(this.gunDataTag, "FireIndex", 0);
