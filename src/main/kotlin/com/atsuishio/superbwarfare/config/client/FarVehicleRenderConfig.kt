@@ -8,8 +8,8 @@ object FarVehicleRenderConfig {
     val ENABLED = buildClientConfig {
         push("far_vehicle_render")
 
-        comment("Opt in to distant vehicle retention. Uses ordinary Minecraft/Voxy terrain for occlusion; does not stream terrain cover.")
-        define("enabled", false)
+        comment("Opt in to distant vehicle retention. Uses ordinary Minecraft/Voxy/Distant Horizons terrain for occlusion; does not stream terrain cover.")
+        define("enabled", true)
     }
 
     @JvmField

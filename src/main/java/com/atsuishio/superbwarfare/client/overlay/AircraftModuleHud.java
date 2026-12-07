@@ -712,15 +712,14 @@ public final class AircraftModuleHud {
                      Collection var108 = tris;
                      $i$f$mapTox = 0;
 
-                     double[] var116;
-                     for (var116 = new double[3]; $i$f$mapTox < 3; $i$f$mapTox++) {
-                        var116[$i$f$mapTox] = ((JsonArray)c.get($i$f$mapTox)).get(0).getAsDouble() / 16;
+                     double[] xs = new double[3];
+                     for ($i$f$mapTox = 0; $i$f$mapTox < 3; $i$f$mapTox++) {
+                        xs[$i$f$mapTox] = ((JsonArray)c.get($i$f$mapTox)).get(0).getAsDouble() / 16;
                      }
 
-                     $i$f$mapTox = 0;
-
-                     for (var116 = new double[3]; $i$f$mapTox < 3; $i$f$mapTox++) {
-                        var116[$i$f$mapTox] = -((JsonArray)c.get($i$f$mapTox)).get(2).getAsDouble() / 16;
+                     double[] zs = new double[3];
+                     for ($i$f$mapTox = 0; $i$f$mapTox < 3; $i$f$mapTox++) {
+                        zs[$i$f$mapTox] = -((JsonArray)c.get($i$f$mapTox)).get(2).getAsDouble() / 16;
                      }
 
                      Iterable var114 = c;
@@ -734,7 +733,7 @@ public final class AircraftModuleHud {
                      }
 
                      double var44 = var118 / 48;
-                     var108.add(new Tri(var116, var116, var44, index));
+                     var108.add(new Tri(xs, zs, var44, index));
                   }
                }
             }
