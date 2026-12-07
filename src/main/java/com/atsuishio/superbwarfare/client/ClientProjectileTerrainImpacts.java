@@ -10,6 +10,7 @@ import com.atsuishio.superbwarfare.api.projectile.ProjectileTerrainPayload;
 import com.atsuishio.superbwarfare.api.projectile.ResolvedProjectileProfile;
 import com.atsuishio.superbwarfare.api.weapon.FlightRoundVisuals;
 import com.atsuishio.superbwarfare.client.particle.BlastEffects;
+import com.atsuishio.superbwarfare.compat.dh.ClientDhProjectileTerrain;
 import com.atsuishio.superbwarfare.compat.voxy.ClientVoxyProjectileTerrain;
 import com.atsuishio.superbwarfare.entity.projectile.FastThrowableProjectile;
 import com.atsuishio.superbwarfare.entity.projectile.ProjectileEntity;
@@ -307,6 +308,9 @@ public final class ClientProjectileTerrainImpacts {
 
          BlockHitResult local = var45;
          ClientVoxyProjectileTerrain.Result resultx = ClientVoxyProjectileTerrain.trace((Level)level, context, (_a0, _a1) -> ClientProjectileTerrainImpacts.read$lambda$3(context, level, _a0, _a1));
+         if (!resultx.getPending() && resultx.getHit() == null) {
+            resultx = ClientDhProjectileTerrain.trace((Level)level, context, (_a0, _a1) -> ClientProjectileTerrainImpacts.read$lambda$3(context, level, _a0, _a1));
+         }
          if (resultx.getPending()) {
             return new ClientVisualTerrainContacts.Read<>(null, true);
          } else {
@@ -447,7 +451,7 @@ public final class ClientProjectileTerrainImpacts {
    public static final boolean available(@NotNull ClientLevel level) {
       Intrinsics.checkNotNullParameter(level, "level");
       INSTANCE.attach(level);
-      return ClientVoxyProjectileTerrain.available((Level)level);
+      return ClientVoxyProjectileTerrain.available((Level)level) || ClientDhProjectileTerrain.available((Level)level);
    }
 
    @JvmStatic
@@ -512,7 +516,7 @@ public final class ClientProjectileTerrainImpacts {
          UUID id = entity.getUUID();
          ClientVisualTerrainContacts var10000 = contacts;
          Intrinsics.checkNotNull(id);
-         if (var10000.hasPending(id) || ClientVoxyProjectileTerrain.available((Level)level)) {
+         if (var10000.hasPending(id) || ClientVoxyProjectileTerrain.available((Level)level) || ClientDhProjectileTerrain.available((Level)level)) {
             contacts.confirmedNative(id, level.getGameTime() + RangesKt.coerceAtLeast((long)step - entity.tickCount, 0L) + 200L);
          }
       }

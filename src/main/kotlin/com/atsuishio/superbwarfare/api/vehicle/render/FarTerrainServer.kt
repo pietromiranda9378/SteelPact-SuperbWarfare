@@ -299,7 +299,10 @@ object FarTerrainServer {
         for (player in server.playerList.players) {
             val state = sessions[player.uuid] ?: continue
             val level = state.level
-            val radius = FarTerrainPolicy.radius(state.view, server.playerList.viewDistance)
+            val radius = max(
+                FarTerrainPolicy.radius(state.view, server.playerList.viewDistance),
+                FarRenderConfig.RANGE.get().coerceIn(FarTerrainPolicy.MIN_ACQUISITION_RADIUS, FarTerrainPolicy.MAX_ACQUISITION_RADIUS)
+            )
             if (!FarRenderConfig.ENABLED.get()) {
                 state.selected = emptySet()
                 if (state.gate.update(radius, emptySet(), emptySet())) {
@@ -432,7 +435,7 @@ object FarTerrainServer {
             val keep = required[level] ?: emptySet()
             val stale = active.filter { it !in keep }
             for (key in stale) {
-                level.chunkSource.removeRegionTicket(ticket, ChunkPos(key), 0, key)
+                level.chunkSource.removeRegionTicket(ticket, ChunkPos(key), 2, key)
                 active.remove(key)
             }
         }
@@ -442,12 +445,12 @@ object FarTerrainServer {
             val active = leased.getOrPut(level) { LongLinkedOpenHashSet() }
             if (key !in active) {
                 if (remainingTickets > 0) {
-                    level.chunkSource.addRegionTicket(ticket, ChunkPos(key), 0, key)
+                    level.chunkSource.addRegionTicket(ticket, ChunkPos(key), 2, key)
                     active.add(key)
                     remainingTickets--
                 }
             } else if (clock % 20L == 0L) {
-                level.chunkSource.addRegionTicket(ticket, ChunkPos(key), 0, key)
+                level.chunkSource.addRegionTicket(ticket, ChunkPos(key), 2, key)
             }
         }
 
