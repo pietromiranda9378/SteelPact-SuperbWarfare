@@ -28,6 +28,10 @@ public final class VehicleReticleRenderer {
    private static final List<Pair<Integer, Integer>> HALO_OFFSETS;
    private static final int UNASSIGNED_RED = -53200;
    private static final int UNASSIGNED_EDGE = -1073741824;
+   private static String lastBlurFamily;
+   private static double lastBlurX;
+   private static double lastBlurY;
+   private static long lastBlurTimeNs;
 
    private VehicleReticleRenderer() {
    }
@@ -52,12 +56,43 @@ public final class VehicleReticleRenderer {
       Intrinsics.checkNotNullParameter(rangeText, "rangeText");
       Intrinsics.checkNotNullParameter(zoomText, "zoomText");
       VehicleReticleGeometry.Frame frame = new VehicleReticleGeometry.Frame(x, y, pixelsPerUnit, guiScale, boreRiseUnits);
+      long nowNs = System.nanoTime();
+      String familyId = family.getId().toString();
+      double dx = x - lastBlurX;
+      double dy = y - lastBlurY;
+      double moveDist = Math.hypot(dx, dy);
+      boolean drawBlur = familyId.equals(lastBlurFamily)
+         && (nowNs - lastBlurTimeNs) < 120_000_000L
+         && moveDist > 0.35
+         && moveDist < 180.0;
+      lastBlurFamily = familyId;
+      lastBlurX = x;
+      lastBlurY = y;
+      lastBlurTimeNs = nowNs;
+
       g.flush();
       Matrix4f matrix = g.pose().last().pose();
       BufferBuilder buffer = Tesselator.getInstance().getBuilder();
+      RenderSystem.enableBlend();
+      RenderSystem.defaultBlendFunc();
       RenderSystem.setShader(VehicleReticleRenderer::draw$lambda$0);
       RenderSystem.disableCull();
       buffer.begin(Mode.TRIANGLES, DefaultVertexFormat.POSITION_COLOR);
+      if (drawBlur) {
+         double[] offsets = new double[]{0.75, 0.50, 0.25};
+         float[] alphas = new float[]{0.10F, 0.18F, 0.28F};
+         for (int i = 0; i < offsets.length; i++) {
+            double bx = x - dx * offsets[i];
+            double by = y - dy * offsets[i];
+            float alphaScale = alphas[i];
+            VehicleReticleGeometry.Frame blurFrame = new VehicleReticleGeometry.Frame(bx, by, pixelsPerUnit, guiScale, boreRiseUnits);
+            VehicleReticleGeometry.INSTANCE.emit(family, channel, blurFrame, (_a0, _a1, _a2) -> {
+               int a = Math.round(((_a2 >>> 24) & 0xFF) * alphaScale);
+               int faded = (a << 24) | (_a2 & 0x00FFFFFF);
+               VehicleReticleRenderer.draw$lambda$1(buffer, matrix, _a0, _a1, faded);
+            });
+         }
+      }
       VehicleReticleGeometry.INSTANCE.emit(family, channel, frame, (_a0, _a1, _a2) -> VehicleReticleRenderer.draw$lambda$1(buffer, matrix, _a0, _a1, _a2));
       BufferUploader.drawWithShader(buffer.end());
       RenderSystem.enableCull();
