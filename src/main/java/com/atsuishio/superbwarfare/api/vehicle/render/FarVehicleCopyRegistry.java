@@ -72,27 +72,11 @@ public final class FarVehicleCopyRegistry<K, V> {
    @Nullable
    public final synchronized K find(@NotNull Function1<? super K, Boolean> predicate) {
       Intrinsics.checkNotNullParameter(predicate, "predicate");
-      Set var10000 = this.entries.keySet();
-      Intrinsics.checkNotNullExpressionValue(var10000, "<get-keys>(...)");
-      Iterable $this$firstOrNull$iv = var10000;
-      int $i$f$firstOrNull = 0;
-      Iterator var4 = $this$firstOrNull$iv.iterator();
-
-      while (true) {
-         if (var4.hasNext()) {
-            Object element$iv = var4.next();
-            if (!(Boolean)((kotlin.jvm.functions.Function1)predicate).invoke(element$iv)) {
-               continue;
-            }
-
-            var10000 = (Set)element$iv;
-            break;
+      for (K element : this.entries.keySet()) {
+         if (Boolean.TRUE.equals(predicate.invoke(element))) {
+            return element;
          }
-
-         var10000 = null;
-         break;
       }
-
-      return (K)var10000;
+      return null;
    }
 }
