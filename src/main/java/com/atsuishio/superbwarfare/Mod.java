@@ -124,6 +124,10 @@ public final class Mod {
 
       MinecraftForge.EVENT_BUS.register(this);
       com.atsuishio.superbwarfare.init.JavaEventSubscriberRegistry.registerAll(bus);
+      if (net.minecraftforge.fml.loading.FMLEnvironment.dist == net.minecraftforge.api.distmarker.Dist.CLIENT
+            && net.minecraftforge.fml.ModList.get().isLoaded("distanthorizons")) {
+         com.atsuishio.superbwarfare.compat.dh.DhDepthTexture.registerEventsEarly();
+      }
       CustomData.INSTANCE.load();
    }
 

@@ -2653,6 +2653,12 @@ public abstract class FastThrowableProjectile
       Intrinsics.checkNotNullParameter($level, "$level");
       Intrinsics.checkNotNullParameter(context, "context");
       BlockHitResult var10000 = $level.clip(context);
+      if (var10000.getType() == Type.MISS && ProjectileCollisionQueries.inScope($level)) {
+         BlockHitResult dhHit = ProjectileCollisionQueries.clipWithDistantHorizons($level, context);
+         if (dhHit != null && dhHit.getType() != Type.MISS) {
+            return dhHit;
+         }
+      }
       Intrinsics.checkNotNullExpressionValue(var10000, "clip(...)");
       return var10000;
    }

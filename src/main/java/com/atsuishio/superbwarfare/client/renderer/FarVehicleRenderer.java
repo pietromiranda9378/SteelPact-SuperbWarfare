@@ -7,6 +7,7 @@ import com.atsuishio.superbwarfare.client.ClientProjectileTerrainImpacts;
 import com.atsuishio.superbwarfare.client.FarEffectsClient;
 import com.atsuishio.superbwarfare.client.FarTerrainClient;
 import com.atsuishio.superbwarfare.client.FarVehicleClient;
+import com.atsuishio.superbwarfare.compat.dh.DhFarVehicleRenderer;
 import com.atsuishio.superbwarfare.client.renderer.entity.VehicleRenderer;
 import com.atsuishio.superbwarfare.config.client.FarVehicleRenderConfig;
 import com.atsuishio.superbwarfare.entity.vehicle.base.VehicleEntity;
@@ -154,7 +155,7 @@ public final class FarVehicleRenderer {
          if (mc.level != null) {
             ClientLevel level = mc.level;
             ClientLevel vehicleLevel = FarVehicleRenderConfig.ENABLED.get() ? FarVehicleClient.INSTANCE.currentLevel() : null;
-            boolean vehicles = vehicleLevel == level && FarTerrainClient.ready();
+            boolean vehicles = vehicleLevel == level && (FarTerrainClient.ready() || DhFarVehicleRenderer.isAvailable());
             if (!vehicles && ClientProjectileTerrainImpacts.projectionRadius() == 0) {
                if (vehicleLevel != null) {
                   FarVehicleDiagnostics.renderPass$default(
@@ -279,7 +280,7 @@ public final class FarVehicleRenderer {
                            boolean renderer;
                            try {
                               boolean var100;
-                              if (!drawn.contains(vehiclex) && !vehiclex.isRemoved() && !vehiclex.isInvisible() && frustum.isVisible(bounds.inflate(16.0))) {
+                              if (!drawn.contains(vehiclex) && !DhFarVehicleRenderer.isRenderedInDh(vehiclex) && !vehiclex.isRemoved() && !vehiclex.isInvisible() && frustum.isVisible(bounds.inflate(16.0))) {
                                  EntityRenderer rendererx = mc.getEntityRenderDispatcher().getRenderer(vehiclex);
                                  var100 = FarVehicleCopies.isCopy(vehiclex)
                                     || rendererx instanceof VehicleRenderer

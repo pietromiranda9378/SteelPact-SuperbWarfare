@@ -28,9 +28,12 @@ import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.projectile.Projectile;
 import net.minecraft.world.entity.projectile.ProjectileUtil;
+import net.minecraft.world.level.ClipContext;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.AABB;
+import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.EntityHitResult;
+import net.minecraft.world.phys.HitResult;
 import net.minecraft.world.phys.Vec3;
 import org.jetbrains.annotations.Nullable;
 import org.spongepowered.asm.mixin.Mixin;
@@ -41,6 +44,25 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
 @Mixin(ProjectileUtil.class)
 public class ProjectileUtilMixin {
+   @Inject(
+      method = "getHitResultOnMoveVector(Lnet/minecraft/world/entity/Entity;Ljava/util/function/Predicate;)Lnet/minecraft/world/phys/HitResult;",
+      at = @At("RETURN"),
+      cancellable = true
+   )
+   private static void sbw$dhFallbackMoveVector(Entity projectile, Predicate<Entity> filter, CallbackInfoReturnable<HitResult> cir) {
+      HitResult current = cir.getReturnValue();
+      if (current != null && current.getType() == HitResult.Type.MISS && projectile.level() instanceof ServerLevel serverLevel && ProjectileCollisionQueries.inScope(serverLevel)) {
+         Vec3 start = projectile.position();
+         Vec3 end = start.add(projectile.getDeltaMovement());
+         BlockHitResult dhHit = ProjectileCollisionQueries.clipWithDistantHorizons(
+            serverLevel, new ClipContext(start, end, ClipContext.Block.COLLIDER, ClipContext.Fluid.NONE, projectile)
+         );
+         if (dhHit != null && dhHit.getType() != HitResult.Type.MISS) {
+            cir.setReturnValue(dhHit);
+         }
+      }
+   }
+
    @Inject(
       method = "getEntityHitResult(Lnet/minecraft/world/level/Level;Lnet/minecraft/world/entity/Entity;Lnet/minecraft/world/phys/Vec3;Lnet/minecraft/world/phys/Vec3;Lnet/minecraft/world/phys/AABB;Ljava/util/function/Predicate;F)Lnet/minecraft/world/phys/EntityHitResult;",
       at = @At("HEAD"),

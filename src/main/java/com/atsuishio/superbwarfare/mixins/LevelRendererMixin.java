@@ -2,6 +2,7 @@ package com.atsuishio.superbwarfare.mixins;
 
 import com.atsuishio.superbwarfare.client.aircraft.AircraftTvClient;
 import com.atsuishio.superbwarfare.client.camera.VehicleCameraFrameDiagnostic;
+import com.atsuishio.superbwarfare.compat.dh.DhFarVehicleRenderer;
 import com.atsuishio.superbwarfare.event.ClientEventHandler;
 import com.mojang.blaze3d.systems.RenderSystem;
 import com.mojang.blaze3d.vertex.PoseStack;
@@ -64,7 +65,7 @@ public class LevelRendererMixin {
    private void renderEntity(
       Entity pEntity, double pCamX, double pCamY, double pCamZ, float pPartialTick, PoseStack pPoseStack, MultiBufferSource pBufferSource, CallbackInfo ci
    ) {
-      if (AircraftTvClient.hidesInView(pEntity)) {
+      if (AircraftTvClient.hidesInView(pEntity) || DhFarVehicleRenderer.isRenderedInDh(pEntity)) {
          ci.cancel();
       } else {
          if (ClientEventHandler.activeThermalImaging) {

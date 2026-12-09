@@ -199,6 +199,9 @@ dependencies {
     // 真实相机
     compileOnly(fg.deobf("curse.maven:real-camera-851574:${project.property("real_camera_id")}"))
 
+    // Distant Horizons API (compile-only, provided by Distant Horizons at runtime)
+    compileOnly(files("libs/dh-api-3.4.0.jar"))
+
     // 网络音乐机
     implementation(fg.deobf("curse.maven:net-music-978569:6838602"))
 

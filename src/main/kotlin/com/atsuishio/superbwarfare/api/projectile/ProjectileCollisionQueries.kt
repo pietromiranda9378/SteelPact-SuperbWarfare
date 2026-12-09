@@ -1,12 +1,14 @@
 package com.atsuishio.superbwarfare.api.projectile
 
 import com.atsuishio.superbwarfare.api.projectile.ProjectileCollisionTarget.Hit
+import com.atsuishio.superbwarfare.compat.dh.ClientDhProjectileTerrain
 import net.minecraft.core.BlockPos
 import net.minecraft.core.SectionPos
 import net.minecraft.core.registries.Registries
 import net.minecraft.server.level.ServerLevel
 import net.minecraft.world.entity.Entity
 import net.minecraft.world.level.ChunkPos
+import net.minecraft.world.level.ClipContext
 import net.minecraft.world.level.Level
 import net.minecraft.world.level.biome.Biomes
 import net.minecraft.world.level.block.Blocks
@@ -66,11 +68,25 @@ object ProjectileCollisionQueries {
     }
 
     @JvmStatic
+    fun clipWithDistantHorizons(level: ServerLevel, context: ClipContext): BlockHitResult? {
+        val scope = current.get() ?: return null
+        if (scope.level !== level) return null
+        val result = ClientDhProjectileTerrain.trace(level, context) { cx, cz -> isLoaded(level, cx, cz) }
+        val hit = result.hit ?: return null
+        scope.dhHit = hit
+        return hit
+    }
+
+    @JvmStatic
     fun allowsEffectCenter(level: Level, x: Double, y: Double, z: Double): Boolean {
         val scope = current.get() ?: return true
         if (scope.level != level) return true
         if (!FarProjectileSimulation.permitsContactHeight(scope.round, y)) return false
         if (isLoaded(scope.level, SectionPos.blockToSectionCoord(x), SectionPos.blockToSectionCoord(z))) {
+            return true
+        }
+        val dhHit = scope.dhHit
+        if (dhHit != null && dhHit.location.distanceToSqr(x, y, z) <= 256.0) {
             return true
         }
         val hit = scope.boundaryHit ?: return false
@@ -246,5 +262,6 @@ object ProjectileCollisionQueries {
     private class Scope(val level: ServerLevel, val round: Entity) {
         var empty: EmptyLevelChunk? = null
         var boundaryHit: BlockHitResult? = null
+        var dhHit: BlockHitResult? = null
     }
 }
