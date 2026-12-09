@@ -133,8 +133,11 @@ public final class DhFarVehicleRenderer {
         float partialTick = mc.getFrameTime();
         double fadeDistSq = dhFadeStartDistance();
         fadeDistSq *= fadeDistSq;
+        double minDhDist = Math.max(128.0, dhFadeStartDistance() * 0.85);
+        double minDhDistSq = minDhDist * minDhDist;
         double vanillaDist = Math.max(32.0, mc.options.getEffectiveRenderDistance() * 16.0);
         double vanillaDistSq = vanillaDist * vanillaDist;
+        Entity playerVehicle = mc.player != null ? mc.player.getRootVehicle() : null;
 
         List<VehicleEntity> todo = new ArrayList<>();
         for (FarVehicleStore.Entry entry : entries) {
@@ -146,9 +149,12 @@ public final class DhFarVehicleRenderer {
                 continue;
             }
             if (vehicle == null || vehicle.isRemoved() || vehicle.isInvisible()) continue;
+            if (playerVehicle != null && (vehicle == playerVehicle || vehicle.getId() == playerVehicle.getId())) continue;
 
             Vec3 pos = vehicle.getLegacyInterpolatedPosition(partialTick);
             double distSq = pos.distanceToSqr(cam);
+            if (distSq < minDhDistSq) continue;
+
             boolean faded = distSq >= fadeDistSq;
             boolean nearby = insideLoadedTerrain(level, pos.x, pos.y, pos.z, cam);
             if (!faded && nearby) continue;
