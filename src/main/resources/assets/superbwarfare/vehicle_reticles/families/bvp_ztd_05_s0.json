@@ -4,7 +4,7 @@
  "Title": "ZTD-05: ZTD-05 gunner's day/infrared sight with laser rangefinder",
  "Scale": {"Units": "ussr_thousandth", "RatedMagnification": 8.0},
  "Stroke": 0.1894,
- "Day": {"Ink": "#FF39FF5A", "Halo": "#80002408"},
+ "Day": {"Ink": "#FF6CC09E", "Halo": "#00000000"},
  "Thermal": {"Ink": "#FFFFFFFF", "Halo": "#C0000000"},
  "Marks": [
   {"Path": [-1.8, 2.8, 0.0, 0.0, 1.8, 2.8], "Weight": 1.5},

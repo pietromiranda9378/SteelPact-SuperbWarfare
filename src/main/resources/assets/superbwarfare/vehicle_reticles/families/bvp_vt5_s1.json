@@ -4,7 +4,7 @@
  "Title": "VT5: 12.7 mm remote weapon station display",
  "Scale": {"Units": "ussr_thousandth", "RatedMagnification": 4.0},
  "Stroke": 0.3811,
- "Day": {"Ink": "#FF39FF5A", "Halo": "#80002408"},
+ "Day": {"Ink": "#FFBC6366", "Halo": "#FFD7ABA6"},
  "Thermal": {"Ink": "#FFFFFFFF", "Halo": "#C0000000"},
  "Marks": [
   {"Path": [-1.8, 2.8, 0.0, 0.0, 1.8, 2.8], "Weight": 1.5},

@@ -4,7 +4,7 @@
  "Title": "VT-4A1: VT-4 gunner's sight with laser rangefinder and thermal imager",
  "Scale": {"Units": "ussr_thousandth", "RatedMagnification": 10.0},
  "Stroke": 0.1514,
- "Day": {"Ink": "#FF39FF5A", "Halo": "#80002408"},
+ "Day": {"Ink": "#FFBC6366", "Halo": "#FFD7ABA6"},
  "Thermal": {"Ink": "#FFFFFFFF", "Halo": "#C0000000"},
  "Marks": [
   {"Circle": [0.0, 0.0, 1.5]},

@@ -4,7 +4,7 @@
  "Title": "LAV III: LAV III gunner's day/thermal sight",
  "Scale": {"Units": "nato_mil", "RatedMagnification": 7.0},
  "Stroke": 0.231,
- "Day": {"Ink": "#FF101010", "Halo": "#00000000"},
+ "Day": {"Ink": "#FF19B064", "Halo": "#00000000"},
  "Thermal": {"Ink": "#FFF4F4F4", "Halo": "#B0000000"},
  "Marks": [
   {"Line": [-3.0, 0.0, 3.0, 0.0], "Anchor": "Bore"},

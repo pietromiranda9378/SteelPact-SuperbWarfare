@@ -4,7 +4,7 @@
  "Title": "ZTZ99A: ISFCS-212 image-stabilised fire control gunner's sight",
  "Scale": {"Units": "ussr_thousandth", "RatedMagnification": 10.0},
  "Stroke": 0.1514,
- "Day": {"Ink": "#FF39FF5A", "Halo": "#80002408"},
+ "Day": {"Ink": "#FFBC6366", "Halo": "#FFD7ABA6"},
  "Thermal": {"Ink": "#FFFFFFFF", "Halo": "#C0000000"},
  "Marks": [
   {"Line": [-0.1418, 0.0, 0.1418, 0.0], "Weight": 1.873},

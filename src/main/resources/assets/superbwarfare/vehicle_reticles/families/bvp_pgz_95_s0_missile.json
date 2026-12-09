@@ -4,7 +4,7 @@
  "Title": "PGZ-95: PGZ-95 electro-optical tracker display (the turret also has a back-up ring sight) (QW-2)",
  "Scale": {"Units": "nato_mil", "RatedMagnification": 8.0},
  "Stroke": 0.202,
- "Day": {"Ink": "#FF39FF5A", "Halo": "#80002408"},
+ "Day": {"Ink": "#FF6CC09E", "Halo": "#00000000"},
  "Thermal": {"Ink": "#FFFFFFFF", "Halo": "#C0000000"},
  "Marks": [
   {"Line": [-24.0, 0.0, -5.0, 0.0]},

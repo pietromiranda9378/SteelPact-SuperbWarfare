@@ -1,5 +1,6 @@
 package com.atsuishio.superbwarfare.client.overlay.reticle;
 
+import com.mojang.blaze3d.platform.GlStateManager;
 import com.mojang.blaze3d.systems.RenderSystem;
 import com.mojang.blaze3d.vertex.BufferBuilder;
 import com.mojang.blaze3d.vertex.BufferUploader;
@@ -56,15 +57,19 @@ public final class VehicleReticleRenderer {
       Intrinsics.checkNotNullParameter(rangeText, "rangeText");
       Intrinsics.checkNotNullParameter(zoomText, "zoomText");
       VehicleReticleGeometry.Frame frame = new VehicleReticleGeometry.Frame(x, y, pixelsPerUnit, guiScale, boreRiseUnits);
+      ReticleColors colors = family.colors(channel);
+      int inkColor = colors.getInk();
+      boolean backlit = Math.max((inkColor >>> 16) & 0xFF, Math.max((inkColor >>> 8) & 0xFF, inkColor & 0xFF)) > 0x20;
       long nowNs = System.nanoTime();
       String familyId = family.getId().toString();
       double dx = x - lastBlurX;
       double dy = y - lastBlurY;
       double moveDist = Math.hypot(dx, dy);
-      boolean drawBlur = familyId.equals(lastBlurFamily)
+      boolean drawBlur = backlit
+         && familyId.equals(lastBlurFamily)
          && (nowNs - lastBlurTimeNs) < 120_000_000L
-         && moveDist > 0.35
-         && moveDist < 180.0;
+         && moveDist > 0.25
+         && moveDist < 220.0;
       lastBlurFamily = familyId;
       lastBlurX = x;
       lastBlurY = y;
@@ -79,8 +84,8 @@ public final class VehicleReticleRenderer {
       RenderSystem.disableCull();
       buffer.begin(Mode.TRIANGLES, DefaultVertexFormat.POSITION_COLOR);
       if (drawBlur) {
-         double[] offsets = new double[]{0.75, 0.50, 0.25};
-         float[] alphas = new float[]{0.10F, 0.18F, 0.28F};
+         double[] offsets = new double[]{0.90, 0.72, 0.54, 0.36, 0.18};
+         float[] alphas = new float[]{0.07F, 0.12F, 0.18F, 0.25F, 0.34F};
          for (int i = 0; i < offsets.length; i++) {
             double bx = x - dx * offsets[i];
             double by = y - dy * offsets[i];
@@ -95,9 +100,36 @@ public final class VehicleReticleRenderer {
       }
       VehicleReticleGeometry.INSTANCE.emit(family, channel, frame, (_a0, _a1, _a2) -> VehicleReticleRenderer.draw$lambda$1(buffer, matrix, _a0, _a1, _a2));
       BufferUploader.drawWithShader(buffer.end());
+
+      if (backlit) {
+         double px = 1.0 / Math.max(guiScale, 1.0);
+         double[][] bloomOffsets = new double[][]{
+            {0.85 * px, 0.0, 0.055},
+            {-0.85 * px, 0.0, 0.055},
+            {0.0, 0.85 * px, 0.055},
+            {0.0, -0.85 * px, 0.055},
+            {1.1 * px, 1.1 * px, 0.025},
+            {-1.1 * px, 1.1 * px, 0.025},
+            {1.1 * px, -1.1 * px, 0.025},
+            {-1.1 * px, -1.1 * px, 0.025}
+         };
+         RenderSystem.blendFunc(GlStateManager.SourceFactor.SRC_ALPHA, GlStateManager.DestFactor.ONE);
+         buffer.begin(Mode.TRIANGLES, DefaultVertexFormat.POSITION_COLOR);
+         for (double[] bo : bloomOffsets) {
+            float bloomScale = (float)bo[2];
+            VehicleReticleGeometry.Frame bloomFrame = new VehicleReticleGeometry.Frame(x + bo[0], y + bo[1], pixelsPerUnit, guiScale, boreRiseUnits);
+            VehicleReticleGeometry.INSTANCE.emit(family, channel, bloomFrame, (_a0, _a1, _a2) -> {
+               int a = Math.round(((_a2 >>> 24) & 0xFF) * bloomScale);
+               int glow = (a << 24) | (_a2 & 0x00FFFFFF);
+               VehicleReticleRenderer.draw$lambda$1(buffer, matrix, _a0, _a1, glow);
+            });
+         }
+         BufferUploader.drawWithShader(buffer.end());
+         RenderSystem.defaultBlendFunc();
+      }
+
       RenderSystem.enableCull();
       RenderSystem.setShader(VehicleReticleRenderer::draw$lambda$2);
-      ReticleColors colors = family.colors(channel);
 
       for (ReticleMark mark : family.marks(channel)) {
          if (mark instanceof ReticleMark.Text) {

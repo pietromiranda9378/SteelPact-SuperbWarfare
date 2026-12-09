@@ -4,7 +4,7 @@
  "Title": "M1A2 Abrams SEP V2: M153 CROWS II remote weapon station display",
  "Scale": {"Units": "nato_mil", "RatedMagnification": 4.0},
  "Stroke": 0.4065,
- "Day": {"Ink": "#FFFFFFFF", "Halo": "#C0000000"},
+ "Day": {"Ink": "#FFBC6366", "Halo": "#FFD7ABA6"},
  "Thermal": {"Ink": "#FFFFFFFF", "Halo": "#C0000000"},
  "Marks": [
   {"Line": [1.0, 0.0, 12.0, 0.0]},

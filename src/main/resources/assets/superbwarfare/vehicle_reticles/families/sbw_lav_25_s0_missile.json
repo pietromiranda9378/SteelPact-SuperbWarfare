@@ -4,7 +4,7 @@
  "Title": "LAV-25: TOW daysight tracker (day) and AN/TAS-4 nightsight (thermal) (TOW)",
  "Scale": {"Units": "nato_mil", "RatedMagnification": 12.0},
  "Stroke": 0.1345,
- "Day": {"Ink": "#FF101010", "Halo": "#00000000"},
+ "Day": {"Ink": "#FF000000", "Halo": "#00000000"},
  "Thermal": {"Ink": "#FFF4F4F4", "Halo": "#B0000000"},
  "Marks": [],
  "DayMarks": [
