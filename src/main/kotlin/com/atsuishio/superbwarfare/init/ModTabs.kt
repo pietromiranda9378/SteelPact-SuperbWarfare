@@ -35,10 +35,10 @@ object ModTabs {
     val GUN_TAB: RegistryObject<CreativeModeTab> = TABS.register("guns") {
         CreativeModeTab.builder()
             .title(Component.translatable("item_group.superbwarfare.guns"))
-            .icon { ItemStack(ModItems.TASER.get()) }
+            .icon { ItemStack(ModItems.JAVELIN.get()) }
             .displayItems { param: CreativeModeTab.ItemDisplayParameters, output: CreativeModeTab.Output ->
                 ModItems.GUNS.getEntries().forEach {
-                    if (it === ModItems.VEHICLE_GUN) return@forEach
+                    if (it !== ModItems.JAVELIN && it !== ModItems.IGLA_9K38) return@forEach
                     output.accept(it.get())
 
                     val stack = ItemStack(it.get())
