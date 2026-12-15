@@ -1301,13 +1301,11 @@ public final class AircraftMissileLauncher {
 
       Throwable var51 = (($this$api_delegate_u24lambda_u247_u24lambda_u245) instanceof kotlin.Result.Failure ? ((kotlin.Result.Failure)($this$api_delegate_u24lambda_u247_u24lambda_u245)).exception : null);
       if (var51 != null) {
-         $this$api_delegate_u24lambda_u247_u24lambda_u245 = var51;
-         int $i$a$_onFailure_AircraftMissileLauncher$api$2$2 = 0;
-         Mod.LOGGER
-            .warn(
-               "FFA aircraft missile hooks are unavailable; aircraft missiles cannot lock or launch",
-               (Throwable)$this$api_delegate_u24lambda_u247_u24lambda_u245
-            );
+         Mod.LOGGER.warn(
+            "FFA aircraft missile hooks are unavailable; aircraft missiles cannot lock or launch",
+            var51
+         );
+         return null;
       }
 
       return (AircraftMissileLauncher.Api)(
