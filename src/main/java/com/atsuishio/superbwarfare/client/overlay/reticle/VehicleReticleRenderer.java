@@ -51,6 +51,24 @@ public final class VehicleReticleRenderer {
       double sightY,
       double boreRiseUnits
    ) {
+      this.draw(g, family, channel, x, y, pixelsPerUnit, guiScale, rangeText, zoomText, sightX, sightY, boreRiseUnits, false);
+   }
+
+   public final void draw(
+      @NotNull GuiGraphics g,
+      @NotNull VehicleReticleFamily family,
+      @NotNull ReticleChannel channel,
+      double x,
+      double y,
+      double pixelsPerUnit,
+      double guiScale,
+      @NotNull String rangeText,
+      @NotNull String zoomText,
+      double sightX,
+      double sightY,
+      double boreRiseUnits,
+      boolean nightVision
+   ) {
       Intrinsics.checkNotNullParameter(g, "g");
       Intrinsics.checkNotNullParameter(family, "family");
       Intrinsics.checkNotNullParameter(channel, "channel");
@@ -58,7 +76,8 @@ public final class VehicleReticleRenderer {
       Intrinsics.checkNotNullParameter(zoomText, "zoomText");
       VehicleReticleGeometry.Frame frame = new VehicleReticleGeometry.Frame(x, y, pixelsPerUnit, guiScale, boreRiseUnits);
       ReticleColors colors = family.colors(channel);
-      int inkColor = colors.getInk();
+      int inkColor = nightVision ? 0xFFFCFEF9 : colors.getInk();
+      int haloColor = nightVision ? 0xFFD1EE90 : colors.getHalo();
       boolean backlit = Math.max((inkColor >>> 16) & 0xFF, Math.max((inkColor >>> 8) & 0xFF, inkColor & 0xFF)) > 0x20;
       long nowNs = System.nanoTime();
       String familyId = family.getId().toString();
@@ -91,34 +110,38 @@ public final class VehicleReticleRenderer {
             double by = y - dy * offsets[i];
             float alphaScale = alphas[i];
             VehicleReticleGeometry.Frame blurFrame = new VehicleReticleGeometry.Frame(bx, by, pixelsPerUnit, guiScale, boreRiseUnits);
-            VehicleReticleGeometry.INSTANCE.emit(family, channel, blurFrame, (_a0, _a1, _a2) -> {
+            VehicleReticleGeometry.INSTANCE.emit(family, channel, blurFrame, nightVision, (_a0, _a1, _a2) -> {
                int a = Math.round(((_a2 >>> 24) & 0xFF) * alphaScale);
                int faded = (a << 24) | (_a2 & 0x00FFFFFF);
                VehicleReticleRenderer.draw$lambda$1(buffer, matrix, _a0, _a1, faded);
             });
          }
       }
-      VehicleReticleGeometry.INSTANCE.emit(family, channel, frame, (_a0, _a1, _a2) -> VehicleReticleRenderer.draw$lambda$1(buffer, matrix, _a0, _a1, _a2));
+      VehicleReticleGeometry.INSTANCE.emit(family, channel, frame, nightVision, (_a0, _a1, _a2) -> VehicleReticleRenderer.draw$lambda$1(buffer, matrix, _a0, _a1, _a2));
       BufferUploader.drawWithShader(buffer.end());
 
       if (backlit) {
          double px = 1.0 / Math.max(guiScale, 1.0);
          double[][] bloomOffsets = new double[][]{
-            {0.85 * px, 0.0, 0.055},
-            {-0.85 * px, 0.0, 0.055},
-            {0.0, 0.85 * px, 0.055},
-            {0.0, -0.85 * px, 0.055},
-            {1.1 * px, 1.1 * px, 0.025},
-            {-1.1 * px, 1.1 * px, 0.025},
-            {1.1 * px, -1.1 * px, 0.025},
-            {-1.1 * px, -1.1 * px, 0.025}
+            {0.85 * px, 0.0, 0.11},
+            {-0.85 * px, 0.0, 0.11},
+            {0.0, 0.85 * px, 0.11},
+            {0.0, -0.85 * px, 0.11},
+            {1.1 * px, 1.1 * px, 0.05},
+            {-1.1 * px, 1.1 * px, 0.05},
+            {1.1 * px, -1.1 * px, 0.05},
+            {-1.1 * px, -1.1 * px, 0.05},
+            {1.85 * px, 0.0, 0.03},
+            {-1.85 * px, 0.0, 0.03},
+            {0.0, 1.85 * px, 0.03},
+            {0.0, -1.85 * px, 0.03}
          };
          RenderSystem.blendFunc(GlStateManager.SourceFactor.SRC_ALPHA, GlStateManager.DestFactor.ONE);
          buffer.begin(Mode.TRIANGLES, DefaultVertexFormat.POSITION_COLOR);
          for (double[] bo : bloomOffsets) {
             float bloomScale = (float)bo[2];
             VehicleReticleGeometry.Frame bloomFrame = new VehicleReticleGeometry.Frame(x + bo[0], y + bo[1], pixelsPerUnit, guiScale, boreRiseUnits);
-            VehicleReticleGeometry.INSTANCE.emit(family, channel, bloomFrame, (_a0, _a1, _a2) -> {
+            VehicleReticleGeometry.INSTANCE.emit(family, channel, bloomFrame, nightVision, (_a0, _a1, _a2) -> {
                int a = Math.round(((_a2 >>> 24) & 0xFF) * bloomScale);
                int glow = (a << 24) | (_a2 & 0x00FFFFFF);
                VehicleReticleRenderer.draw$lambda$1(buffer, matrix, _a0, _a1, glow);
@@ -146,8 +169,8 @@ public final class VehicleReticleRenderer {
                ((ReticleMark.Text)mark).getAlign(),
                pixelsPerUnit,
                guiScale,
-               var10009 != null ? var10009 : colors.getInk(),
-               colors.getHalo()
+               nightVision ? inkColor : (var10009 != null ? var10009 : inkColor),
+               haloColor
             );
          }
       }
@@ -158,7 +181,7 @@ public final class VehicleReticleRenderer {
          double var30 = sightY + readout.getY() * pixelsPerUnit;
          Integer var31 = readout.getInk();
          this.text(
-            g, var28, var29, var30, readout.getSize(), readout.getAlign(), pixelsPerUnit, guiScale, var31 != null ? var31 : colors.getInk(), colors.getHalo()
+            g, var28, var29, var30, readout.getSize(), readout.getAlign(), pixelsPerUnit, guiScale, nightVision ? inkColor : (var31 != null ? var31 : inkColor), haloColor
          );
       }
 

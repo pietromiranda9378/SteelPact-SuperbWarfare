@@ -125,6 +125,21 @@ object ModTabs {
             .build()
     }
 
+    private val HIDDEN_DUPLICATE_SBW_VEHICLES = setOf(
+        "superbwarfare:a_10a",
+        "superbwarfare:ah_6",
+        "superbwarfare:bmp_2",
+        "superbwarfare:bradley",
+        "superbwarfare:ju_87",
+        "superbwarfare:lav_25",
+        "superbwarfare:lav_ad",
+        "superbwarfare:m_1a_2",
+        "superbwarfare:mi_28",
+        "superbwarfare:t_90a",
+        "superbwarfare:tow",
+        "superbwarfare:ztz_99a"
+    )
+
     @JvmField
     val VEHICLE_TAB: RegistryObject<CreativeModeTab> = TABS.register("vehicle") {
         CreativeModeTab.builder()
@@ -135,7 +150,12 @@ object ModTabs {
                 output.accept(ModItems.CROWBAR.get())
                 output.accept(ModItems.VEHICLE_ASSEMBLING_TABLE.get())
 
-                RegisterContainersEvent.CONTAINERS.forEach { output.accept(it) }
+                RegisterContainersEvent.CONTAINERS
+                    .filter { stack ->
+                        val entityType = stack.tag?.getCompound("BlockEntityTag")?.getString("EntityType") ?: ""
+                        entityType !in HIDDEN_DUPLICATE_SBW_VEHICLES
+                    }
+                    .forEach { output.accept(it) }
 
                 output.accept(ModItems.LUCKY_CONTAINER.get())
                 LuckyContainerBlockItem.LUCKY_CONTAINERS.stream()

@@ -2874,6 +2874,11 @@ public abstract class VehicleEntity extends Entity implements VehiclePropertyMod
    }
 
    public final boolean isLightlyArmored() {
+      String id = this.getType().builtInRegistryHolder().key().location().getPath();
+      if (id.contains("bradley") || id.contains("puma") || id.contains("tunguska")
+          || id.contains("gepard") || id.contains("bmpt") || id.contains("2s19")) {
+         return false;
+      }
       return this.computed().getLightlyArmored();
    }
 

@@ -1,0 +1,28 @@
+{
+  "id": "t_90a",
+  "model_scale": 1.0,
+  "ap_penetration_mm": 580,
+  "chemical_penetration_mm": 850,
+  "fallback_incoming_penetration_mm": 500,
+  "atgm_tandem": true,
+  "impact_tolerance": 0.25,
+  "internal_ray_length": 10,
+  "unboxed_hits_penetrate": false,
+  "min_armor_mm": 18,
+  "strict_armor_gate": true,
+  "sbw_obb": [
+    {
+      "Name": "tank_body_00",
+      "Size": [2.1, 0.78, 3.55],
+      "Position": [0.0, 0.9, -0.2]
+    },
+    {
+      "Name": "tank_turret_01",
+      "Size": [1.9, 0.5, 1.8],
+      "Position": [0.0, 0.45, -0.2],
+      "Part": "Turret",
+      "Transform": "Turret",
+      "Rotation": "Turret"
+    }
+  ]
+}

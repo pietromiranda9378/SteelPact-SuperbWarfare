@@ -1,0 +1,28 @@
+{
+  "id": "m_1a_2",
+  "model_scale": 1.0,
+  "ap_penetration_mm": 560,
+  "chemical_penetration_mm": 750,
+  "fallback_incoming_penetration_mm": 500,
+  "atgm_tandem": false,
+  "impact_tolerance": 0.25,
+  "internal_ray_length": 10,
+  "unboxed_hits_penetrate": false,
+  "min_armor_mm": 22,
+  "strict_armor_gate": true,
+  "sbw_obb": [
+    {
+      "Name": "tank_body_00",
+      "Size": [2.25, 0.85, 3.8],
+      "Position": [0.0, 1.15, -0.2]
+    },
+    {
+      "Name": "tank_turret_01",
+      "Size": [2.06, 0.56, 3.06],
+      "Position": [0.0, 0.49, -0.88],
+      "Part": "Turret",
+      "Transform": "Turret",
+      "Rotation": "Turret"
+    }
+  ]
+}

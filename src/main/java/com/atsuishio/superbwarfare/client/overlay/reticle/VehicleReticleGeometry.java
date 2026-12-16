@@ -82,11 +82,23 @@ public final class VehicleReticleGeometry {
       @NotNull VehicleReticleGeometry.Frame frame,
       @NotNull VehicleReticleGeometry.VertexSink sink
    ) {
+      this.emit(family, channel, frame, false, sink);
+   }
+
+   public final void emit(
+      @NotNull VehicleReticleFamily family,
+      @NotNull ReticleChannel channel,
+      @NotNull VehicleReticleGeometry.Frame frame,
+      boolean nightVision,
+      @NotNull VehicleReticleGeometry.VertexSink sink
+   ) {
       Intrinsics.checkNotNullParameter(family, "family");
       Intrinsics.checkNotNullParameter(channel, "channel");
       Intrinsics.checkNotNullParameter(frame, "frame");
       Intrinsics.checkNotNullParameter(sink, "sink");
       ReticleColors colors = family.colors(channel);
+      int effectiveInk = nightVision ? 0xFFFCFEF9 : colors.getInk();
+      int effectiveHalo = nightVision ? 0xFFD1EE90 : colors.getHalo();
       List marks = family.marks(channel);
       double fringe = 0.7 / frame.getGuiScale();
       Boolean[] halo = new Boolean[]{true, false};
@@ -97,10 +109,10 @@ public final class VehicleReticleGeometry {
          for (ReticleMark mark : (java.lang.Iterable<ReticleMark>)(marks)) {
             int var10000;
             if (halox) {
-               var10000 = colors.getHalo();
+               var10000 = effectiveHalo;
             } else {
                Integer var27 = mark.getInk();
-               var10000 = var27 != null ? var27 : colors.getInk();
+               var10000 = nightVision ? effectiveInk : (var27 != null ? var27 : effectiveInk);
             }
 
             int color = var10000;
