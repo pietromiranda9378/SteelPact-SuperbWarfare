@@ -3779,6 +3779,14 @@
       }
     ]
   },
+  "igla_9k38_active": {
+    "sounds": [
+      {
+        "name": "superbwarfare:gun/igla_9k38/igla_9k38_active",
+        "stream": false
+      }
+    ]
+  },
   "igla_9k38_locking": {
     "sounds": [
       {

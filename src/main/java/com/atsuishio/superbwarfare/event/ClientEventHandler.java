@@ -59,6 +59,7 @@ import com.atsuishio.superbwarfare.network.message.send.AimVillagerMessage;
 import com.atsuishio.superbwarfare.network.message.send.ArtilleryIndicatorFireMessage;
 import com.atsuishio.superbwarfare.network.message.send.LungeMineAttackMessage;
 import com.atsuishio.superbwarfare.network.message.send.MeleeAttackMessage;
+import com.atsuishio.superbwarfare.network.message.send.ManpadsSoundMessage;
 import com.atsuishio.superbwarfare.network.message.send.SeekingWeaponWarningMessage;
 import com.atsuishio.superbwarfare.network.message.send.ShootMessage;
 import com.atsuishio.superbwarfare.network.message.send.VehicleActionInputMessage;
@@ -1311,14 +1312,27 @@ public final class ClientEventHandler {
       lockingPos = null;
       VehicleMainWeaponHudOverlay.lock = false;
       stopVehicleSeekSound(player);
+      if (iglaLockSoundActive) {
+         iglaLockSoundActive = false;
+         lastIglaLockedSoundTick = 0L;
+         MinecraftUtil.sendPacketToServer(new ManpadsSoundMessage(0));
+      }
    }
+
+   private static boolean iglaLockSoundActive = false;
+   private static long lastIglaLockedSoundTick = 0L;
 
    public final void playLockingSound(@NotNull GunData data, @NotNull Player player) {
       Intrinsics.checkNotNullParameter(data, "data");
       Intrinsics.checkNotNullParameter(player, "player");
       SoundInfo soundInfo = data.get(GunProp.SOUND_INFO);
       SoundEvent sound = soundInfo.getLocking();
-      player.playSound(sound, 2.0F, 1.0F);
+      if (sound == ModSounds.IGLA_LOCKING.get()) {
+         iglaLockSoundActive = true;
+         MinecraftUtil.sendPacketToServer(new ManpadsSoundMessage(1));
+      } else {
+         player.playSound(sound, 2.0F, 1.0F);
+      }
    }
 
    public final void playLockedSound(@NotNull GunData data, @NotNull Player player) {
@@ -1326,7 +1340,16 @@ public final class ClientEventHandler {
       Intrinsics.checkNotNullParameter(player, "player");
       SoundInfo soundInfo = data.get(GunProp.SOUND_INFO);
       SoundEvent sound = soundInfo.getLocked();
-      player.playSound(sound, 2.0F, 1.0F);
+      if (sound == ModSounds.IGLA_LOCKED.get()) {
+         iglaLockSoundActive = true;
+         long now = player.level().getGameTime();
+         if (now - lastIglaLockedSoundTick >= 74L) {
+            lastIglaLockedSoundTick = now;
+            MinecraftUtil.sendPacketToServer(new ManpadsSoundMessage(2));
+         }
+      } else {
+         player.playSound(sound, 2.0F, 1.0F);
+      }
    }
 
    public final boolean noClip(@NotNull Entity entity, @NotNull Entity e) {

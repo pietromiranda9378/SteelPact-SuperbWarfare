@@ -13,7 +13,7 @@
   "ZoomReload": false,
   "SeekTime": 20,
   "SeekAngle": 10,
-  "SeekRange": 256,
+  "SeekRange": 1280,
   "CanGuidedByRadar": false,
   "AffectedByStealthTarget": false,
   "MaxTargetHeight": 64,

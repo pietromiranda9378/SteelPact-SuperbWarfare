@@ -113,6 +113,9 @@ object ModSounds {
     @JvmField val IGLA_FIRE_1P = register("igla_9k38_fire_1p")
     @JvmField val IGLA_FIRE_3P = register("igla_9k38_fire_3p")
     @JvmField val IGLA_FAR = register("igla_9k38_far")
+    @JvmField val IGLA_ACTIVE = register("igla_9k38_active")
+    @JvmField val IGLA_LOCKING = register("igla_9k38_locking")
+    @JvmField val IGLA_LOCKED = register("igla_9k38_locked")
 
     @JvmField val JAVELIN_FIRE_1P = register("javelin_fire_1p")
     @JvmField val JAVELIN_FIRE_3P = register("javelin_fire_3p")

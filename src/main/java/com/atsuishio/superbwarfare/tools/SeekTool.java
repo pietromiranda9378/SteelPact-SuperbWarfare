@@ -1,6 +1,7 @@
 package com.atsuishio.superbwarfare.tools;
 
 import com.atsuishio.superbwarfare.client.ClientSyncedEntityHandler;
+import com.atsuishio.superbwarfare.client.FarVehicleClient;
 import com.atsuishio.superbwarfare.entity.projectile.SmokeDecoyEntity;
 import com.atsuishio.superbwarfare.entity.vehicle.DroneEntity;
 import com.atsuishio.superbwarfare.entity.vehicle.base.VehicleEntity;
@@ -392,6 +393,12 @@ public class SeekTool {
                     stream = Stream.concat(stream, clientEntities.stream());
                 }
             }
+            if (entity.level().isClientSide) {
+                var farVehicles = FarVehicleClient.getFarVehicleEntities();
+                if (!farVehicles.isEmpty()) {
+                    stream = Stream.concat(stream, farVehicles.stream());
+                }
+            }
             return stream.filter(e -> {
                         for (var f : this.filters) {
                             if (!f.test(e)) return false;
@@ -409,6 +416,12 @@ public class SeekTool {
                 var clientEntities = ClientSyncedEntityHandler.getSyncedHostileEntities(entity.level());
                 if (!clientEntities.isEmpty()) {
                     stream = Stream.concat(stream, clientEntities.stream());
+                }
+            }
+            if (entity.level().isClientSide) {
+                var farVehicles = FarVehicleClient.getFarVehicleEntities();
+                if (!farVehicles.isEmpty()) {
+                    stream = Stream.concat(stream, farVehicles.stream());
                 }
             }
             return stream.filter(e -> {
@@ -449,6 +462,12 @@ public class SeekTool {
                 var clientEntities = ClientSyncedEntityHandler.getSyncedHostileEntities(entity.level());
                 if (!clientEntities.isEmpty()) {
                     stream = Stream.concat(stream, clientEntities.stream());
+                }
+            }
+            if (entity.level().isClientSide) {
+                var farVehicles = FarVehicleClient.getFarVehicleEntities();
+                if (!farVehicles.isEmpty()) {
+                    stream = Stream.concat(stream, farVehicles.stream());
                 }
             }
             return stream.filter(e -> {

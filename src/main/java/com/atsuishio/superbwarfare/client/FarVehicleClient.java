@@ -61,6 +61,22 @@ public final class FarVehicleClient {
       return store;
    }
 
+   @NotNull
+   public static final java.util.List<VehicleEntity> getFarVehicleEntities() {
+      ClientLevel current = level;
+      if (copies.isEmpty()) {
+         return java.util.Collections.emptyList();
+      }
+      java.util.ArrayList<VehicleEntity> list = new java.util.ArrayList<>(copies.size());
+      for (FarVehicleClient.Copy copy : copies.values()) {
+         VehicleEntity entity = copy.getEntity();
+         if (entity != null && (current == null || current.getEntity(entity.getId()) == null)) {
+            list.add(entity);
+         }
+      }
+      return list;
+   }
+
    public final double time(float partialTick) {
       return (double)clock + partialTick;
    }

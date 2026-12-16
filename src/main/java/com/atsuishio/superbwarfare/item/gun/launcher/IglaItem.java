@@ -18,11 +18,16 @@ import com.atsuishio.superbwarfare.tools.blast.TntEquivalents;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.sounds.SoundSource;
 import net.minecraft.util.Mth;
 import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Rarity;
 import net.minecraft.world.level.Level;
+import com.atsuishio.superbwarfare.init.ModItems;
+import com.atsuishio.superbwarfare.network.message.send.ManpadsSoundMessage;
 import net.minecraftforge.network.PacketDistributor;
 import org.jetbrains.annotations.NotNull;
 import org.joml.Vector3d;
@@ -44,6 +49,29 @@ public class IglaItem extends GunGeoItem {
     @Override
     public boolean useSpecialFireProcedure(@NotNull GunData data) {
         return true;
+    }
+
+    @Override
+    public void inventoryTick(@NotNull ItemStack stack, @NotNull Level level, @NotNull Entity entity, int slotId, boolean isSelected) {
+        super.inventoryTick(stack, level, entity, slotId, isSelected);
+        if (level.isClientSide || !(entity instanceof Player player) || !(level instanceof ServerLevel serverLevel)) {
+            return;
+        }
+        var tag = player.getPersistentData();
+        boolean holdingIgla = player.getMainHandItem() == stack;
+        if (holdingIgla) {
+            long now = serverLevel.getGameTime();
+            if (!tag.getBoolean("sbw_igla_active") || now - tag.getLong("sbw_igla_active_tick") >= 58L) {
+                tag.putBoolean("sbw_igla_active", true);
+                tag.putLong("sbw_igla_active_tick", now);
+                serverLevel.playSound(null, player.getX(), player.getY(), player.getZ(), ModSounds.IGLA_ACTIVE.get(), SoundSource.PLAYERS, 1.1F, 1.0F);
+            }
+        } else if (tag.getBoolean("sbw_igla_active") && !player.getMainHandItem().is(ModItems.IGLA_9K38.get())) {
+            tag.putBoolean("sbw_igla_active", false);
+            ManpadsSoundMessage.Companion.stopNearby(serverLevel, player.getX(), player.getY(), player.getZ(), ModSounds.IGLA_ACTIVE.get());
+            ManpadsSoundMessage.Companion.stopNearby(serverLevel, player.getX(), player.getY(), player.getZ(), ModSounds.IGLA_LOCKING.get());
+            ManpadsSoundMessage.Companion.stopNearby(serverLevel, player.getX(), player.getY(), player.getZ(), ModSounds.IGLA_LOCKED.get());
+        }
     }
 
     @Override
