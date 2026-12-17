@@ -314,7 +314,7 @@ private fun registerPayloads() {
     )
     playToServer<FarTerrainAck>(serverSchema(id = 78, limits = PacketLimitProfiles.FAR_TERRAIN_CONTROL, owner = "vehicle.far_terrain", feature = "far_terrain", since = 26, rate = 20, burst = 40))
     playToClient<FarProjectileStateMessage>(clientSchema(id = 79, delivery = PacketDelivery.RELIABLE_EDGE, priority = PacketPriority.P1, owner = "projectile.far_simulation", feature = "far_projectile_pause", since = 28))
-    playToServer<ManpadsSoundMessage>(serverSchema(id = 87, delivery = PacketDelivery.REPLACEABLE_PRESENTATION, priority = PacketPriority.P2, owner = "weapon.seeker", rate = 20, burst = 40))
+    playToServer<ManpadsSoundMessage>(serverSchema(id = 98, delivery = PacketDelivery.REPLACEABLE_PRESENTATION, priority = PacketPriority.P2, owner = "weapon.seeker", rate = 20, burst = 40))
     playToClient<FriendlyVehicleStateMessage>(
         clientSchema(
             id = 80,
@@ -383,7 +383,7 @@ private fun registerPayloads() {
     )
     playToClient<FarActorFrameMessage>(
         clientSchema(
-            id = 86,
+            id = 99,
             limits = PacketLimitProfiles.FAR_RENDER,
             delivery = PacketDelivery.LATEST_SNAPSHOT,
             priority = PacketPriority.P3,
