@@ -106,7 +106,7 @@ public final class VehicleSystemsHud {
                   g.fill(x + 39, y, x + 40, y + layout.getSlotHeight(), color);
                }
 
-               String assignment = system.getPrimary() && system.getSecondary() ? "1 / 2" : (system.getPrimary() ? "1" : (system.getSecondary() ? "2" : ""));
+               String assignment = String.valueOf(system.getDisplayNumber());
                if (system.getMultiplier() > 1) {
                   String count = "x" + system.getMultiplier();
                   g.drawString(font, count, x + layout.getSlotWidth() - 1 - font.width(count), y - 11, -1380364, true);
