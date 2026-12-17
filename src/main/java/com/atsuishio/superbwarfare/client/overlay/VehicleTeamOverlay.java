@@ -239,6 +239,9 @@ public final class VehicleTeamOverlay extends CommonOverlay {
                   }
 
                   String range = FormatTool.format1D(entityRange, "M");
+                  if (color == -1 && com.atsuishio.superbwarfare.compat.SteelPactFactionBridge.areFriendly($this$render.getGui().getMinecraft().player, lookingEntity)) {
+                     color = 0x55FF55;
+                  }
                   int argb = 0xFF000000 | color;
                   $this$render.getGuiGraphics().drawString(font, (Component)Component.literal(range), -font.width(range) / 2, 7, color, false);
                   RenderHelper.fill($this$render.getGuiGraphics(), RenderType.guiOverlay(), -40.5F, -2.0F, 40.5F, 2.0F, 0.0F, Integer.MIN_VALUE);

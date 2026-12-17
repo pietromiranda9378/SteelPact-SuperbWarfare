@@ -810,6 +810,9 @@ public final class RwrDisplayState {
       }
 
       private final boolean isSameTeam(VehicleEntity selfVehicle, Entity selfCrew, VehicleEntity other) {
+         if (com.atsuishio.superbwarfare.compat.SteelPactFactionBridge.areFriendly(selfCrew != null ? selfCrew : selfVehicle, other)) {
+            return true;
+         }
          if (selfVehicle.getTeam() != null && other.isAlliedTo(selfVehicle)) {
             return true;
          } else {

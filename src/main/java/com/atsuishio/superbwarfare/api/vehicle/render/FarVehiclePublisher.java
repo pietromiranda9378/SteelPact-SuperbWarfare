@@ -255,6 +255,8 @@ public final class FarVehiclePublisher {
    private final boolean isAlliedObserver(VehicleEntity vehicle, ServerPlayer viewer) {
       if (viewer.getRootVehicle() == vehicle) {
          return true;
+      } else if (com.atsuishio.superbwarfare.compat.SteelPactFactionBridge.areFriendly(viewer, vehicle)) {
+         return true;
       } else {
          Team var10000 = viewer.getTeam();
          if (var10000 == null) {

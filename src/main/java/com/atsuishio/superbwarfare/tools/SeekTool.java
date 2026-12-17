@@ -2,6 +2,7 @@ package com.atsuishio.superbwarfare.tools;
 
 import com.atsuishio.superbwarfare.client.ClientSyncedEntityHandler;
 import com.atsuishio.superbwarfare.client.FarVehicleClient;
+import com.atsuishio.superbwarfare.compat.SteelPactFactionBridge;
 import com.atsuishio.superbwarfare.entity.projectile.SmokeDecoyEntity;
 import com.atsuishio.superbwarfare.entity.vehicle.DroneEntity;
 import com.atsuishio.superbwarfare.entity.vehicle.base.VehicleEntity;
@@ -230,7 +231,9 @@ public class SeekTool {
      */
     public static final BiPredicate<Entity, Entity> IN_SAME_TEAM = (self, target) -> {
         if (self == null || target == null) return false;
-        return self == target || (target.getTeam() != null && !TDMSavedData.enabledTDM(target) && target.getTeam() == self.getTeam());
+        if (self == target) return true;
+        if (SteelPactFactionBridge.areFriendly(self, target)) return true;
+        return target.getTeam() != null && !TDMSavedData.enabledTDM(target) && target.getTeam() == self.getTeam();
     };
 
     /**

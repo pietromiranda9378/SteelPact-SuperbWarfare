@@ -813,6 +813,9 @@ public final class RadarDisplayState {
       }
 
       private final boolean isFriendly(VehicleEntity selfVehicle, Entity selfCrew, Entity target) {
+         if (com.atsuishio.superbwarfare.compat.SteelPactFactionBridge.areFriendly(selfCrew != null ? selfCrew : selfVehicle, target)) {
+            return true;
+         }
          if (selfVehicle.getTeam() != null && target.isAlliedTo(selfVehicle)) {
             return true;
          } else {
