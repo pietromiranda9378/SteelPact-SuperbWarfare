@@ -94,7 +94,18 @@ object TaczAircraftDamage {
                 0.2f
             }
         }
-        return if (id in fiftyCalibreAmmoIds) 2.5f else 0.2f
+        if (id in fiftyCalibreAmmoIds) return 2.5f
+        val p = ammoId?.path?.lowercase(Locale.ROOT) ?: return 0.2f
+        return when {
+            "20x" in p || "20mm" in p -> 5.5f
+            "145x114" in p || "14_5" in p -> 4.0f
+            "50bmg" in p || "127x99" in p || "127x108" in p || "12.7x108" in p -> 2.5f
+            "408" in p || "338" in p || "300wm" in p || "300_win" in p -> 1.4f
+            "762x54" in p || "762x51" in p || "308" in p || "3006" in p || "30_06" in p || "792x57" in p || "68x51" in p || "creedmoor" in p -> 0.9f
+            "556" in p || "223" in p || "545" in p || "58x42" in p || "762x39" in p || "300blk" in p || "9x39" in p -> 0.5f
+            "57x28" in p || "46x30" in p -> 0.35f
+            else -> 0.15f
+        }
     }
 
     @JvmStatic
