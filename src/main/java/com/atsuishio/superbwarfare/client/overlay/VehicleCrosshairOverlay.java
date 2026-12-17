@@ -761,9 +761,10 @@ public final class VehicleCrosshairOverlay extends CommonOverlay {
          );
       double boreRise = solutionElevationDegrees == null ? 0.0 : VehicleReticleGeometry.INSTANCE.boreRiseUnits(family.getScale(), solutionElevationDegrees);
       boolean nightVision = !ClientEventHandler.activeThermalImaging
-         && entity.computed().getHasNVD()
-         && minecraft.player != null
-         && (minecraft.player.hasEffect(net.minecraft.world.effect.MobEffects.NIGHT_VISION) || minecraft.gameRenderer.currentEffect() != null);
+         && (ClientEventHandler.activeVehicleNvd
+            || (entity.computed().getHasNVD()
+               && minecraft.player != null
+               && (minecraft.player.hasEffect(net.minecraft.world.effect.MobEffects.NIGHT_VISION) || minecraft.gameRenderer.currentEffect() != null)));
       VehicleReticleRenderer.INSTANCE
          .draw(
             $this$drawSightReticle.getGuiGraphics(),

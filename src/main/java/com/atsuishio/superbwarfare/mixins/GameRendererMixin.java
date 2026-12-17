@@ -220,12 +220,15 @@ public class GameRendererMixin {
          }
 
          SeatInfo seat = seats.get(index);
-         if (seat.hasThermalImaging) {
+         if (com.atsuishio.superbwarfare.tools.VehicleOpticsPolicy.seatHasThermal(vehicle, seat)) {
             hasThermalImagingVehicle = true;
          }
       }
 
-      if (ClientEventHandler.activeThermalImaging || ClientEventHandler.hasThermalImagingGoggles() || hasThermalImagingVehicle) {
+      if (ClientEventHandler.activeVehicleNvd && !ClientEventHandler.activeThermalImaging) {
+         cir.cancel();
+         cir.setReturnValue(1.0F);
+      } else if (ClientEventHandler.activeThermalImaging || ClientEventHandler.hasThermalImagingGoggles() || hasThermalImagingVehicle) {
          cir.cancel();
          cir.setReturnValue(pLivingEntity.hasEffect(MobEffects.NIGHT_VISION) ? 1.0F : 0.0F);
       }

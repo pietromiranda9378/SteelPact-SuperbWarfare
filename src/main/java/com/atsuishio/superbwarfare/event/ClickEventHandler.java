@@ -290,18 +290,31 @@ public final class ClickEventHandler {
 
    private final void handleThermalPress(Player player) {
       Entity vehicle = player.getVehicle();
-      if (vehicle instanceof VehicleEntity) {
-         int index = ((VehicleEntity)vehicle).getSeatIndex((Entity)player);
-         SeatInfo var10000 = (SeatInfo)CollectionsKt.getOrNull(((VehicleEntity)vehicle).computed().seats(), index);
-         if (var10000 != null) {
-            SeatInfo seat = var10000;
-            if (seat.hasThermalImaging) {
-               ClientEventHandler.activeThermalImaging = !ClientEventHandler.activeThermalImaging;
-               if (ClientEventHandler.activeThermalImaging) {
-                  player.playSound((SoundEvent)ModSounds.CANNON_ZOOM_IN.get());
-               } else {
-                  player.playSound((SoundEvent)ModSounds.CANNON_ZOOM_OUT.get());
-               }
+      if (vehicle instanceof VehicleEntity veh) {
+         int index = veh.getSeatIndex((Entity)player);
+         SeatInfo seat = (SeatInfo)CollectionsKt.getOrNull(veh.computed().seats(), index);
+         boolean hasThermal = com.atsuishio.superbwarfare.tools.VehicleOpticsPolicy.seatHasThermal(veh, seat);
+         if (hasThermal) {
+            if (!ClientEventHandler.activeVehicleNvd && !ClientEventHandler.activeThermalImaging) {
+               ClientEventHandler.activeVehicleNvd = true;
+               ClientEventHandler.activeThermalImaging = false;
+               player.playSound((SoundEvent)ModSounds.NIGHT_VISION_ACTIVATE.get());
+            } else if (ClientEventHandler.activeVehicleNvd && !ClientEventHandler.activeThermalImaging) {
+               ClientEventHandler.activeVehicleNvd = false;
+               ClientEventHandler.activeThermalImaging = true;
+               player.playSound((SoundEvent)ModSounds.CANNON_ZOOM_IN.get());
+            } else {
+               ClientEventHandler.activeVehicleNvd = false;
+               ClientEventHandler.activeThermalImaging = false;
+               player.playSound((SoundEvent)ModSounds.CANNON_ZOOM_OUT.get());
+            }
+         } else if (com.atsuishio.superbwarfare.tools.VehicleOpticsPolicy.vehicleHasNvd(veh)) {
+            ClientEventHandler.activeThermalImaging = false;
+            ClientEventHandler.activeVehicleNvd = !ClientEventHandler.activeVehicleNvd;
+            if (ClientEventHandler.activeVehicleNvd) {
+               player.playSound((SoundEvent)ModSounds.NIGHT_VISION_ACTIVATE.get());
+            } else {
+               player.playSound((SoundEvent)ModSounds.CANNON_ZOOM_OUT.get());
             }
          }
       } else if (!VehicleControlBindings.isActive()) {

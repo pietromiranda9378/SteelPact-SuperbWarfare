@@ -420,6 +420,8 @@ public final class ClientEventHandler {
    @JvmField
    public static boolean activeThermalImaging;
    @JvmField
+   public static boolean activeVehicleNvd;
+   @JvmField
    public static double fov = 70.0;
    @JvmField
    @Nullable
@@ -552,22 +554,36 @@ public final class ClientEventHandler {
    public final void handleThermalImaging(@NotNull Player player) {
       Intrinsics.checkNotNullParameter(player, "player");
       boolean hasThermalImagingGoggles = hasThermalImagingGoggles();
+      boolean inVehicle = false;
       Entity vehicle = player.getVehicle();
-      if (vehicle instanceof VehicleEntity) {
-         int index = ((VehicleEntity)vehicle).getSeatIndex((Entity)player);
+      if (vehicle instanceof VehicleEntity veh) {
+         inVehicle = true;
+         int index = veh.getSeatIndex((Entity)player);
          if (index != -1) {
-            SeatInfo seat = (SeatInfo)CollectionsKt.getOrNull(((VehicleEntity)vehicle).computed().seats(), index);
-            if (seat != null && seat.hasThermalImaging) {
+            SeatInfo seat = (SeatInfo)CollectionsKt.getOrNull(veh.computed().seats(), index);
+            if (com.atsuishio.superbwarfare.tools.VehicleOpticsPolicy.seatHasThermal(veh, seat)) {
                hasThermalImagingGoggles = true;
             }
          }
+      } else {
+         activeVehicleNvd = false;
       }
 
-      if (!activeThermalImaging || !hasThermalImagingGoggles) {
+      if (activeThermalImaging && hasThermalImagingGoggles) {
+         activeVehicleNvd = false;
+         if (Minecraft.getInstance().gameRenderer.currentEffect() == null) {
+            turnOnThermalImaging();
+         }
+      } else if (activeVehicleNvd && inVehicle) {
          activeThermalImaging = false;
+         ThermalShaderHandler.Companion.setActive(false);
+         if (Minecraft.getInstance().gameRenderer.currentEffect() == null) {
+            MinecraftUtil.getMc().gameRenderer.loadEffect(Mod.Companion.loc("shaders/post/night_vision.json"));
+         }
+      } else {
+         activeThermalImaging = false;
+         activeVehicleNvd = false;
          turnOffThermalImaging();
-      } else if (Minecraft.getInstance().gameRenderer.currentEffect() == null) {
-         turnOnThermalImaging();
       }
 
       boolean active = ((PlayerVariable)player.getCapability(ModCapabilities.PLAYER_VARIABLE, null).orElse(new PlayerVariable())).getActiveThermalImaging();
