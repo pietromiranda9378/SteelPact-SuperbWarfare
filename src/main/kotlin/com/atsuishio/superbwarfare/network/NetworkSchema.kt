@@ -76,7 +76,7 @@ object PacketLimitProfiles {
 
 object NetworkPacketManifest {
     const val PROTOCOL_VERSION = 67
-    const val EXPECTED_PACKET_COUNT = 98
+    const val EXPECTED_PACKET_COUNT = 100
     private const val DATASET_HARD_MAX_BYTES = 1_048_576
 
     private val byId = LinkedHashMap<Int, RegisteredPacketSchema>()
