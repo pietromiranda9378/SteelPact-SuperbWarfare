@@ -4,7 +4,7 @@
  "Title": "T-72B: K-10T collimator sight",
  "Scale": {"Units": "ussr_thousandth", "RatedMagnification": 2.0},
  "Stroke": 0.8921,
- "Day": {"Ink": "#FFFFB21E", "Halo": "#A0000000"},
+ "Day": {"Ink": "#FF000000", "Halo": "#00000000"},
  "Thermal": {"Ink": "#FFFFB21E", "Halo": "#A0000000"},
  "Marks": [
   {"Circle": [0.0, 0.0, 121.9947], "Anchor": "Bore"},

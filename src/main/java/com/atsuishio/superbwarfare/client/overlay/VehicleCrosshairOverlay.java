@@ -112,6 +112,8 @@ public final class VehicleCrosshairOverlay extends CommonOverlay {
    private static final Map<String, ResourceLocation> CROSSHAIR_MAP;
    @NotNull
    private static final ResourceLocation TANK_GUNNER_VIGNETTE = Mod.Companion.loc("textures/overlay/vehicle/tank_gunner_vignette.png");
+   @NotNull
+   private static final ResourceLocation TV_FRAME = Mod.Companion.loc("textures/overlay/vehicle/land/tv_frame.png");
    private static float scopeScale = 1.0F;
    private static final float THIRD_CROSS_CORE_GUI_PX = 0.56F;
    private static final float THIRD_CROSS_GAP_GUI_PX = 4.0F;
@@ -962,6 +964,14 @@ public final class VehicleCrosshairOverlay extends CommonOverlay {
 
       int sw = context.getScreenWidth();
       int sh = context.getScreenHeight();
+      if (isDigitalScreenGunner(vehicle)) {
+         RenderSystem.enableBlend();
+         RenderSystem.defaultBlendFunc();
+         RenderSystem.setShaderColor(1.0F, 1.0F, 1.0F, 1.0F);
+         context.getGuiGraphics().blit(TV_FRAME, 0, 0, sw, sh, 0.0F, 0.0F, 1920, 1080, 1920, 1080);
+         return;
+      }
+
       float padX = sw * 0.15F;
       float padY = sh * 0.15F;
       float dx = Mth.clamp(reticleX - sw / 2.0F, -padX, padX);
@@ -975,6 +985,19 @@ public final class VehicleCrosshairOverlay extends CommonOverlay {
       RenderSystem.defaultBlendFunc();
       RenderSystem.setShaderColor(1.0F, 1.0F, 1.0F, 1.0F);
       context.getGuiGraphics().blit(TANK_GUNNER_VIGNETTE, drawX, drawY, drawW, drawH, 0.0F, 0.0F, 1024, 571, 1024, 571);
+   }
+
+   private static boolean isDigitalScreenGunner(VehicleEntity vehicle) {
+      String id = vehicle.getType().builtInRegistryHolder().key().location().getPath().toLowerCase(java.util.Locale.ROOT);
+      return id.contains("bmp2m") || id.contains("bmp3m") || id.contains("bmd_3") || id.contains("bmd_4")
+          || id.contains("bmpt") || id.contains("btr80a") || id.contains("btr_82a") || id.contains("btr_90") || id.contains("btr_4")
+          || id.contains("t90") || id.contains("t80bvm") || id.contains("t72b3") || id.contains("t14") || id.contains("t15")
+          || id.contains("m1a2") || id.contains("m1_abrams_elite") || id.contains("m2a2") || id.contains("m3a3") || id.contains("stryker")
+          || id.contains("puma") || id.contains("lynx") || id.contains("boxer") || id.contains("challenger")
+          || id.contains("leclerc") || id.contains("leopard_2") || id.contains("strv_122") || id.contains("ztz99")
+          || id.contains("zbd_04") || id.contains("zbd_05") || id.contains("vt_4") || id.contains("k2a1") || id.contains("type_10")
+          || id.contains("merkava_mk4") || id.contains("tunguska") || id.contains("gepard") || id.contains("2s19")
+          || id.contains("2s25") || id.contains("pzh_2000") || id.contains("lav_3") || id.contains("amx_10rc") || id.contains("vbci");
    }
 
    private final void renderHelicopterBarrelCross(RenderContext $this$renderHelicopterBarrelCross, VehicleEntity entity, int seatIndex) {

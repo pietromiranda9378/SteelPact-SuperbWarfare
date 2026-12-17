@@ -33,6 +33,8 @@ public final class VehicleReticleRenderer {
    private static double lastBlurX;
    private static double lastBlurY;
    private static long lastBlurTimeNs;
+   public static volatile float bloomMultiplier = 1.0F;
+   public static volatile float motionBlurMultiplier = 1.0F;
 
    private VehicleReticleRenderer() {
    }
@@ -77,14 +79,15 @@ public final class VehicleReticleRenderer {
       VehicleReticleGeometry.Frame frame = new VehicleReticleGeometry.Frame(x, y, pixelsPerUnit, guiScale, boreRiseUnits);
       ReticleColors colors = family.colors(channel);
       int inkColor = nightVision ? 0xFFFCFEF9 : colors.getInk();
-      int haloColor = nightVision ? 0xFFD1EE90 : colors.getHalo();
       boolean backlit = Math.max((inkColor >>> 16) & 0xFF, Math.max((inkColor >>> 8) & 0xFF, inkColor & 0xFF)) > 0x20;
+      int haloColor = !backlit ? 0x00000000 : (nightVision ? 0xFFD1EE90 : colors.getHalo());
       long nowNs = System.nanoTime();
       String familyId = family.getId().toString();
       double dx = x - lastBlurX;
       double dy = y - lastBlurY;
       double moveDist = Math.hypot(dx, dy);
       boolean drawBlur = backlit
+         && motionBlurMultiplier > 0.01F
          && familyId.equals(lastBlurFamily)
          && (nowNs - lastBlurTimeNs) < 120_000_000L
          && moveDist > 0.25
@@ -108,7 +111,7 @@ public final class VehicleReticleRenderer {
          for (int i = 0; i < offsets.length; i++) {
             double bx = x - dx * offsets[i];
             double by = y - dy * offsets[i];
-            float alphaScale = alphas[i];
+            float alphaScale = Math.min(1.0F, alphas[i] * motionBlurMultiplier);
             VehicleReticleGeometry.Frame blurFrame = new VehicleReticleGeometry.Frame(bx, by, pixelsPerUnit, guiScale, boreRiseUnits);
             VehicleReticleGeometry.INSTANCE.emit(family, channel, blurFrame, nightVision, (_a0, _a1, _a2) -> {
                int a = Math.round(((_a2 >>> 24) & 0xFF) * alphaScale);
@@ -120,7 +123,7 @@ public final class VehicleReticleRenderer {
       VehicleReticleGeometry.INSTANCE.emit(family, channel, frame, nightVision, (_a0, _a1, _a2) -> VehicleReticleRenderer.draw$lambda$1(buffer, matrix, _a0, _a1, _a2));
       BufferUploader.drawWithShader(buffer.end());
 
-      if (backlit) {
+      if (backlit && bloomMultiplier > 0.01F) {
          double px = 1.0 / Math.max(guiScale, 1.0);
          double[][] bloomOffsets = new double[][]{
             {0.85 * px, 0.0, 0.11},
@@ -139,7 +142,7 @@ public final class VehicleReticleRenderer {
          RenderSystem.blendFunc(GlStateManager.SourceFactor.SRC_ALPHA, GlStateManager.DestFactor.ONE);
          buffer.begin(Mode.TRIANGLES, DefaultVertexFormat.POSITION_COLOR);
          for (double[] bo : bloomOffsets) {
-            float bloomScale = (float)bo[2];
+            float bloomScale = Math.min(1.0F, (float)bo[2] * bloomMultiplier);
             VehicleReticleGeometry.Frame bloomFrame = new VehicleReticleGeometry.Frame(x + bo[0], y + bo[1], pixelsPerUnit, guiScale, boreRiseUnits);
             VehicleReticleGeometry.INSTANCE.emit(family, channel, bloomFrame, nightVision, (_a0, _a1, _a2) -> {
                int a = Math.round(((_a2 >>> 24) & 0xFF) * bloomScale);

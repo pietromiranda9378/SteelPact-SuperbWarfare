@@ -3478,6 +3478,10 @@ public abstract class VehicleEntity extends Entity implements VehiclePropertyMod
                      if (var12 != null) {
                         GunData weapon = var12;
                         if (this.setWeaponSlotIndex(seatIndex, VehicleWeaponSlot.PRIMARY, typeIndex)) {
+                           Integer sec = this.vehicleWeaponRuntime.resolvedSecondaryIndex(seatIndex, candidates, typeIndex);
+                           if (sec != null && sec == typeIndex && currentIndex >= 0) {
+                              this.setWeaponSlotIndex(seatIndex, VehicleWeaponSlot.SECONDARY, currentIndex);
+                           }
                            SoundEvent sound = weapon.get(GunProp.SOUND_INFO).getChange();
                            if (sound != null) {
                               this.level().playSound(null, this, sound, this.getSoundSource(), 1.0F, 1.0F);

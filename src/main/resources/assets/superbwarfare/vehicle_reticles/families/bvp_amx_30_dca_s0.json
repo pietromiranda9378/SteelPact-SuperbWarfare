@@ -4,7 +4,7 @@
  "Title": "AMX-30 DCA: AMX-30 DCA optical anti-aircraft sight",
  "Scale": {"Units": "nato_mil", "RatedMagnification": 2.0},
  "Stroke": 0.8326,
- "Day": {"Ink": "#FFFFB21E", "Halo": "#A0000000"},
+ "Day": {"Ink": "#FF000000", "Halo": "#00000000"},
  "Thermal": {"Ink": "#FFF4F4F4", "Halo": "#B0000000"},
  "Marks": [
   {"Circle": [0.0, 0.0, 94.0459]},

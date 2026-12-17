@@ -99,9 +99,13 @@ public final class VehicleReticleGeometry {
       ReticleColors colors = family.colors(channel);
       int effectiveInk = nightVision ? 0xFFFCFEF9 : colors.getInk();
       int effectiveHalo = nightVision ? 0xFFD1EE90 : colors.getHalo();
+      boolean isDarkInk = Math.max((effectiveInk >>> 16) & 0xFF, Math.max((effectiveInk >>> 8) & 0xFF, effectiveInk & 0xFF)) <= 0x20;
+      if (isDarkInk) {
+         effectiveHalo = 0x00000000;
+      }
       List marks = family.marks(channel);
       double fringe = 0.7 / frame.getGuiScale();
-      Boolean[] halo = new Boolean[]{true, false};
+      Boolean[] halo = isDarkInk ? new Boolean[]{false} : new Boolean[]{true, false};
 
       for (boolean halox : CollectionsKt.listOf(halo)) {
          double extra = halox ? 1.8 / frame.getGuiScale() : 0.0;

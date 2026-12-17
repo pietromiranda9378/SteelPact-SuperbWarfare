@@ -290,18 +290,21 @@ public final class VehicleBeltScreen extends Screen {
       int perPage = this.rowsPerPage();
 
       for (VehicleBeltScreen.Row row : CollectionsKt.take(CollectionsKt.drop(this.rows, this.page * perPage), perPage)) {
+         graphics.fill(left - 6, y - 4, left + 328, y + 79, 0xA012161E);
+         graphics.renderOutline(left - 6, y - 4, 334, 83, 0xFF334155);
+
          VehicleBeltSelection.Belt s;
          String var18;
          GuiGraphics var10000;
          Font var10001;
          label37: {
-            graphics.drawString(super.font, row.getName(), left, y, 16777215);
+            graphics.drawString(super.font, row.getName(), left, y, 0xFFF8FAFC);
             VehicleBeltSelection.Belt p = row.getBelts().get(row.getPrimary());
-            graphics.drawString(super.font, "Primary", left, y + 18, 12632256);
-            graphics.drawCenteredString(super.font, this.display(p.getName()), left + 195, y + 18, 16769152);
+            graphics.drawString(super.font, "Primary", left, y + 18, 0xFF94A3B8);
+            graphics.drawCenteredString(super.font, this.display(p.getName()), left + 195, y + 18, 0xFFFFE070);
             s = (VehicleBeltSelection.Belt)CollectionsKt.getOrNull(row.getBelts(), row.getSecondary());
-            graphics.drawString(super.font, this.trim(this.sequence(p)), left + 8, y + 34, 13684944);
-            graphics.drawString(super.font, "Secondary", left, y + 52, 12632256);
+            this.drawBeltStrip(graphics, p, left + 72, y + 34, 246);
+            graphics.drawString(super.font, "Secondary", left, y + 52, 0xFF94A3B8);
             var10000 = graphics;
             var10001 = super.font;
             if (s != null) {
@@ -325,13 +328,49 @@ public final class VehicleBeltScreen extends Screen {
 
          var10000.drawCenteredString(var10001, var18, left + 195, y + 52, s == null ? 8421504 : 16769152);
          if (s != null) {
-            graphics.drawString(super.font, this.trim(this.sequence(s)), left + 8, y + 68, 13684944);
+            this.drawBeltStrip(graphics, s, left + 72, y + 68, 246);
          }
 
          y += 84;
       }
 
       super.render(graphics, mouseX, mouseY, partialTick);
+   }
+
+   private final void drawBeltStrip(GuiGraphics graphics, VehicleBeltSelection.Belt belt, int x, int y, int maxWidth) {
+      int cx = x;
+      List<VehicleBeltSelection.BeltRound> rounds = belt.getRounds();
+      if (rounds.isEmpty()) return;
+      for (VehicleBeltSelection.BeltRound round : rounds) {
+         String label = this.display(round.getLabel());
+         String lower = label.toLowerCase(java.util.Locale.ROOT);
+         String tag;
+         int bg;
+         if (lower.contains("apfsds") || lower.contains("sabot")) {
+            tag = "APFSDS"; bg = 0xFFD97706;
+         } else if (lower.contains("api")) {
+            tag = "API"; bg = 0xFFEA580C;
+         } else if (lower.contains("ap")) {
+            tag = "AP"; bg = 0xFF2563EB;
+         } else if (lower.contains("he") || lower.contains("frag")) {
+            tag = "HE"; bg = 0xFFDC2626;
+         } else if (lower.contains("tracer") || lower.contains("-t") || lower.endsWith("t")) {
+            tag = "TR"; bg = 0xFF16A34A;
+         } else {
+            tag = label.length() > 5 ? label.substring(0, 5) : label;
+            bg = 0xFF475569;
+         }
+         int count = Math.max(1, round.getShots());
+         String pill = count > 1 ? count + "x" + tag : tag;
+         int pw = super.font.width(pill) + 6;
+         if (cx + pw > x + maxWidth) {
+            graphics.drawString(super.font, "...", cx, y, 0xFF94A3B8);
+            break;
+         }
+         graphics.fill(cx, y - 1, cx + pw, y + 9, bg);
+         graphics.drawString(super.font, pill, cx + 3, y, 0xFFFFFFFF, false);
+         cx += pw + 3;
+      }
    }
 
    private final String display(String name) {

@@ -4,7 +4,7 @@
  "Title": "T-72B3: Sosna-U multichannel gunner's sight",
  "Scale": {"UnitsPerScreen": 450.0},
  "Stroke": 0.85,
- "Day": {"Ink": "#FFFFFFFF", "Halo": "#C0000000"},
+ "Day": {"Ink": "#FFEF464D", "Halo": "#FFBA141A"},
  "Thermal": {"Ink": "#FFFFFFFF", "Halo": "#C0000000"},
  "Marks": [
   {"Line": [-10.5, 0.0, -41.0, 0.0]},

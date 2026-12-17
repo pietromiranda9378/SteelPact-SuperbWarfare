@@ -4,7 +4,7 @@
  "Title": "AMX-30B2: COTAC APX M-508 fire control gunner's telescopic sight",
  "Scale": {"Units": "nato_mil", "RatedMagnification": 10.0},
  "Stroke": 0.1615,
- "Day": {"Ink": "#FFFFB21E", "Halo": "#A0000000"},
+ "Day": {"Ink": "#FF000000", "Halo": "#00000000"},
  "Thermal": {"Ink": "#FFF4F4F4", "Halo": "#B0000000"},
  "Marks": [
   {"Circle": [0.0, 0.0, 0.5]},

@@ -4,7 +4,7 @@
  "Title": "TOS-1A Solntsepyok: TOS-1A fire control sight with laser rangefinder and ballistic computer",
  "Scale": {"Units": "ussr_thousandth", "RatedMagnification": 2.0},
  "Stroke": 0.7806,
- "Day": {"Ink": "#FFFFFFFF", "Halo": "#C0000000"},
+ "Day": {"Ink": "#FFEF464D", "Halo": "#FFBA141A"},
  "Thermal": {"Ink": "#FFFFFFFF", "Halo": "#C0000000"},
  "Marks": [
   {"Line": [-8.0, 0.0, -1.5, 0.0], "Anchor": "Bore"},

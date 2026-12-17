@@ -19,7 +19,7 @@ public final class VehicleWeaponRuntimeKt {
    @Nullable
    public static final Integer weaponForSelectionKey(@NotNull List<Integer> candidates, int key) {
       Intrinsics.checkNotNullParameter(candidates, "candidates");
-      return !candidates.isEmpty() && key >= 0 ? (Integer)candidates.get(RangesKt.coerceAtMost(key, CollectionsKt.getLastIndex(candidates))) : null;
+      return key >= 0 && key < candidates.size() ? candidates.get(key) : null;
    }
 
    public static final boolean matchesVehicleWeaponAmmo(@NotNull List<Pair<String, Integer>> snapshot, @NotNull Map<String, GunData> live) {

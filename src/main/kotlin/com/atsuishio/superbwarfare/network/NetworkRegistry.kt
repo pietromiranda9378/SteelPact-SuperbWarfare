@@ -3,6 +3,7 @@ package com.atsuishio.superbwarfare.network
 
 import com.atsuishio.superbwarfare.network.message.receive.*
 import com.atsuishio.superbwarfare.network.message.send.*
+import com.atsuishio.superbwarfare.client.faractor.FarActorFrameMessage
 import com.atsuishio.superbwarfare.serialization.ByteBufDecoder
 import com.atsuishio.superbwarfare.serialization.ByteBufEncoder
 import kotlinx.serialization.serializer
@@ -378,6 +379,17 @@ private fun registerPayloads() {
             owner = "fx.spatial_audio",
             feature = "spatial_audio",
             since = 46,
+        )
+    )
+    playToClient<FarActorFrameMessage>(
+        clientSchema(
+            id = 86,
+            limits = PacketLimitProfiles.FAR_RENDER,
+            delivery = PacketDelivery.LATEST_SNAPSHOT,
+            priority = PacketPriority.P3,
+            owner = "actor.far_render",
+            feature = "far_actor_frame",
+            since = 47,
         )
     )
     playToClient<RicochetTracerMessage>(
