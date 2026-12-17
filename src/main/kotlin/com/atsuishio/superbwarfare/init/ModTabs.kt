@@ -125,7 +125,8 @@ object ModTabs {
             .build()
     }
 
-    private val HIDDEN_DUPLICATE_SBW_VEHICLES = setOf(
+    private val HIDDEN_SBW_VEHICLES = setOf(
+        // Duplicated by BVP (keeping superbwarfare:type_63)
         "superbwarfare:a_10a",
         "superbwarfare:ah_6",
         "superbwarfare:bmp_2",
@@ -137,7 +138,16 @@ object ModTabs {
         "superbwarfare:mi_28",
         "superbwarfare:t_90a",
         "superbwarfare:tow",
-        "superbwarfare:ztz_99a"
+        "superbwarfare:ztz_99a",
+        // Futuristic / fictional / meme SBW vehicles
+        "superbwarfare:annihilator",
+        "superbwarfare:kv_16",
+        "superbwarfare:laser_tower",
+        "superbwarfare:prism_tank",
+        "superbwarfare:tom_6",
+        "superbwarfare:waveforce_tower",
+        "superbwarfare:wheel_chair",
+        "superbwarfare:yx_100"
     )
 
     @JvmField
@@ -153,7 +163,7 @@ object ModTabs {
                 RegisterContainersEvent.CONTAINERS
                     .filter { stack ->
                         val entityType = stack.tag?.getCompound("BlockEntityTag")?.getString("EntityType") ?: ""
-                        entityType !in HIDDEN_DUPLICATE_SBW_VEHICLES
+                        entityType !in HIDDEN_SBW_VEHICLES
                     }
                     .forEach { output.accept(it) }
 
