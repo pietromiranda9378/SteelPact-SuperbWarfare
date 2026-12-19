@@ -61,7 +61,16 @@ Additional improvements include directional MBT armor (`M1A2`, `T-90A`, `ZTZ-99A
 1. **Minecraft `1.20.1`** with **Forge `47.2.0+`**.
 2. Install **Curios API `5.4.2+`**, **GeckoLib `4.4.6+`**, **Kotlin for Forge**, **Komodo `1.2.3+`**, and **Flywheel `1.0.5+`**.
 3. Place the latest `.jar` from [Releases](https://github.com/pietromiranda9378/SteelPact-SuperbWarfare/releases) into `mods/` — **the extra vehicles are already embedded natively**.
-4. *(Recommended)* Pair with **SteelPact GunsPack & Tweaks** and **SteelPact-Mod**.
+4. **Recommended LOD stack (instead of *Distant Horizons*):** We strongly recommend using **Neo-Voxy** (client) and **Voxy Server Side (VSS)** (server) for Forge `1.20.1`, delivering much smoother long-range rendering for vehicles, players, bots, and projectiles:
+   - [Neo-Voxy](https://github.com/NHblock-Johnsnow/neo-voxy-multiversion) — by **NHblock-Johnsnow**
+   - [Voxy Server Side (VSS)](https://github.com/wish131400/voxy-server-side-neoforge) — by **wish131400**
+5. **Designed to run together:** This mod is expected to be used alongside **`SteelPact Tweaks`** and **`SteelPact-Mod`** for the complete experience.
+
+## Check out our SteelPact mods!
+
+- [**SteelPact GunsPack & Tweaks**](https://github.com/pietromiranda9378/SteelPact-GunsPack) — by **pietromiranda9378** *(TaCZ infantry arsenal, Tarkov-style medical system, NIJ ballistic plates, true FreeAim, and integration tweaks)*
+- [**SteelPact-Mod**](https://github.com/cmarcelomoro/SteelPact-Mod) — by **cmarcelomoro** *(strategic war engine, factions, alliances, territories, tactical bots, and radar-integrated IFF)*
+- [**SteelPact Uniforms**](https://github.com/pietromiranda9378/Flans-Mod-Labjac-Edition-Ganesha-Mk1A) — by **pietromiranda9378** *(military uniforms, plate carriers, and helmets — bundled inside SteelPact Tweaks)*
 
 ## License
 
