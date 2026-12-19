@@ -1,0 +1,16 @@
+{
+  "jars": [
+    {
+      "identifier": {
+        "group": "berts_vehicle_pack",
+        "artifact": "berts_vehicle_pack"
+      },
+      "version": {
+        "range": "[0.1.0,)",
+        "artifactVersion": "0.1.0"
+      },
+      "path": "META-INF/jarjar/BVP-COREv1.0eval-hf5.jar",
+      "isObfuscated": true
+    }
+  ]
+}

@@ -126,3 +126,5 @@ run/
 .cache
 
 .kotlin
+src/main/resources/META-INF/jarjar/*.jar
+
