@@ -546,15 +546,7 @@ public final class ClickEventHandler {
                      && vehicle instanceof VehicleEntity
                      && ((VehicleEntity)vehicle).hasWeapon(((VehicleEntity)vehicle).getSeatIndex((Entity)player))
                      && ((VehicleEntity)vehicle).banHand((LivingEntity)player)) {
-                     if (ClientEventHandler.switchVehicleWeaponCooldown <= 0) {
-                        if (scroll == 0.0) {
-                           return;
-                        }
-
-                        VehicleWeaponSlotCycleClient.request(VehicleWeaponSlot.SECONDARY, scroll > 0.0 ? -1 : 1);
-                        ClientEventHandler.switchVehicleWeaponCooldown = 3;
-                     }
-
+                     // Secondary scroll cycling removed; use direct keys 1-9 instead.
                      event.setCanceled(true);
                   }
 

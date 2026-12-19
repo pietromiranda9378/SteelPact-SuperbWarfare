@@ -4,7 +4,7 @@
  "Title": "Toyota Jihad BMP-1: 1PN22M1 combined day/night sight",
  "Scale": {"Units": "ussr_thousandth", "RatedMagnification": 2.0},
  "Stroke": 0.7806,
- "Day": {"Ink": "#FFFFA956", "Halo": "#FFE0582E"},
+ "Day": {"Ink": "#FFFFAF5B", "Halo": "#00000000"},
  "Thermal": {"Ink": "#FFF4F4F4", "Halo": "#B0000000"},
  "Marks": [],
  "DayMarks": [
@@ -70,7 +70,7 @@
   {"Line": [30.0, 10.848, 32.0, 10.848], "Anchor": "Bore"},
   {"Text": "8", "At": [32.7, 10.848], "Size": 4.461, "Align": "Left", "Anchor": "Bore"},
   {"Line": [30.0, 13.7067, 32.0, 13.7067], "Anchor": "Bore"},
-  {"Text": "ПКТ", "At": [31.0, -3.2], "Size": 4.461, "Align": "Center", "Anchor": "Bore"},
+  {"Text": "ÐŸÐšÐ¢", "At": [31.0, -3.2], "Size": 4.461, "Align": "Center", "Anchor": "Bore"},
   {"Line": [-1.6, 258.9358, 1.6, 258.9358], "Anchor": "Bore"},
   {"Line": [0.0, 257.3358, 0.0, 260.5358], "Anchor": "Bore"}
  ],

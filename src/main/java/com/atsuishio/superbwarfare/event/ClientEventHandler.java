@@ -571,14 +571,15 @@ public final class ClientEventHandler {
 
       if (activeThermalImaging && hasThermalImagingGoggles) {
          activeVehicleNvd = false;
-         if (Minecraft.getInstance().gameRenderer.currentEffect() == null) {
+         if (!"thermal".equals(activeOpticsShader) || Minecraft.getInstance().gameRenderer.currentEffect() == null) {
             turnOnThermalImaging();
          }
       } else if (activeVehicleNvd && inVehicle) {
          activeThermalImaging = false;
          ThermalShaderHandler.Companion.setActive(false);
-         if (Minecraft.getInstance().gameRenderer.currentEffect() == null) {
-            MinecraftUtil.getMc().gameRenderer.loadEffect(Mod.Companion.loc("shaders/post/night_vision.json"));
+         if (!"nvd".equals(activeOpticsShader) || Minecraft.getInstance().gameRenderer.currentEffect() == null) {
+            activeOpticsShader = "nvd";
+            MinecraftUtil.getMc().gameRenderer.loadEffect(Mod.Companion.loc("shaders/post/nvd_green.json"));
          }
       } else {
          activeThermalImaging = false;
@@ -596,14 +597,18 @@ public final class ClientEventHandler {
       }
    }
 
+   private static String activeOpticsShader = null;
+
    @JvmStatic
    public static final void turnOnThermalImaging() {
+      activeOpticsShader = "thermal";
       ThermalShaderHandler.Companion.setActive(true);
       MinecraftUtil.getMc().gameRenderer.loadEffect(Mod.Companion.loc("shaders/post/night_vision.json"));
    }
 
    @JvmStatic
    public static final void turnOffThermalImaging() {
+      activeOpticsShader = null;
       MinecraftUtil.getMc().gameRenderer.shutdownEffect();
       ThermalShaderHandler.Companion.setActive(false);
    }
@@ -1330,12 +1335,14 @@ public final class ClientEventHandler {
       stopVehicleSeekSound(player);
       if (iglaLockSoundActive) {
          iglaLockSoundActive = false;
+         iglaSoundStage = 0;
          lastIglaLockedSoundTick = 0L;
          MinecraftUtil.sendPacketToServer(new ManpadsSoundMessage(0));
       }
    }
 
    private static boolean iglaLockSoundActive = false;
+   private static int iglaSoundStage = 0;
    private static long lastIglaLockedSoundTick = 0L;
 
    public final void playLockingSound(@NotNull GunData data, @NotNull Player player) {
@@ -1344,8 +1351,12 @@ public final class ClientEventHandler {
       SoundInfo soundInfo = data.get(GunProp.SOUND_INFO);
       SoundEvent sound = soundInfo.getLocking();
       if (sound == ModSounds.IGLA_LOCKING.get()) {
-         iglaLockSoundActive = true;
-         MinecraftUtil.sendPacketToServer(new ManpadsSoundMessage(1));
+         if (iglaSoundStage != 1) {
+            iglaLockSoundActive = true;
+            iglaSoundStage = 1;
+            lastIglaLockedSoundTick = 0L;
+            MinecraftUtil.sendPacketToServer(new ManpadsSoundMessage(1));
+         }
       } else {
          player.playSound(sound, 2.0F, 1.0F);
       }
@@ -1359,7 +1370,8 @@ public final class ClientEventHandler {
       if (sound == ModSounds.IGLA_LOCKED.get()) {
          iglaLockSoundActive = true;
          long now = player.level().getGameTime();
-         if (now - lastIglaLockedSoundTick >= 74L) {
+         if (iglaSoundStage != 2 || now - lastIglaLockedSoundTick >= 74L) {
+            iglaSoundStage = 2;
             lastIglaLockedSoundTick = now;
             MinecraftUtil.sendPacketToServer(new ManpadsSoundMessage(2));
          }

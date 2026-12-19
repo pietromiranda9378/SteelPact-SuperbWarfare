@@ -97,9 +97,9 @@ public final class VehicleSystemsHud {
                VehicleWeaponHudSystem system = (VehicleWeaponHudSystem)var10.next();
                int x = layout.slotLeft(i);
                int y = layout.slotTop(i);
-               int color = system.getPrimary() ? -7347201 : (system.getSecondary() ? -12443 : -1380364);
+               int color = system.getPrimary() ? -7347201 : -1380364;
                g.fill(x, y, x + layout.getSlotWidth(), y + layout.getSlotHeight(), -1524947920);
-               if (system.getPrimary() || system.getSecondary()) {
+               if (system.getPrimary()) {
                   g.fill(x, y, x + 40, y + 1, color);
                   g.fill(x, y + layout.getSlotHeight() - 1, x + 40, y + layout.getSlotHeight(), color);
                   g.fill(x, y, x + 1, y + layout.getSlotHeight(), color);

@@ -429,6 +429,14 @@ public final class GunData implements DefaultDataSupplier<DefaultGunData> {
                pmc.set(GunProp.AMMO_COST_PER_SHOOT, installationx.getAmmoCostPerShoot());
                pmc.set(GunProp.PROJECTILE_AMOUNT, installationx.getProjectileAmount());
             }
+
+            String vName = installationx.getName();
+            if (vName != null && vName.toLowerCase(java.util.Locale.ROOT).contains("m163_vads")) {
+               pmc.set(GunProp.MAGAZINE, 800);
+               pmc.set(GunProp.OVERHEAT_ENABLED, false);
+               pmc.set(GunProp.HEAT_PER_SHOOT, 0.0);
+               pmc.set(GunProp.NATURAL_COOLDOWN, 100.0);
+            }
          }
 
          return pmc.get(prop);

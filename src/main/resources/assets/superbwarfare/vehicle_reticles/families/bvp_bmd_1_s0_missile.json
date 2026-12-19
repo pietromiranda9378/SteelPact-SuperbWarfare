@@ -4,7 +4,7 @@
  "Title": "BMD-1: 1PN22M1 combined day/night sight (9M14 Malyutka ATGM)",
  "Scale": {"Units": "ussr_thousandth", "RatedMagnification": 6.0},
  "Stroke": 0.2529,
- "Day": {"Ink": "#FFFFA956", "Halo": "#FFE0582E"},
+ "Day": {"Ink": "#FFFFAF5B", "Halo": "#00000000"},
  "Thermal": {"Ink": "#FFF4F4F4", "Halo": "#B0000000"},
  "Marks": [],
  "DayMarks": [
@@ -56,7 +56,7 @@
   {"Line": [30.0, 1.0263, 32.0, 1.0263], "Anchor": "Bore"},
   {"Text": "4", "At": [32.7, 1.0263], "Size": 1.9, "Align": "Left", "Anchor": "Bore"},
   {"Line": [30.0, 2.1694, 32.0, 2.1694], "Anchor": "Bore"},
-  {"Text": "ПКТ", "At": [31.0, -3.2], "Size": 1.9, "Align": "Center", "Anchor": "Bore"},
+  {"Text": "ÐŸÐšÐ¢", "At": [31.0, -3.2], "Size": 1.9, "Align": "Center", "Anchor": "Bore"},
   {"Line": [10.4, 83.9012, 13.6, 83.9012], "Anchor": "Bore"},
   {"Line": [12.0, 82.3012, 12.0, 85.5012], "Anchor": "Bore"}
  ],

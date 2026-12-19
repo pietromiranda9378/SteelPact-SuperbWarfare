@@ -116,41 +116,30 @@ public final class IglaHudOverlay extends CommonOverlay {
             Entity decoy = TraceTool.findLookDecoy(
                (Player)$this$render.getPlayer(), $this$render.getCameraPos(), $this$render.getPlayer().getViewVector($this$render.getDeltaFrame()), 512.0
             );
-            if (decoy == null) {
-               Entity targetEntity = ClientEventHandler.lockOn ? ClientEventHandler.lockingEntity : ClientEventHandler.seekingEntity;
-               int seekingTime = ClientEventHandler.seekingTime;
-               lerpSeeking = Mth.lerp(
-                  $this$render.getPartialTick(),
-                  lerpSeeking,
-                  Mth.clamp(data.get(GunProp.SEEK_TIME).intValue() - seekingTime, 0, data.get(GunProp.SEEK_TIME).intValue()) * 0.6F
-               );
-               if (targetEntity != null) {
-                  Vec3 pos = VectorTool.lerpGetEntityBoundingBoxCenter(targetEntity, $this$render.getPartialTick());
-                  Vec3 point = VectorToolKt.worldToScreen(pos);
-                  float x = (float)point.x;
-                  float y = (float)point.y;
-                  poseStack.pushPose();
-                  poseStack.translate(x, y, 0.0F);
-                  RenderHelper.blit(poseStack, FRAME, -12.0F, -12.0F, 0.0F, 0.0F, 24.0F, 24.0F, 24.0F, 24.0F, 1.0F);
-                  RenderHelper.blit(poseStack, PART_1, -12 - lerpSeeking, -12 - lerpSeeking, 0.0F, 0.0F, 24.0F, 24.0F, 24.0F, 24.0F, 1.0F);
-                  RenderHelper.blit(poseStack, PART_2, -12 + lerpSeeking, -12 - lerpSeeking, 0.0F, 0.0F, 24.0F, 24.0F, 24.0F, 24.0F, 1.0F);
-                  RenderHelper.blit(poseStack, PART_3, -12 - lerpSeeking, -12 + lerpSeeking, 0.0F, 0.0F, 24.0F, 24.0F, 24.0F, 24.0F, 1.0F);
-                  RenderHelper.blit(poseStack, PART_4, -12 + lerpSeeking, -12 + lerpSeeking, 0.0F, 0.0F, 24.0F, 24.0F, 24.0F, 24.0F, 1.0F);
-                  if (seekingTime >= data.get(GunProp.SEEK_TIME).intValue() && data.ammo.get() > 0) {
-                     RenderHelper.blit(poseStack, SHOOT, -12.0F, -26.0F, 0.0F, 0.0F, 24.0F, 24.0F, 24.0F, 24.0F, 1.0F);
-                  } else {
-                     RenderHelper.blit(poseStack, HOLD, -12.0F, -26.0F, 0.0F, 0.0F, 24.0F, 24.0F, 24.0F, 24.0F, 1.0F);
-                  }
+            int cx = $this$render.getScreenWidth() / 2;
+            int cy = $this$render.getScreenHeight() / 2;
+            var font = Minecraft.getInstance().font;
+            String header = "[MANPADS]";
+            Entity targetEntity = decoy == null ? (ClientEventHandler.lockOn ? ClientEventHandler.lockingEntity : ClientEventHandler.seekingEntity) : null;
+            int seekTotal = Math.max(1, data.get(GunProp.SEEK_TIME).intValue());
+            int seekingTime = ClientEventHandler.seekingTime;
 
-                  poseStack.pushPose();
-                  String range = FormatTool.format0D($this$render.getPlayer().distanceTo(targetEntity));
-                  int width = Minecraft.getInstance().font.width(range);
-                  poseStack.scale(0.8F, 0.8F, 1.0F);
-                  poseStack.translate(0.1F, 0.0F, 0.0F);
-                  $this$render.getGuiGraphics()
-                     .drawString(Minecraft.getInstance().font, (Component)Component.literal(range), (int)(-width / 2), 14, 16766646, false);
-                  poseStack.popPose();
-                  poseStack.popPose();
+            if (targetEntity == null) {
+               String msg = header + " SEEKING...";
+               int w = font.width(msg);
+               $this$render.getGuiGraphics().drawString(font, msg, cx - w / 2, cy + 28, 0xFFAAAAAA, true);
+            } else {
+               String targetName = targetEntity.getDisplayName().getString();
+               String distStr = FormatTool.format0D($this$render.getPlayer().distanceTo(targetEntity)) + "m";
+               if (seekingTime >= seekTotal && data.ammo.get() > 0) {
+                  String msg = header + " LOCKED [" + targetName + "] " + distStr;
+                  int w = font.width(msg);
+                  $this$render.getGuiGraphics().drawString(font, msg, cx - w / 2, cy + 28, 0xFF33FF55, true);
+               } else {
+                  int pct = Math.min(100, (int)Math.round((seekingTime * 100.0) / seekTotal));
+                  String msg = header + " LOCKING " + pct + "% [" + targetName + "] " + distStr;
+                  int w = font.width(msg);
+                  $this$render.getGuiGraphics().drawString(font, msg, cx - w / 2, cy + 28, 0xFFFFAA00, true);
                }
             }
 

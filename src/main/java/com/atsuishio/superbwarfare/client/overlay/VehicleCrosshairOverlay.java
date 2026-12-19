@@ -965,14 +965,6 @@ public final class VehicleCrosshairOverlay extends CommonOverlay {
 
       int sw = context.getScreenWidth();
       int sh = context.getScreenHeight();
-      if (isDigitalScreenGunner(vehicle)) {
-         RenderSystem.enableBlend();
-         RenderSystem.defaultBlendFunc();
-         RenderSystem.setShaderColor(1.0F, 1.0F, 1.0F, 1.0F);
-         context.getGuiGraphics().blit(TV_FRAME, 0, 0, sw, sh, 0.0F, 0.0F, 1920, 1080, 1920, 1080);
-         return;
-      }
-
       float padX = sw * 0.15F;
       float padY = sh * 0.15F;
       float dx = Mth.clamp(reticleX - sw / 2.0F, -padX, padX);
@@ -985,6 +977,11 @@ public final class VehicleCrosshairOverlay extends CommonOverlay {
       RenderSystem.enableBlend();
       RenderSystem.defaultBlendFunc();
       RenderSystem.setShaderColor(1.0F, 1.0F, 1.0F, 1.0F);
+      if (isDigitalScreenGunner(vehicle)) {
+         context.getGuiGraphics().blit(TV_FRAME, drawX, drawY, drawW, drawH, 0.0F, 0.0F, 1920, 1080, 1920, 1080);
+         return;
+      }
+
       context.getGuiGraphics().blit(TANK_GUNNER_VIGNETTE, drawX, drawY, drawW, drawH, 0.0F, 0.0F, 1024, 571, 1024, 571);
    }
 

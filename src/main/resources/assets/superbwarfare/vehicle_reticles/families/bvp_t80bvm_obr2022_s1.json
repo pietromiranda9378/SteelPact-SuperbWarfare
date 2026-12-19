@@ -4,7 +4,7 @@
  "Title": "T-80BVM obr. 2022: Commander's sight laying the UDP T05BV-1 remote weapon station (sight designation not sourced)",
  "Scale": {"Units": "ussr_thousandth", "RatedMagnification": 4.0},
  "Stroke": 0.3811,
- "Day": {"Ink": "#FFEF464D", "Halo": "#FFBA141A"},
+ "Day": {"Ink": "#FFE05D5B", "Halo": "#00000000"},
  "Thermal": {"Ink": "#FFFFFFFF", "Halo": "#C0000000"},
  "Marks": [
   {"Line": [2.0, 0.0, 10.0, 0.0]},

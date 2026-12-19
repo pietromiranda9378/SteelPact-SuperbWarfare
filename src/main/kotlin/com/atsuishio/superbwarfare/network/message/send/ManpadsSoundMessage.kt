@@ -16,28 +16,47 @@ data class ManpadsSoundMessage(val state: Int) : ServerPacketPayload() {
     override fun handler(context: Supplier<NetworkEvent.Context>) {
         val player = sender(context)
         val level = player.level() as? ServerLevel ?: return
+        val tag = player.persistentData
         if (!player.mainHandItem.`is`(ModItems.IGLA_9K38.get())) {
-            stopNearby(level, player.x, player.y, player.z, ModSounds.IGLA_LOCKING.get())
-            stopNearby(level, player.x, player.y, player.z, ModSounds.IGLA_LOCKED.get())
+            tag.putInt(TAG_SOUND_STATE, 0)
+            stopAll(level, player.x, player.y, player.z)
             return
         }
+        val prev = tag.getInt(TAG_SOUND_STATE)
         when (state) {
             0 -> {
+                // Back to seeking/active: stop locking & locked so active tone can resume cleanly
+                tag.putInt(TAG_SOUND_STATE, 0)
                 stopNearby(level, player.x, player.y, player.z, ModSounds.IGLA_LOCKING.get())
                 stopNearby(level, player.x, player.y, player.z, ModSounds.IGLA_LOCKED.get())
+                if (prev != 0) {
+                    tag.putLong("sbw_igla_active_tick", 0L)
+                }
             }
             1 -> {
-                stopNearby(level, player.x, player.y, player.z, ModSounds.IGLA_LOCKED.get())
+                // Locking: stop active & locked & any prior locking instance
+                tag.putInt(TAG_SOUND_STATE, 1)
+                stopAll(level, player.x, player.y, player.z)
                 level.playSound(null, player.x, player.y, player.z, ModSounds.IGLA_LOCKING.get(), SoundSource.PLAYERS, 1.8F, 1.0F)
             }
             2 -> {
-                stopNearby(level, player.x, player.y, player.z, ModSounds.IGLA_LOCKING.get())
+                // Locked: stop active & locking & any prior locked instance
+                tag.putInt(TAG_SOUND_STATE, 2)
+                stopAll(level, player.x, player.y, player.z)
                 level.playSound(null, player.x, player.y, player.z, ModSounds.IGLA_LOCKED.get(), SoundSource.PLAYERS, 1.8F, 1.0F)
             }
         }
     }
 
     companion object {
+        const val TAG_SOUND_STATE = "sbw_igla_sound_state"
+
+        fun stopAll(level: ServerLevel, x: Double, y: Double, z: Double) {
+            stopNearby(level, x, y, z, ModSounds.IGLA_ACTIVE.get())
+            stopNearby(level, x, y, z, ModSounds.IGLA_LOCKING.get())
+            stopNearby(level, x, y, z, ModSounds.IGLA_LOCKED.get())
+        }
+
         fun stopNearby(level: ServerLevel, x: Double, y: Double, z: Double, sound: SoundEvent) {
             val pkt = ClientboundStopSoundPacket(sound.location, SoundSource.PLAYERS)
             for (sp in level.players()) {

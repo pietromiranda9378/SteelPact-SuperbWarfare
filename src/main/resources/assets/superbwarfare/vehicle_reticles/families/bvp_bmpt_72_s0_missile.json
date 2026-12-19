@@ -4,7 +4,7 @@
  "Title": "BMPT-72 Terminator 2: BMPT gunner's multichannel sight (optical, thermal, Ataka guidance channel, rangefinder) (9M120 Ataka ATGM)",
  "Scale": {"Units": "ussr_thousandth", "RatedMagnification": 8.0},
  "Stroke": 0.1894,
- "Day": {"Ink": "#FFEF464D", "Halo": "#FFBA141A"},
+ "Day": {"Ink": "#FFE05D5B", "Halo": "#00000000"},
  "Thermal": {"Ink": "#FFFFFFFF", "Halo": "#C0000000"},
  "Marks": [
   {"Path": [-1.4, 2.2, 0.0, 0.0, 1.4, 2.2], "Weight": 1.5},
@@ -23,7 +23,7 @@
   {"Path": [-4.8219, 8.0365, -8.0365, 8.0365, -8.0365, 4.8219]},
   {"Path": [4.8219, -8.0365, 8.0365, -8.0365, 8.0365, -4.8219]},
   {"Path": [4.8219, 8.0365, 8.0365, 8.0365, 8.0365, 4.8219]},
-  {"Text": "ПТУР", "At": [0.0, -12.2333], "Size": 1.488, "Align": "Center"}
+  {"Text": "ÐŸÐ¢Ð£Ð ", "At": [0.0, -12.2333], "Size": 1.488, "Align": "Center"}
  ],
  "DayMarks": [],
  "ThermalMarks": [],
