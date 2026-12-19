@@ -1,65 +1,50 @@
-# SteelPact-SuperbWarfare — SPVP (SteelPactVehiclesPack)
+# SteelPact SuperbWarfare (`v0.3.6-beta-stable`)
 
-**[Português](./README.md)** | [English](./README-en.md)
+**[Português (BR)](./README.md)** | [English](./README-en.md)
 
-## Introdução
+O **SteelPact SuperbWarfare** é a edição oficial de veículos e combate pesado do modpack **SteelPact** (Minecraft **Forge 1.20.1**). Ele transforma blindados, helicópteros, caças e antiaéreas em uma experiência militar tática — com miras históricas, visão noturna/térmica realista, pressão interna (overpressure), radar/IFF integrado às facções e combate além da render distance.
 
-O **SteelPact-SuperbWarfare** é o fork oficial do **SPVP (SteelPactVehiclesPack)** baseado no mod militar **SuperbWarfare** para Minecraft Forge 1.20.1, com foco em combate veicular avançado, aviônica moderna, balística de longa distância e compatibilidade aprimorada.
+---
 
-## Diferenças em relação ao SuperbWarfare padrão
+## O que muda para você como jogador?
 
-Esta fork adiciona e expande diversos sistemas sobre o SuperbWarfare `0.8.9-1.20`:
+### 🛡️ Blindados, Combate Pesado & Overpressure
+- **Blindagem realista:** MBTs nativos (`M1A2`, `T-90A`, `ZTZ-99A`) usam blindagem direcional (frontal, lateral e traseira). IFVs e antiaéreas pesadas (`Bradley`, `Puma`, `Tunguska`, `Gepard`, `BMPT`, `2S19`) não tomam dano de fuzis como se fossem carros leves.
+- **Overpressure e desmaio de tripulação:** Tiros explosivos (HE) em sequência ou de grosso calibre podem ferir, desmaiar (tela preta + som abafado + perda temporária de controle) ou matar a tripulação mesmo sem furar a blindagem.
+- **Foco em veículos realistas:** Veículos futuristas/meme e duplicatas foram ocultados da aba criativa e das receitas (mantendo o arsenal histórico e moderno coerente).
+- **M163 VADS ajustado:** Carregador de **800 tiros** com rajada contínua e sem superaquecimento/cooldown.
 
-- **Mira estilo War Thunder e Controle de Tiro (FCS):**
-  - Mira por mouse (*Mouse Aim*) para aeronaves de asa fixa (`FixedWingMouseAimController`) e câmera de cockpit dedicada (`FixedWingCockpitCamera`);
-  - Sistema de mira desacoplada com indicador de *lead*, zero geométrico por telêmetro laser e alinhamento independente da torre (`VehicleAimController`, `VehicleAimLead`, `VehicleGeometricZeroDistanceTransport`);
-  - **CCIP** (ponto de impacto calculado continuamente) para bombas e armamentos de ataque ao solo (`VehicleCcipPresentation`, `AircraftBombTargeting`).
-- **Sistema de Cintos de Munição (*Belt System*):**
-  - Configuração e seleção de cintos de munição por veículo diretamente em interface própria (`VehicleBeltScreen`, `ProjectileBelt`), com suporte a projéteis traçantes e recarga por depleção (`DepletionReload`).
-- **Armamentos, Pilões e Contramedidas Aéreas:**
-  - Tela de loadout para gerenciamento de pilões, casulos (*pods*) de armas e ECM (`AircraftLoadoutScreen`, `AircraftPylonRacks`, `AircraftEcmPods`, `StoresDisplayPainter`);
-  - Sistema cinemático de contramedidas (**Flares** e **Chaff**) com modos *Single*, *Salvo*, *Periodic Auto* e *Mixed*, integrado a RWR/MAW (`AircraftCountermeasures`);
-  - Lançadores dedicados para mísseis ar-ar/ar-superfície, mísseis de cruzeiro e baterias SAM terrestres (`AircraftMissileLauncher`, `AircraftCruiseLauncher`, `GroundSamLauncher`);
-  - Mostradores de cockpit em tempo real (`CockpitGauges`, `CockpitHudPainter`) e retículas configuráveis por veículo (`VehicleReticles`).
-- **Terreno Distante (*Far Terrain*) e Balística de Longo Alcance:**
-  - Renderização de malhas de terreno à distância (`FarTerrainMeshes`) e simulação/reprodução suavizada de projéteis de longo alcance (`RoundManager`, `FlightRoundReplay`, `FarProjectilePlayback`);
-  - Desmembramento e física de destroços de aeronaves (`AircraftWreckBreakup`, `AircraftDebrisMotion`) e colisões em convés (`DeckCollisions`).
-- **Áudio Espacial, Efeitos Visuais e Estabilidade:**
-  - Áudio dinâmico para veículos distantes, loops de disparo contínuo e compatibilidade de barreira sônica (`DistantVehicleAudio`, `VehicleAudioController`, `VehicleGunAudioService`, `SoundBarrierCompat`);
-  - Shaders e iluminação dinâmica para explosões e pós-combustores (`BlastShaders`, `BlastEffects`, `FxLights`);
-  - Compatibilidade automática com **Radium / Lithium** (`MixinPlugin`) e aviso inicial de 8 GB mínimos de RAM desativado por padrão (`RamWarningPolicy`).
+### 🎯 Miras Históricas, Ópticas (NVG / Termal) & HUD
+- **Miras autênticas por nação e época (73 famílias):**
+  - Russos modernos (`BMP-2M`, `T-90A`, `BTR-82A`, `Tunguska`): retículo vermelho **`#E05D5B`** sem contorno.
+  - Soviéticos Guerra Fria (`BMP-1`, `BMP-2`, `BRDM-2`, `BTR-60/70`): retículo âmbar **`#FFAF5B`** sem contorno.
+  - Ocidentais/britânicos/chineses modernos com suas cores características (verde CRT, preto puro sem halo branco no `LAV-25`, cruz fixa no `LAV-3`).
+- **Moldura CRT dinâmica:** Artilheiros de veículos com câmera/tela digital veem a moldura CRT (`tv_frame`) acompanhando o movimento do retículo em tempo real.
+- **Visão Noturna (NVG) & Termal na tecla `K`:**
+  - **Todos os veículos** possuem **NVG verde granulado** (fósforo P43, scanlines e vinheta).
+  - Veículos da Guerra Fria sem termal real (ex.: `BMP-2`, `T-80B`, `T-72A/B`, `BTR-60/80A`) usam apenas NVG.
+  - Veículos modernos com termal real (ex.: `BMP-2M`, `T-90A`, `M1A2`, `Bradley`) ciclam **`Desligado → NVG verde → Termal → Desligado`**.
+- **Troca direta de armas (`1`–`9`):** Dentro de veículos, troque direto entre canhão, coaxial, ATGM e secundárias pelas teclas **`1` a `9`** — cada slot mantém seu número fixo no HUD sem embaralhar.
+- **Belt System visual:** Interface reformulada com pílulas coloridas por tipo de munição.
 
-## Guia de Instalação
+### 🚀 Aviação, Mísseis & Guerra a Longa Distância
+- **MANPADS `Igla 9K38` (alcance de 2 km):** Lock-on em até `2.000 metros` (inclusive em veículos no LOD distante), HUD limpo em texto (`SEEKING` / `LOCKING` / `LOCKED`) abaixo da mira e áudio 3D posicional exclusivo por estágio (sem sons sobrepostos).
+- **MFD / Radar em caças (1ª pessoa):** Alterne páginas dos painéis do cockpit com **`[`** e **`]`**, e mude a escala do radar com **`;`**.
+- **IFF integrado às facções (`SteelPact-Mod`):** Radar, RWR e marcadores de equipe reconhecem automaticamente facções, alianças e pactos de não agressão (incluindo bots).
+- **Jogadores e veículos no LOD (`Voxy` / `Distant Horizons`):** Visualize veículos, jogadores e bots muito além da render distance vanilla, com movimento suavizado e culling automático acima de `2.000m`.
+- **Contramedidas & Física Aérea:** Flares, Chaff, CCIP para bombas, mira estilo *War Thunder* para asa fixa e destruição/destroços de aeronaves.
 
-1. Certifique-se de estar usando o **Minecraft 1.20.1**;
-2. Instale o **Minecraft Forge 47.2.0** ou superior;
-3. Instale o mod **Curios API 5.4.2-1.20.1** ou superior;
-4. Instale o mod **GeckoLib 4.4.6-1.20.1** ou superior;
-5. Coloque o arquivo `.jar` deste mod (junto com o núcleo do **SPVP**) na pasta `mods`.
+---
 
-## Integrações
+## Instalação
 
-- **Cloth Config (opcional):** instale a versão **11.1.106-1.20.1** ou superior para ajustar configurações dentro do jogo.
+1. **Minecraft `1.20.1`** com **Forge `47.2.0+`**.
+2. Instale **Curios API `5.4.2+`**, **GeckoLib `4.4.6+`** e **Kotlin for Forge**.
+3. Coloque o `.jar` da última release (`v0.3.6-beta-stable`) na pasta `mods/`.
+4. *(Recomendado)* Use junto com **SteelPact GunsPack & Tweaks** e **SteelPact-Mod** para a experiência completa.
 
-## Compilação a partir do Código-Fonte
+## Licença & Links
 
-Requer **JDK 17**:
-
-```powershell
-.\gradlew.bat compileKotlin compileJava jar reobfJar
-```
-
-O arquivo `.jar` final será gerado em `build/libs/`.
-
-## Licença
-
-- A parte de **código** deste mod é open-source sob a licença **GPL-3.0**.
-- Modelos, texturas e demais recursos pertencem aos respectivos autores originais (SuperbWarfare / SteelPactVehiclesPack).
-
-## Links
-
-- [Repositório SteelPact-SuperbWarfare (GitHub)](https://github.com/pietromiranda9378/SteelPact-SuperbWarfare)
-- [SuperbWarfare Original (GitHub)](https://github.com/Mercurows/SuperbWarfare)
-- [CurseForge (SuperbWarfare)](https://www.curseforge.com/minecraft/mc-mods/superb-warfare)
-- [Modrinth (SuperbWarfare)](https://modrinth.com/mod/superb-warfare)
-- [Discord (SuperbWarfare)](https://discord.gg/g7RVnHFDh9)
+- Código sob licença **GPL-3.0**. Recursos originais pertencem aos respectivos autores.
+- [Releases (GitHub)](https://github.com/pietromiranda9378/SteelPact-SuperbWarfare/releases)
+- [SuperbWarfare Original](https://github.com/Mercurows/SuperbWarfare)
