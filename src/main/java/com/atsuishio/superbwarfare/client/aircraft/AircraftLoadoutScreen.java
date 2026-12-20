@@ -3232,7 +3232,7 @@ public final class AircraftLoadoutScreen extends Screen {
                   continue;
                }
 
-               var332 = (Integer)element$iv;
+               var332 = element$iv;
                break;
             }
 

@@ -1241,7 +1241,7 @@ public final class AircraftLoadoutZonePlanner {
          }
 
          label50: {
-            String stationName = (String)var22;
+            String stationName = _mountName;
             String var25 = var16.getMessage();
             if (var25 != null) {
                String var19 = var25;
