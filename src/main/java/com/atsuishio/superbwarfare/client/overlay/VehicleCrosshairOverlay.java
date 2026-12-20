@@ -1027,16 +1027,23 @@ public final class VehicleCrosshairOverlay extends CommonOverlay {
       RenderSystem.defaultBlendFunc();
       RenderSystem.setShaderColor(1.0F, 1.0F, 1.0F, 1.0F);
       if (isDigitalScreenGunner(vehicle)) {
-         // Draw TV_FRAME at 100% viewport size using the exact same dx/dy motion as TANK_GUNNER_VIGNETTE
-         // so the curved bezel border stays clearly visible inside the viewport, with black fills behind trailing edges.
+         // Draw TV_FRAME FIRST with explicit alpha blending after flushing pending GuiGraphics geometry
+         // (calling gg.fill before gg.blit caused RenderType.gui() to disable GL blending, turning low-alpha
+         // scanlines into solid black stripes). Draw overlapping opaque bezel bars AFTER blit.
          int tvX = (int)java.lang.Math.floor(dx);
          int tvY = (int)java.lang.Math.floor(dy);
          GuiGraphics gg = context.getGuiGraphics();
-         if (tvY > 0) gg.fill(0, 0, sw, tvY, 0xFF000000);
-         if (tvY + sh < sh) gg.fill(0, tvY + sh, sw, sh, 0xFF000000);
-         if (tvX > 0) gg.fill(0, 0, tvX, sh, 0xFF000000);
-         if (tvX + sw < sw) gg.fill(tvX + sw, 0, sw, sh, 0xFF000000);
+         gg.flush();
+         RenderSystem.enableBlend();
+         RenderSystem.defaultBlendFunc();
+         RenderSystem.setShaderColor(1.0F, 1.0F, 1.0F, 1.0F);
          gg.blit(TV_FRAME, tvX, tvY, sw, sh, 0.0F, 0.0F, 1920, 1080, 1920, 1080);
+         gg.flush();
+         if (tvY > 0) gg.fill(-2, -2, sw + 2, tvY + 1, 0xFF000000);
+         if (tvY < 0) gg.fill(-2, tvY + sh - 1, sw + 2, sh + 2, 0xFF000000);
+         if (tvX > 0) gg.fill(-2, -2, tvX + 1, sh + 2, 0xFF000000);
+         if (tvX < 0) gg.fill(tvX + sw - 1, -2, sw + 2, sh + 2, 0xFF000000);
+         gg.flush();
          return;
       }
 

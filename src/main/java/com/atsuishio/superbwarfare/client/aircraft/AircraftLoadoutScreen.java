@@ -3631,7 +3631,7 @@ public final class AircraftLoadoutScreen extends Screen {
                   this.nextHoverStatus = this.quoteStatus(quote);
                }
 
-               AircraftStoreView _store = (AircraftStoreView)store;
+               AircraftStoreView _store = var293;
                this.hits.add(new AircraftLoadoutScreen.Hit(ix, iy, 18, 18, () -> AircraftLoadoutScreen.render$lambda$154$lambda$142$lambda$141(this, mount, _store)));
             }
 
