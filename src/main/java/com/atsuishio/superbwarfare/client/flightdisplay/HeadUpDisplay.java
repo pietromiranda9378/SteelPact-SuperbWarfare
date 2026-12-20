@@ -679,10 +679,14 @@ public final class HeadUpDisplay {
                               elC = Math.max(elC, px);
                            }
 
-                           field = Math.max(field - var56, elC - var66) * 1.02;
-                           if (field > 0.5 && field < 120.0) {
-                              double azC = (var56 + field) / 2;
-                              elC = (var66 + elC) / 2;
+                           double azMin = var56;
+                           double azMax = field;
+                           double elMin = var66;
+                           double elMax = elC;
+                           double spanDeg = Math.max(azMax - azMin, elMax - elMin) * 1.02;
+                           if (spanDeg > 0.5 && spanDeg < 120.0) {
+                              double azCenter = (azMin + azMax) / 2.0;
+                              double elCenter = (elMin + elMax) / 2.0;
                               float size = 512.0F;
                               int var76 = 0;
 
@@ -694,22 +698,22 @@ public final class HeadUpDisplay {
                                  float[][] var32;
                                  for (var32 = new float[9][]; style < 9; style++) {
                                     double[] a = angles[points][style];
-                                    float[] var35 = new float[]{(float)(0.5 + (a[0] - azC) / field), (float)(0.5 + (a[1] - elC) / field)};
+                                    float[] var35 = new float[]{(float)(0.5 + (a[0] - azCenter) / spanDeg), (float)(0.5 + (a[1] - elCenter) / spanDeg)};
                                     var32[style] = var35;
                                  }
 
                                  frame[var76] = var32;
                               }
 
-                              float px = size / (float)field;
+                              float px = size / (float)spanDeg;
                               HudPainter.Frame framex = new HudPainter.Frame(
                                  px,
-                                 (float)(size * (0.5 - azC / field)),
-                                 (float)(size * (0.5 + elC / field)),
-                                 (float)(size * (0.5 + (var56 - azC) / field)),
-                                 (float)(size * (0.5 - (elC - elC) / field)),
-                                 (float)(size * (0.5 + (field - azC) / field)),
-                                 (float)(size * (0.5 - (var66 - elC) / field)),
+                                 (float)(size * (0.5 - azCenter / spanDeg)),
+                                 (float)(size * (0.5 + elCenter / spanDeg)),
+                                 (float)(size * (0.5 + (azMin - azCenter) / spanDeg)),
+                                 (float)(size * (0.5 - (elMax - elCenter) / spanDeg)),
+                                 (float)(size * (0.5 + (azMax - azCenter) / spanDeg)),
+                                 (float)(size * (0.5 - (elMin - elCenter) / spanDeg)),
                                  null,
                                  null,
                                  384,

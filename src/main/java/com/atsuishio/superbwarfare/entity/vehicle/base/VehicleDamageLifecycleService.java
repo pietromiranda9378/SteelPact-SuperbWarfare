@@ -3,6 +3,7 @@ package com.atsuishio.superbwarfare.entity.vehicle.base;
 import com.atsuishio.superbwarfare.api.aircraft.AircraftMissileHits;
 import com.atsuishio.superbwarfare.api.aircraft.AircraftProjectileDamage;
 import com.atsuishio.superbwarfare.api.diagnostics.VehicleHitObserver;
+import com.atsuishio.superbwarfare.api.projectile.ProjectileCalibers;
 import com.atsuishio.superbwarfare.api.projectile.impact.ProjectileImpactDamagePolicy;
 import com.atsuishio.superbwarfare.api.vehicle.damage.LightPlatformProjectileDamage;
 import com.atsuishio.superbwarfare.api.vehicle.damage.ResolvedVehicleDamageRequest;
@@ -181,7 +182,55 @@ public final class VehicleDamageLifecycleService {
 
    public final float computeAfterModifiers(@NotNull DamageSource source, float amount) {
       Intrinsics.checkNotNullParameter(source, "source");
-      return source.is(ModTags.DamageTypes.BYPASSES_VEHICLE) ? amount : this.vehicle.getDamageModifier().compute(source, amount);
+      if (source.is(ModTags.DamageTypes.BYPASSES_VEHICLE)) {
+         return amount;
+      }
+      float computed = this.vehicle.getDamageModifier().compute(source, amount);
+      return attenuateTaczSmallArms(source, computed);
+   }
+
+   private final float attenuateTaczSmallArms(DamageSource source, float amount) {
+      if (amount <= 0.0F || source.is(DamageTypeTags.IS_EXPLOSION) || source.is(ModDamageTypes.CUSTOM_EXPLOSION)) {
+         return amount;
+      }
+      Entity direct = source.getDirectEntity();
+      boolean isTaczBullet = source.typeHolder().unwrapKey()
+         .map(k -> "tacz".equals(k.location().getNamespace()))
+         .orElse(false)
+         || (direct != null && direct.getClass().getName().equals("com.tacz.guns.entity.EntityKineticBullet"));
+      if (!isTaczBullet) {
+         return amount;
+      }
+      Double caliberMm = direct instanceof Projectile p ? ProjectileCalibers.resolveMillimetres(p) : null;
+      if (caliberMm != null && Double.isFinite(caliberMm)) {
+         if (caliberMm >= 20.0) {
+            return amount;
+         }
+         if (caliberMm >= 12.0) {
+            return this.vehicle.isLightlyArmored() ? amount * 0.45F : amount * 0.10F;
+         }
+         return this.vehicle.isLightlyArmored() ? amount * 0.12F : 0.0F;
+      }
+      String ammoHint = "";
+      if (direct != null) {
+         try {
+            Object id = direct.getClass().getMethod("getAmmoId").invoke(direct);
+            if (id != null) {
+               ammoHint = id.toString().toLowerCase(java.util.Locale.ROOT);
+            }
+         } catch (Throwable ignored) {
+         }
+      }
+      if (ammoHint.contains("rpg") || ammoHint.contains("at4") || ammoHint.contains("40mm")
+          || ammoHint.contains("35mm") || ammoHint.contains("30mm") || ammoHint.contains("25mm")
+          || ammoHint.contains("20mm") || ammoHint.contains("23x") || ammoHint.contains("90mm") || ammoHint.contains("120mm")) {
+         return amount;
+      }
+      if (ammoHint.contains("50bmg") || ammoHint.contains("127x") || ammoHint.contains("12.7")
+          || ammoHint.contains("145x") || ammoHint.contains("14.5") || ammoHint.contains("50_bmg")) {
+         return this.vehicle.isLightlyArmored() ? amount * 0.45F : amount * 0.10F;
+      }
+      return this.vehicle.isLightlyArmored() ? amount * 0.12F : 0.0F;
    }
 
    private final void commit(DamageSource source, float amount, ResolvedVehicleModulePolicy modulePolicy, boolean feedback) {

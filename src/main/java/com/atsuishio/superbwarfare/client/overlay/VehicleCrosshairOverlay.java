@@ -751,7 +751,6 @@ public final class VehicleCrosshairOverlay extends CommonOverlay {
       RenderContext $this$drawSightReticle, VehicleEntity entity, VehicleReticleFamily family, double x, double y, Double solutionElevationDegrees
    ) {
       Minecraft minecraft = Minecraft.getInstance();
-      ReticleChannel channel = ClientEventHandler.activeThermalImaging ? ReticleChannel.THERMAL : ReticleChannel.DAY;
       double pixelsPerUnit = VehicleReticleGeometry.INSTANCE
          .pixelsPerUnit(
             family.getScale(),
@@ -765,6 +764,9 @@ public final class VehicleCrosshairOverlay extends CommonOverlay {
             || (entity.computed().getHasNVD()
                && minecraft.player != null
                && (minecraft.player.hasEffect(net.minecraft.world.effect.MobEffects.NIGHT_VISION) || minecraft.gameRenderer.currentEffect() != null)));
+      // Use THERMAL channel geometry when NVG is active so non-thermal Cold War vehicles
+      // still switch to their alternate simplified/night reticle shape while keeping NVG colors.
+      ReticleChannel channel = (ClientEventHandler.activeThermalImaging || nightVision) ? ReticleChannel.THERMAL : ReticleChannel.DAY;
       VehicleReticleRenderer.INSTANCE
          .draw(
             $this$drawSightReticle.getGuiGraphics(),
@@ -774,7 +776,7 @@ public final class VehicleCrosshairOverlay extends CommonOverlay {
             y,
             pixelsPerUnit,
             minecraft.getWindow().getGuiScale(),
-            this.sightRangeText($this$drawSightReticle),
+            this.sightRangeText($this$drawSightReticle, entity),
             this.sightZoomText($this$drawSightReticle, entity),
             x,
             y,
@@ -807,7 +809,7 @@ public final class VehicleCrosshairOverlay extends CommonOverlay {
       }
    }
 
-   private final String sightRangeText(RenderContext $this$sightRangeText) {
+   private final String sightRangeText(RenderContext $this$sightRangeText, VehicleEntity entity) {
       VehicleGeometricZeroDistanceClient.ActiveFcsView var10000 = VehicleGeometricZeroDistanceClient.activeFcsState((Player)$this$sightRangeText.getPlayer());
       if (var10000 == null) {
          return "----";
@@ -821,8 +823,8 @@ public final class VehicleCrosshairOverlay extends CommonOverlay {
                double var4 = range;
                if (!Double.isInfinite(var4) && !Double.isNaN(var4) && !(range < 0.0)) {
                   Locale var5 = Locale.ROOT;
-                  String var6 = "%04d";
-                  Object[] var7 = new Object[]{MathKt.roundToInt(range)};
+                  String var6 = "%04d%s";
+                  Object[] var7 = new Object[]{MathKt.roundToInt(range), localizedRangeUnit(entity)};
                   String var8 = String.format(var5, var6, Arrays.copyOf(var7, var7.length));
                   Intrinsics.checkNotNullExpressionValue(var8, "format(...)");
                   return var8;
@@ -833,6 +835,51 @@ public final class VehicleCrosshairOverlay extends CommonOverlay {
             return "????";
          }
       }
+   }
+
+   private static String localizedRangeUnit(VehicleEntity entity) {
+      if (entity == null) {
+         return "m";
+      }
+      String id = BuiltInRegistries.ENTITY_TYPE.getKey(entity.getType()).getPath().toLowerCase(Locale.ROOT);
+      // Japan: メートル
+      if (id.contains("type_10") || id.contains("type_90") || id.contains("type_74") || id.contains("type_87")
+          || id.contains("type_89") || id.contains("type_16") || id.contains("type_93") || id.contains("type_96_apc")
+          || id.contains("tk_x") || id.contains("oh_1") || id.contains("ah_64djp") || id.contains("f_15j") || id.contains("f_2a")) {
+         return "メートル";
+      }
+      // Korea: 미터
+      if (id.contains("k2a1") || id.contains("k2_black") || id.contains("k1a") || id.contains("k1e1")
+          || id.contains("k21") || id.contains("k9_thunder") || id.contains("k30") || id.contains("k200")
+          || id.contains("k808") || id.contains("biho") || id.contains("cheonma") || id.contains("kf_21") || id.contains("fa_50")) {
+         return "미터";
+      }
+      // China: 米
+      if (id.contains("ztz") || id.contains("zbd") || id.contains("zbl") || id.contains("ztl") || id.contains("ztq")
+          || id.contains("vt_4") || id.contains("vt4") || id.contains("zsl") || id.contains("plz") || id.contains("pgz")
+          || id.contains("type_63") || id.contains("type_59") || id.contains("type_69") || id.contains("type_96")
+          || id.contains("type_99") || id.contains("wz_") || id.contains("wz5") || id.contains("wz1")
+          || id.contains("hq_") || id.contains("hj_") || id.contains("mbt_2000") || id.contains("z_10")
+          || id.contains("z_19") || id.contains("z_20") || id.contains("z_9") || id.contains("jh_7") || id.contains("q_5")) {
+         return "米";
+      }
+      // Russia / USSR / Post-Soviet: м (Cyrillic U+043C)
+      if (id.contains("bmp") || id.contains("bmd") || id.contains("btr") || id.contains("brdm")
+          || id.contains("t55") || id.contains("t_55") || id.contains("t62") || id.contains("t_62")
+          || id.contains("t64") || id.contains("t_64") || id.contains("t72") || id.contains("t_72")
+          || id.contains("t80") || id.contains("t_80") || id.contains("t84") || id.contains("t_84")
+          || id.contains("t90") || id.contains("t_90") || id.contains("t14") || id.contains("t_14")
+          || id.contains("t15") || id.contains("t_15") || id.contains("2s") || id.contains("9k")
+          || id.contains("9p") || id.contains("tunguska") || id.contains("shilka") || id.contains("zsu")
+          || id.contains("pt76") || id.contains("pt_76") || id.contains("sprut") || id.contains("bmpt")
+          || id.contains("mtlb") || id.contains("mt_lb") || id.contains("tigr") || id.contains("ural")
+          || id.contains("kamaz") || id.contains("pantsir") || id.contains("buk_") || id.contains("tor_")
+          || id.contains("osa_") || id.contains("strela") || id.contains("kornet") || id.contains("konkurs")
+          || id.contains("ags_30") || id.contains("kord") || id.contains("dshk") || id.contains("gaz_")
+          || id.contains("uaz_") || id.contains("mi_") || id.contains("ka_") || id.contains("su_") || id.contains("mig_")) {
+         return "м";
+      }
+      return "m";
    }
 
    private final void drawThirdPersonCross(GuiGraphics guiGraphics, float x, float y) {
@@ -965,10 +1012,12 @@ public final class VehicleCrosshairOverlay extends CommonOverlay {
 
       int sw = context.getScreenWidth();
       int sh = context.getScreenHeight();
+      float safeX = Float.isFinite(reticleX) ? reticleX : sw / 2.0F;
+      float safeY = Float.isFinite(reticleY) ? reticleY : sh / 2.0F;
       float padX = sw * 0.15F;
       float padY = sh * 0.15F;
-      float dx = Mth.clamp(reticleX - sw / 2.0F, -padX, padX);
-      float dy = Mth.clamp(reticleY - sh / 2.0F, -padY, padY);
+      float dx = Mth.clamp(safeX - sw / 2.0F, -padX, padX);
+      float dy = Mth.clamp(safeY - sh / 2.0F, -padY, padY);
       int drawX = (int)java.lang.Math.floor(-padX + dx);
       int drawY = (int)java.lang.Math.floor(-padY + dy);
       int drawW = (int)java.lang.Math.ceil(sw + padX * 2.0F);
@@ -978,7 +1027,16 @@ public final class VehicleCrosshairOverlay extends CommonOverlay {
       RenderSystem.defaultBlendFunc();
       RenderSystem.setShaderColor(1.0F, 1.0F, 1.0F, 1.0F);
       if (isDigitalScreenGunner(vehicle)) {
-         context.getGuiGraphics().blit(TV_FRAME, drawX, drawY, drawW, drawH, 0.0F, 0.0F, 1920, 1080, 1920, 1080);
+         // Draw TV_FRAME at 100% viewport size using the exact same dx/dy motion as TANK_GUNNER_VIGNETTE
+         // so the curved bezel border stays clearly visible inside the viewport, with black fills behind trailing edges.
+         int tvX = (int)java.lang.Math.floor(dx);
+         int tvY = (int)java.lang.Math.floor(dy);
+         GuiGraphics gg = context.getGuiGraphics();
+         if (tvY > 0) gg.fill(0, 0, sw, tvY, 0xFF000000);
+         if (tvY + sh < sh) gg.fill(0, tvY + sh, sw, sh, 0xFF000000);
+         if (tvX > 0) gg.fill(0, 0, tvX, sh, 0xFF000000);
+         if (tvX + sw < sw) gg.fill(tvX + sw, 0, sw, sh, 0xFF000000);
+         gg.blit(TV_FRAME, tvX, tvY, sw, sh, 0.0F, 0.0F, 1920, 1080, 1920, 1080);
          return;
       }
 

@@ -2719,7 +2719,12 @@ public abstract class VehicleEntity extends Entity implements VehiclePropertyMod
    }
 
    public float getStepHeight() {
-      return this.computed().getUpStep();
+      float upStep = this.computed().getUpStep();
+      // Amphibious vehicles in deep water should collide cleanly against >=1-block shorelines instead of climbing/clipping in.
+      if (this.isInFluidType() && (!this.onGround() || VehicleVecUtils.getSubmergedHeight(this) > 0.35)) {
+         return Math.min(upStep, 0.5F);
+      }
+      return upStep;
    }
 
    @Nullable

@@ -4,7 +4,7 @@
  "Title": "M2A2 Bradley: Integrated Sight Unit (ISU), gun reticle",
  "Scale": {"Units": "nato_mil", "RatedMagnification": 12.0},
  "Stroke": 0.1345,
- "Day": {"Ink": "#FFFFB21E", "Halo": "#A0000000"},
+ "Day": {"Ink": "#FFD06064", "Halo": "#00000000"},
  "Thermal": {"Ink": "#FFF4F4F4", "Halo": "#B0000000"},
  "Marks": [
   {"Circle": [0.0, 0.0, 0.5]},

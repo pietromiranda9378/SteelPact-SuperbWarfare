@@ -4,7 +4,7 @@
  "Title": "LAV-AD AAV: LAV-AD turret sight (designation not sourced)",
  "Scale": {"Units": "nato_mil", "RatedMagnification": 8.0},
  "Stroke": 0.202,
- "Day": {"Ink": "#FFFFFFFF", "Halo": "#C0000000"},
+ "Day": {"Ink": "#FFD06064", "Halo": "#00000000"},
  "Thermal": {"Ink": "#FFFFFFFF", "Halo": "#C0000000"},
  "Marks": [
   {"Circle": [0.0, 0.0, 1.5]},
