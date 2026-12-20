@@ -4348,9 +4348,8 @@ public final class AircraftArmamentManager {
                   for (Object element$iv$iv$iv : $this$associateByTo$iv$iv$iv) {
                      Entry it$iv$iv = (Entry)element$iv$iv$iv;
                      int $i$a$_associateByTo_MapsKt__MapsKt$mapValuesTo$1$iv$iv = 0;
-                     var10001 = (JsonObject)it$iv$iv.getKey();
+                     Object var129 = it$iv$iv.getKey();
                      Entry var28 = (Entry)element$iv$iv$iv;
-                     Object var129 = var10001;
                      int $i$a$_mapValues_AircraftArmamentManager$validateSelections$ruleErrors$2 = 0;
                      String keyxx = (String)var28.getKey();
                      JsonObject storex = (JsonObject)var28.getValue();

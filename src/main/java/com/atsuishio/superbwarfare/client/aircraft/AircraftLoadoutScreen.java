@@ -2536,7 +2536,7 @@ public final class AircraftLoadoutScreen extends Screen {
 
       g.fill(drawerX + 4, var67, drawerX + drawerW - 4, var67 + 1, 1432386964);
       int var70 = var67 + 4;
-      Iterable $this$filter$ivx = destination$iv$iv;
+      Iterable $this$filter$ivx = destination$iv$ivx;
       $i$f$mapTox = 0;
       var destination$iv$ivxxx = new ArrayList();
       int $i$f$filterTox = 0;
@@ -2587,7 +2587,7 @@ public final class AircraftLoadoutScreen extends Screen {
       if (needsScrollbar) {
          int sbX = drawerX + drawerW - 10;
          g.fill(sbX, $i$f$filterTo, sbX + 5, $i$f$filterTo + listAvailH, -2012737512);
-         int thumbH = Math.max(14, MathKt.roundToInt((double)listAvailH * $i$f$filterTox / destination$iv$ivx.size()));
+         int thumbH = Math.max(14, MathKt.roundToInt((double)listAvailH * $i$f$filterTox / _sortedOptList.size()));
          int thumbY = $i$f$filterTo + MathKt.roundToInt((double)(listAvailH - thumbH) * this.zoneScroll / maxScroll);
          g.fill(sbX + 1, thumbY, sbX + 4, thumbY + thumbH, isBay ? BOMB_BAY_CYAN : ZONE_AMBER);
       }
