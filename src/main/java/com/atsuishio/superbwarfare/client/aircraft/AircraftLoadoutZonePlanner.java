@@ -1736,7 +1736,7 @@ public final class AircraftLoadoutZonePlanner {
             AircraftMountView it = (AircraftMountView)element$iv;
             int $i$a$_firstOrNull_AircraftLoadoutZonePlanner$normalizeCounts$station$1 = 0;
             if (Intrinsics.areEqual(it.getId(), id)) {
-               var10000 = (Integer)element$iv;
+               var10000 = element$iv;
                break;
             }
          }
