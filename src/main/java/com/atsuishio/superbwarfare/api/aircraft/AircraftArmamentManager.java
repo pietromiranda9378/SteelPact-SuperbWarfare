@@ -1968,7 +1968,7 @@ public final class AircraftArmamentManager {
                continue;
             }
 
-            var10000 = (JsonElement)element$iv;
+            var10000 = element$iv;
             break;
          }
 
@@ -4588,7 +4588,7 @@ public final class AircraftArmamentManager {
                   continue;
                }
 
-               var10000 = (JsonElement)element$iv;
+               var10000 = element$iv;
                break;
             }
 

@@ -97,6 +97,7 @@ object ModTabs {
             .withTabsBefore(AMMO_TAB.getKey())
             .displayItems { param: CreativeModeTab.ItemDisplayParameters, output: CreativeModeTab.Output ->
                 ModItems.ITEMS.getEntries().forEach {
+                    if (it.id.path.endsWith("_blueprint")) return@forEach
                     val item = it.get()
                     output.accept(item)
                     if (item === ModItems.ARMOR_PLATE.get()) {

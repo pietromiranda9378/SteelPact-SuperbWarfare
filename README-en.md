@@ -1,4 +1,4 @@
-# SteelPact SuperbWarfare (`v0.3.10-beta-stable`)
+# SteelPact SuperbWarfare (`v0.3.13-beta-stable`)
 
 [Português (BR)](./README.md) | **[English](./README-en.md)**
 
@@ -58,13 +58,14 @@ Additional improvements include directional MBT armor (`M1A2`, `T-90A`, `ZTZ-99A
 
 ## Installation
 
-1. **Minecraft `1.20.1`** with **Forge `47.2.0+`**.
-2. Install **Curios API `5.4.2+`**, **GeckoLib `4.4.6+`**, **Kotlin for Forge**, **Komodo `1.2.3+`**, and **Flywheel `1.0.5+`**.
-3. Place the latest `.jar` from [Releases](https://github.com/pietromiranda9378/SteelPact-SuperbWarfare/releases) into `mods/` — **the extra vehicles are already embedded natively**.
-4. **Recommended LOD stack (instead of *Distant Horizons*):** We strongly recommend using **Neo-Voxy** (client) and **Voxy Server Side (VSS)** (server) for Forge `1.20.1`, delivering much smoother long-range rendering for vehicles, players, bots, and projectiles:
+1. **Minecraft `1.20.1`** with **Forge `47.3.19+`**.
+2. **Mandatory client dependency:** [**Accelerated Rendering**](https://github.com/Argon4W/AcceleratedRendering) (`1.0.18-1.20.1-alpha` or compatible — offloads `poly_mesh` / heavy vertex transforms from CPU to GPU compute shaders, required to prevent severe FPS drops).
+3. Install **Curios API `5.4.2+`**, **GeckoLib `4.4.6+`**, **Kotlin for Forge**, **Komodo `1.2.3+`**, and **Flywheel `1.0.5+`**.
+4. Place the latest `.jar` from [Releases](https://github.com/pietromiranda9378/SteelPact-SuperbWarfare/releases) into `mods/` — **the extra vehicles are already embedded natively**.
+5. **Recommended LOD stack (instead of *Distant Horizons*):** We strongly recommend using **Neo-Voxy** (client) and **Voxy Server Side (VSS)** (server) for Forge `1.20.1`, delivering much smoother long-range rendering for vehicles, players, bots, and projectiles:
    - [Neo-Voxy](https://github.com/NHblock-Johnsnow/neo-voxy-multiversion) — by **NHblock-Johnsnow**
    - [Voxy Server Side (VSS)](https://github.com/wish131400/voxy-server-side-neoforge) — by **wish131400**
-5. **Designed to run together:** This mod is expected to be used alongside **`SteelPact Tweaks`** and **`SteelPact-Mod`** for the complete experience.
+6. **Designed to run together:** This mod is expected to be used alongside **`SteelPact Tweaks`** and **`SteelPact-Mod`** for the complete experience.
 
 ## Check out our SteelPact mods!
 
