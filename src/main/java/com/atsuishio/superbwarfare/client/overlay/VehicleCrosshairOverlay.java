@@ -1018,49 +1018,96 @@ public final class VehicleCrosshairOverlay extends CommonOverlay {
       float padY = sh * 0.15F;
       float dx = Mth.clamp(safeX - sw / 2.0F, -padX, padX);
       float dy = Mth.clamp(safeY - sh / 2.0F, -padY, padY);
+      if (isDigitalScreenGunner(vehicle)) {
+         drawTvFrame(context.getGuiGraphics(), sw, sh, dx, dy);
+         return;
+      }
+      drawVignette(context.getGuiGraphics(), sw, sh, dx, dy);
+   }
+
+   public static void drawTvFrame(@NotNull GuiGraphics gg, int sw, int sh, float dx, float dy) {
+      // Draw TV_FRAME FIRST with explicit alpha blending after flushing pending GuiGraphics geometry
+      // (calling gg.fill before gg.blit caused RenderType.gui() to disable GL blending, turning low-alpha
+      // scanlines into solid black stripes). Draw overlapping opaque bezel bars AFTER blit.
+      int tvX = (int)java.lang.Math.floor(dx);
+      int tvY = (int)java.lang.Math.floor(dy);
+      gg.flush();
+      RenderSystem.enableBlend();
+      RenderSystem.defaultBlendFunc();
+      RenderSystem.setShaderColor(1.0F, 1.0F, 1.0F, 1.0F);
+      gg.blit(TV_FRAME, tvX, tvY, sw, sh, 0.0F, 0.0F, 1920, 1080, 1920, 1080);
+      gg.flush();
+      if (tvY > 0) gg.fill(-2, -2, sw + 2, tvY + 1, 0xFF000000);
+      if (tvY < 0) gg.fill(-2, tvY + sh - 1, sw + 2, sh + 2, 0xFF000000);
+      if (tvX > 0) gg.fill(-2, -2, tvX + 1, sh + 2, 0xFF000000);
+      if (tvX < 0) gg.fill(tvX + sw - 1, -2, sw + 2, sh + 2, 0xFF000000);
+      gg.flush();
+   }
+
+   public static void drawVignette(@NotNull GuiGraphics gg, int sw, int sh, float dx, float dy) {
+      float padX = sw * 0.15F;
+      float padY = sh * 0.15F;
       int drawX = (int)java.lang.Math.floor(-padX + dx);
       int drawY = (int)java.lang.Math.floor(-padY + dy);
       int drawW = (int)java.lang.Math.ceil(sw + padX * 2.0F);
       int drawH = (int)java.lang.Math.ceil(sh + padY * 2.0F);
-
       RenderSystem.enableBlend();
       RenderSystem.defaultBlendFunc();
       RenderSystem.setShaderColor(1.0F, 1.0F, 1.0F, 1.0F);
-      if (isDigitalScreenGunner(vehicle)) {
-         // Draw TV_FRAME FIRST with explicit alpha blending after flushing pending GuiGraphics geometry
-         // (calling gg.fill before gg.blit caused RenderType.gui() to disable GL blending, turning low-alpha
-         // scanlines into solid black stripes). Draw overlapping opaque bezel bars AFTER blit.
-         int tvX = (int)java.lang.Math.floor(dx);
-         int tvY = (int)java.lang.Math.floor(dy);
-         GuiGraphics gg = context.getGuiGraphics();
-         gg.flush();
-         RenderSystem.enableBlend();
-         RenderSystem.defaultBlendFunc();
-         RenderSystem.setShaderColor(1.0F, 1.0F, 1.0F, 1.0F);
-         gg.blit(TV_FRAME, tvX, tvY, sw, sh, 0.0F, 0.0F, 1920, 1080, 1920, 1080);
-         gg.flush();
-         if (tvY > 0) gg.fill(-2, -2, sw + 2, tvY + 1, 0xFF000000);
-         if (tvY < 0) gg.fill(-2, tvY + sh - 1, sw + 2, sh + 2, 0xFF000000);
-         if (tvX > 0) gg.fill(-2, -2, tvX + 1, sh + 2, 0xFF000000);
-         if (tvX < 0) gg.fill(tvX + sw - 1, -2, sw + 2, sh + 2, 0xFF000000);
-         gg.flush();
-         return;
-      }
-
-      context.getGuiGraphics().blit(TANK_GUNNER_VIGNETTE, drawX, drawY, drawW, drawH, 0.0F, 0.0F, 1024, 571, 1024, 571);
+      gg.blit(TANK_GUNNER_VIGNETTE, drawX, drawY, drawW, drawH, 0.0F, 0.0F, 1024, 571, 1024, 571);
    }
 
-   private static boolean isDigitalScreenGunner(VehicleEntity vehicle) {
+   public static boolean isBwTvCamera(@Nullable VehicleEntity vehicle) {
+      if (vehicle == null) return false;
       String id = vehicle.getType().builtInRegistryHolder().key().location().getPath().toLowerCase(java.util.Locale.ROOT);
-      return id.contains("bmp2m") || id.contains("bmp3m") || id.contains("bmd_3") || id.contains("bmd_4")
+      return id.contains("ah_64") || id.contains("apache_ah1");
+   }
+
+   public static boolean isDigitalScreenGunner(@Nullable VehicleEntity vehicle) {
+      if (vehicle == null) return false;
+      String id = vehicle.getType().builtInRegistryHolder().key().location().getPath().toLowerCase(java.util.Locale.ROOT);
+      // Explicitly optical periscope/telescopic helicopters (Raduga-Sh, M65 TSU, APX-M397, 9Sh119, collimator)
+      if (id.contains("mi_24") || id.contains("ah_1f") || id.contains("ah_1g")
+          || id.contains("bo_105") || id.contains("sa_342") || id.contains("md_500_tow")
+          || id.contains("mi_4av") || id.contains("mi_2urn") || id.contains("mi_8mtv")) {
+         return false;
+      }
+      // Modern helicopters with digital CRT/FLIR/TADS/GOES/EO-IR/MFD gunner sights
+      if (id.contains("ah_64") || id.contains("apache_ah1") || id.contains("ah_1w") || id.contains("ah_1z")
+          || id.contains("ka_50") || id.contains("ka_52") || id.contains("ka_29")
+          || id.contains("mi_28") || id.contains("mi_35") || id.contains("mi_8amtsh") || id.contains("mi_17")
+          || id.contains("rah_66") || id.contains("tiger_") || id.contains("oh_1") || id.contains("hal_lch")
+          || id.contains("z_10") || id.contains("z_19") || id.contains("z_11") || id.contains("z_9")
+          || id.contains("ah_60l") || id.contains("mh_60m") || id.contains("mh_60x")
+          || id.contains("uh_1y") || id.contains("wildcat")) {
+         return true;
+      }
+      // Modern ground vehicles / RWS / SPAA / IFVs / MBTs with digital screens (incl. QN-506, K-17/K-18 Bumerang, native underscore IDs)
+      return id.contains("qn_506") || id.contains("qn506")
+          || id.contains("k17_bumerang") || id.contains("k18_bumerang") || id.contains("bumerang")
+          || id.contains("bmp2m") || id.contains("bmp3m") || id.contains("bmd_3") || id.contains("bmd_4")
           || id.contains("bmpt") || id.contains("btr80a") || id.contains("btr_82a") || id.contains("btr_90") || id.contains("btr_4")
-          || id.contains("t90") || id.contains("t80bvm") || id.contains("t72b3") || id.contains("t14") || id.contains("t15")
-          || id.contains("m1a2") || id.contains("m1_abrams_elite") || id.contains("m2a2") || id.contains("m3a3") || id.contains("stryker")
-          || id.contains("puma") || id.contains("lynx") || id.contains("boxer") || id.contains("challenger")
-          || id.contains("leclerc") || id.contains("leopard_2") || id.contains("strv_122") || id.contains("ztz99")
-          || id.contains("zbd_04") || id.contains("zbd_05") || id.contains("vt_4") || id.contains("k2a1") || id.contains("type_10")
-          || id.contains("merkava_mk4") || id.contains("tunguska") || id.contains("gepard") || id.contains("2s19")
-          || id.contains("2s25") || id.contains("pzh_2000") || id.contains("lav_3") || id.contains("amx_10rc") || id.contains("vbci");
+          || id.contains("t90") || id.contains("t_90") || id.contains("t80bvm") || id.contains("t72b3")
+          || id.contains("t84_oplot") || id.contains("t14") || id.contains("t15")
+          || id.contains("m1a2") || id.contains("m_1a_2") || id.contains("m1_abrams_elite")
+          || id.equals("bradley") || id.contains("m2a2") || id.contains("m3a3") || id.contains("m2_bradley")
+          || id.contains("stryker") || id.contains("m1128") || id.contains("m1121_tow")
+          || id.contains("m1097_avenger") || id.contains("m109a7") || id.contains("m142_")
+          || id.contains("m1114_") || id.contains("m1116_") || id.contains("m8_ags")
+          || id.contains("puma") || id.contains("lynx") || id.contains("boxer") || id.contains("fennek")
+          || id.contains("marder_1a5") || id.contains("cv9040") || id.contains("anders_zssw30")
+          || id.contains("challenger") || id.contains("leclerc") || id.contains("leopard_2") || id.contains("leo2a6")
+          || id.contains("kf51") || id.contains("strv_122") || id.contains("namer") || id.contains("merkava_mk4")
+          || id.contains("altay") || id.contains("k1a1") || id.contains("k2a1")
+          || id.contains("type_10") || id.contains("type_16") || id.contains("type_87_spaa")
+          || id.contains("type_93_sam") || id.contains("type_96_mpms")
+          || id.contains("ztz99") || id.contains("ztz_99") || id.contains("zbd_04") || id.contains("zbd_05")
+          || id.contains("zbd_09") || id.contains("ztl_09") || id.contains("ztd_05")
+          || id.contains("vt_4") || id.contains("vt5") || id.contains("pgz_95") || id.contains("hq_6")
+          || id.contains("csk131") || id.contains("gaz_tigr_kornet") || id.contains("tos_1a")
+          || id.contains("tunguska") || id.contains("gepard") || id.contains("2s19")
+          || id.contains("2s25") || id.contains("pzh_2000") || id.contains("lav_3") || id.contains("lav_ad")
+          || id.contains("amx_10rc") || id.contains("vbci");
    }
 
    private final void renderHelicopterBarrelCross(RenderContext $this$renderHelicopterBarrelCross, VehicleEntity entity, int seatIndex) {
@@ -1091,6 +1138,21 @@ public final class VehicleCrosshairOverlay extends CommonOverlay {
 
          float centerX = $this$renderHelicopterBarrelCross.getScreenWidth() / 2.0F;
          float centerY = $this$renderHelicopterBarrelCross.getScreenHeight() / 2.0F;
+         if (!sight
+            && seatIndex > 0
+            && Minecraft.getInstance().options.getCameraType() == CameraType.FIRST_PERSON
+            && ownChannel != null
+            && HelicopterTurretAim.gunner(entity.getVehicleType(), ownChannel, seatIndex)
+            && !AircraftArmamentClient.isPodActive(entity)
+            && !com.atsuishio.superbwarfare.client.aircraft.AircraftTvClient.activeFor(entity)) {
+            int sw = $this$renderHelicopterBarrelCross.getScreenWidth();
+            int sh = $this$renderHelicopterBarrelCross.getScreenHeight();
+            if (isDigitalScreenGunner(entity)) {
+               drawTvFrame($this$renderHelicopterBarrelCross.getGuiGraphics(), sw, sh, 0.0F, 0.0F);
+            } else {
+               drawVignette($this$renderHelicopterBarrelCross.getGuiGraphics(), sw, sh, 0.0F, 0.0F);
+            }
+         }
          if (aim instanceof VehicleCrosshairOverlay.BarrelAim.Projected) {
             VehicleCrosshairOverlay.BarrelReticle reticle = ((VehicleCrosshairOverlay.BarrelAim.Projected)aim).getReticle();
             Double edge = ((VehicleCrosshairOverlay.BarrelAim.Projected)aim).getEdgeAngle();

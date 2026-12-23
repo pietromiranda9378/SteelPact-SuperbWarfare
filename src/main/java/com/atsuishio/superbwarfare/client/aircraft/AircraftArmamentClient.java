@@ -1999,6 +1999,7 @@ public final class AircraftArmamentClient {
                   AircraftTvClient.INSTANCE.renderHud(graphics, width, height);
                } else {
                   if (isPodActive(vehicle)) {
+                     com.atsuishio.superbwarfare.client.overlay.VehicleCrosshairOverlay.drawTvFrame(graphics, width, height, 0.0F, 0.0F);
                      Locale $this$mapTo$iv$iv = Locale.ROOT;
                      String var26 = "%.1fx";
                      Object[] var29 = new Object[]{podZoom};
@@ -2024,6 +2025,11 @@ public final class AircraftArmamentClient {
                   }
 
                   if (isSightActive(vehicle)) {
+                     if (com.atsuishio.superbwarfare.client.overlay.VehicleCrosshairOverlay.isDigitalScreenGunner(vehicle)) {
+                        com.atsuishio.superbwarfare.client.overlay.VehicleCrosshairOverlay.drawTvFrame(graphics, width, height, 0.0F, 0.0F);
+                     } else {
+                        com.atsuishio.superbwarfare.client.overlay.VehicleCrosshairOverlay.drawVignette(graphics, width, height, 0.0F, 0.0F);
+                     }
                      Locale var25 = Locale.ROOT;
                      String var27 = "%.1fx";
                      Object[] var30 = new Object[1];

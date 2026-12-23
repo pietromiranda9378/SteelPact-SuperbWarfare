@@ -555,6 +555,7 @@ public final class ClientEventHandler {
       Intrinsics.checkNotNullParameter(player, "player");
       boolean hasThermalImagingGoggles = hasThermalImagingGoggles();
       boolean inVehicle = false;
+      boolean wantBwTv = false;
       Entity vehicle = player.getVehicle();
       if (vehicle instanceof VehicleEntity veh) {
          inVehicle = true;
@@ -563,6 +564,15 @@ public final class ClientEventHandler {
             SeatInfo seat = (SeatInfo)CollectionsKt.getOrNull(veh.computed().seats(), index);
             if (com.atsuishio.superbwarfare.tools.VehicleOpticsPolicy.seatHasThermal(veh, seat)) {
                hasThermalImagingGoggles = true;
+            }
+            if (com.atsuishio.superbwarfare.client.overlay.VehicleCrosshairOverlay.isBwTvCamera(veh)
+               && Minecraft.getInstance().options.getCameraType() == net.minecraft.client.CameraType.FIRST_PERSON) {
+               boolean inSightOrPod = com.atsuishio.superbwarfare.client.aircraft.AircraftArmamentClient.isSightActive(veh)
+                  || com.atsuishio.superbwarfare.client.aircraft.AircraftArmamentClient.isPodActive(veh);
+               boolean isGunnerSeat = index > 0 && (index == veh.getTurretControllerIndex() || index == veh.getPassengerWeaponStationControllerIndex());
+               if (inSightOrPod || isGunnerSeat) {
+                  wantBwTv = true;
+               }
             }
          }
       } else {
@@ -580,6 +590,14 @@ public final class ClientEventHandler {
          if (!"nvd".equals(activeOpticsShader) || Minecraft.getInstance().gameRenderer.currentEffect() == null) {
             activeOpticsShader = "nvd";
             MinecraftUtil.getMc().gameRenderer.loadEffect(Mod.Companion.loc("shaders/post/nvd_green.json"));
+         }
+      } else if (wantBwTv) {
+         activeThermalImaging = false;
+         activeVehicleNvd = false;
+         ThermalShaderHandler.Companion.setActive(false);
+         if (!"bw_tv".equals(activeOpticsShader) || Minecraft.getInstance().gameRenderer.currentEffect() == null) {
+            activeOpticsShader = "bw_tv";
+            MinecraftUtil.getMc().gameRenderer.loadEffect(Mod.Companion.loc("shaders/post/bw_tv.json"));
          }
       } else {
          activeThermalImaging = false;

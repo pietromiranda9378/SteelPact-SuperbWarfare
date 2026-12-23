@@ -455,6 +455,7 @@ public final class AircraftTvClient {
    public final void renderHud(@NotNull GuiGraphics graphics, int width, int height) {
       Intrinsics.checkNotNullParameter(graphics, "graphics");
       if (active()) {
+         com.atsuishio.superbwarfare.client.overlay.VehicleCrosshairOverlay.drawTvFrame(graphics, width, height, 0.0F, 0.0F);
          Minecraft mc = Minecraft.getInstance();
          int color = -1513240;
          int cx = width / 2;
