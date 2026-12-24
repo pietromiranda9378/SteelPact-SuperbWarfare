@@ -150,13 +150,18 @@ public final class ThermalShaderHandler implements ResourceManagerReloadListener
                   thermalBuffer.setClearColor(0.0F, 0.0F, 0.0F, 0.0F);
                   thermalBuffer.clear(Minecraft.ON_OSX);
                   if (!ThermalShaderHandler.seeThroughWalls) {
-                     if (mc.getMainRenderTarget().isStencilEnabled() && !thermalBuffer.isStencilEnabled()) {
+                     RenderTarget mainTarget = mc.getMainRenderTarget();
+                     if (mainTarget.isStencilEnabled() && !thermalBuffer.isStencilEnabled()) {
                         thermalBuffer.enableStencil();
                      }
-
-                     try {
-                        thermalBuffer.copyDepthFrom(mc.getMainRenderTarget());
-                     } catch (Throwable var6) {
+                     // Only blit depth when stencil/depth attachment formats match (prevents GL_INVALID_OPERATION 1282 spam)
+                     if (thermalBuffer.isStencilEnabled() == mainTarget.isStencilEnabled()) {
+                        try {
+                           thermalBuffer.copyDepthFrom(mainTarget);
+                        } catch (Throwable var6) {
+                           ThermalShaderHandler.seeThroughWalls = true;
+                        }
+                     } else {
                         ThermalShaderHandler.seeThroughWalls = true;
                      }
                   }

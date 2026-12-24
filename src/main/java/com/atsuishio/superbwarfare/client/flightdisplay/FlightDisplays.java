@@ -1151,6 +1151,10 @@ public final class FlightDisplays {
                               for (int var47 = texGroupOrder.size(); i < var47; i++) {
                                  ResourceLocation texx = texGroupOrder.get(i);
                                  Intrinsics.checkNotNullExpressionValue(texx, "get(...)");
+                                 net.minecraft.client.renderer.texture.AbstractTexture _texObj = Minecraft.getInstance().textureManager.getTexture(texx);
+                                 if (_texObj == null || _texObj.getId() <= 0 || !GL11.glIsTexture(_texObj.getId())) {
+                                    continue;
+                                 }
                                  ArrayList groupx = texGroupItems.get(texx);
                                  Intrinsics.checkNotNull(groupx);
                                  VertexConsumer consumer = buffers.getBuffer(RenderType.text(texx));
@@ -2974,7 +2978,11 @@ public final class FlightDisplays {
       }
 
       public void setFilter(boolean blur, boolean mipmap) {
-         GlStateManager._bindTexture(this.getId());
+         int id = this.getId();
+         if (id <= 0 || !GL11.glIsTexture(id)) {
+            return;
+         }
+         GlStateManager._bindTexture(id);
          GlStateManager._texParameter(3553, 10241, 9729);
          GlStateManager._texParameter(3553, 10240, 9729);
       }

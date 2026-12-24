@@ -1,4 +1,4 @@
-# SteelPact SuperbWarfare (`v0.3.14-beta-stable`)
+# SteelPact SuperbWarfare (`v0.3.15-beta-stable`)
 
 **[Português (BR)](./README.md)** | [English](./README-en.md)
 
@@ -65,7 +65,7 @@ Aérospatiale SA 330 Puma, AgustaWestland AW101, AgustaWestland Wildcat, AH-1F C
 1. **Minecraft `1.20.1`** com **Forge `47.3.19+`**.
 2. **Dependência obrigatória (cliente):** [**Accelerated Rendering**](https://github.com/Argon4W/AcceleratedRendering) (`1.0.18-1.20.1-alpha` ou compatível — move a renderização das malhas `poly_mesh`/armas e modelos pesados da CPU para a GPU via *compute shaders*, essencial para evitar quedas severas de FPS).
 3. Instale **Curios API `5.4.2+`**, **GeckoLib `4.4.6+`**, **Kotlin for Forge**, **Komodo `1.2.3+`** e **Flywheel `1.0.5+`**.
-4. Coloque o `.jar` da última release (`v0.3.14-beta-stable`) na pasta `mods/` — **os veículos adicionais já vêm embutidos nativamente**.
+4. Coloque o `.jar` da última release (`v0.3.15-beta-stable`) na pasta `mods/` — **os veículos adicionais já vêm embutidos nativamente**.
 5. **LOD recomendado (no lugar de *Distant Horizons*):** Recomendamos fortemente o uso de **Neo-Voxy** (cliente) e **Voxy Server Side (VSS)** (servidor) para Forge `1.20.1`, que entregam renderização distante de veículos, jogadores, bots e projéteis com muito mais fluidez:
    - [Neo-Voxy](https://github.com/NHblock-Johnsnow/neo-voxy-multiversion) — por **NHblock-Johnsnow**
    - [Voxy Server Side (VSS)](https://github.com/wish131400/voxy-server-side-neoforge) — por **wish131400**
