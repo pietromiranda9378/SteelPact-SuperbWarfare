@@ -208,65 +208,86 @@ object FarActorClient {
         val mc = Minecraft.getInstance()
         val level = mc.level ?: return
         val player = mc.player ?: return
+        val now = System.currentTimeMillis()
+        actors.entries.removeIf { (now - it.value.receivedMs) > 2500L }
+        if (actors.isEmpty()) return
+
         val camPos = event.camera.position
         val camLook = Vec3(event.camera.lookVector)
         val maxDist = resolveMaxDistanceBlocks()
         val maxDistSqr = maxDist * maxDist
         val fovHalfDeg = (mc.options.fov().get().toDouble() * 0.65) + 14.0
-        val now = System.currentTimeMillis()
 
         val poseStack = event.poseStack
-        poseStack.pushPose()
-        poseStack.translate(-camPos.x, -camPos.y, -camPos.z)
+        var buf: com.mojang.blaze3d.vertex.BufferBuilder? = null
+        var posePushed = false
+        var matrix: Matrix4f? = null
+        var completed = false
 
-        RenderSystem.enableBlend()
-        RenderSystem.defaultBlendFunc()
-        RenderSystem.enableDepthTest()
-        RenderSystem.setShader { GameRenderer.getPositionColorShader() }
+        try {
+            for ((id, tracked) in actors) {
+                if (level.getEntity(id) != null) continue
+                val e = tracked.entry
+                val dtTicks = min(6.0, (now - tracked.receivedMs) / 50.0)
+                val px = e.x + e.vx * dtTicks
+                val py = e.y + e.vy * dtTicks
+                val pz = e.z + e.vz * dtTicks
 
-        val tess = Tesselator.getInstance()
-        val buf = tess.builder
-        buf.begin(com.mojang.blaze3d.vertex.VertexFormat.Mode.QUADS, DefaultVertexFormat.POSITION_COLOR)
-        var anyDrawn = false
+                val dx = px - camPos.x
+                val dy = (py + 1.0) - camPos.y
+                val dz = pz - camPos.z
+                val d2 = dx * dx + dy * dy + dz * dz
+                if (d2 > maxDistSqr || d2 < 36.0 * 36.0) continue
 
-        val matrix = poseStack.last().pose()
-        for ((id, tracked) in actors) {
-            if (level.getEntity(id) != null) continue
-            val e = tracked.entry
-            val dtTicks = min(6.0, (now - tracked.receivedMs) / 50.0)
-            val px = e.x + e.vx * dtTicks
-            val py = e.y + e.vy * dtTicks
-            val pz = e.z + e.vz * dtTicks
+                // Aggressive culling at >= 2000m: FOV + line-of-sight block occlusion
+                if (d2 >= 2000.0 * 2000.0) {
+                    val targetVec = Vec3(dx, dy, dz).normalize()
+                    val angle = Math.toDegrees(acos(camLook.dot(targetVec).coerceIn(-1.0, 1.0)))
+                    if (angle > fovHalfDeg) continue
+                    val hit = level.clip(ClipContext(camPos, Vec3(px, py + 1.2, pz), ClipContext.Block.COLLIDER, ClipContext.Fluid.NONE, player))
+                    if (hit.type == HitResult.Type.BLOCK) continue
+                }
 
-            val dx = px - camPos.x
-            val dy = (py + 1.0) - camPos.y
-            val dz = pz - camPos.z
-            val d2 = dx * dx + dy * dy + dz * dz
-            if (d2 > maxDistSqr || d2 < 36.0 * 36.0) continue
+                if (buf == null) {
+                    poseStack.pushPose()
+                    posePushed = true
+                    poseStack.translate(-camPos.x, -camPos.y, -camPos.z)
+                    matrix = poseStack.last().pose()
 
-            // Aggressive culling at >= 2000m: FOV + line-of-sight block occlusion
-            if (d2 >= 2000.0 * 2000.0) {
-                val targetVec = Vec3(dx, dy, dz).normalize()
-                val angle = Math.toDegrees(acos(camLook.dot(targetVec).coerceIn(-1.0, 1.0)))
-                if (angle > fovHalfDeg) continue
-                val hit = level.clip(ClipContext(camPos, Vec3(px, py + 1.2, pz), ClipContext.Block.COLLIDER, ClipContext.Fluid.NONE, player))
-                if (hit.type == HitResult.Type.BLOCK) continue
+                    RenderSystem.enableBlend()
+                    RenderSystem.defaultBlendFunc()
+                    RenderSystem.enableDepthTest()
+                    RenderSystem.setShader { GameRenderer.getPositionColorShader() }
+
+                    val builder = Tesselator.getInstance().builder
+                    builder.begin(com.mojang.blaze3d.vertex.VertexFormat.Mode.QUADS, DefaultVertexFormat.POSITION_COLOR)
+                    buf = builder
+                }
+
+                val h = if (e.crawling) 0.55f else if (e.crouching) 1.35f else 1.80f
+                val r = if (e.allied) 0.22f else 0.72f
+                val g = if (e.allied) 0.85f else 0.25f
+                val b = if (e.allied) 0.35f else 0.22f
+                emitActorBox(buf, matrix!!, px.toFloat(), py.toFloat(), pz.toFloat(), 0.32f, h, r, g, b, 0.92f)
             }
-
-            anyDrawn = true
-            val h = if (e.crawling) 0.55f else if (e.crouching) 1.35f else 1.80f
-            val r = if (e.allied) 0.22f else 0.72f
-            val g = if (e.allied) 0.85f else 0.25f
-            val b = if (e.allied) 0.35f else 0.22f
-            emitActorBox(buf, matrix, px.toFloat(), py.toFloat(), pz.toFloat(), 0.32f, h, r, g, b, 0.92f)
+            completed = true
+        } finally {
+            val activeBuf = buf
+            try {
+                if (activeBuf != null) {
+                    if (completed) {
+                        com.mojang.blaze3d.vertex.BufferUploader.drawWithShader(activeBuf.end())
+                    } else if (activeBuf.building()) {
+                        activeBuf.end().release()
+                    }
+                    RenderSystem.disableBlend()
+                }
+            } finally {
+                if (posePushed) {
+                    poseStack.popPose()
+                }
+            }
         }
-
-        if (anyDrawn) {
-            com.mojang.blaze3d.vertex.BufferUploader.drawWithShader(buf.end())
-        } else {
-            buf.discard()
-        }
-        poseStack.popPose()
     }
 
     private fun emitActorBox(
