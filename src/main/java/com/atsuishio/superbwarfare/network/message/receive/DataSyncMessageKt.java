@@ -74,22 +74,23 @@ public final class DataSyncMessageKt {
       }
    }
 
+   @SuppressWarnings("unchecked")
    private static final Map<String, Object> decodeDataSyncMap(String directory, DataLoader.GeneralData<?> data, String jsonData) {
-      Object var3;
+      Object decoded;
       if (data.isKtData()) {
-         var3 = DataLoader.INSTANCE.getJSON();
-         Type var10001 = data.getMapType().getType();
-         Intrinsics.checkNotNullExpressionValue(var10001, "getType(...)");
-         var3 = (Json)((Json)var3).decodeFromString((DeserializationStrategy)SerializersKt.serializer(var10001), jsonData);
+         Json json = DataLoader.INSTANCE.getJSON();
+         Type mapType = data.getMapType().getType();
+         Intrinsics.checkNotNullExpressionValue(mapType, "getType(...)");
+         decoded = json.decodeFromString((DeserializationStrategy)SerializersKt.serializer(mapType), jsonData);
       } else {
-         var3 = (Json)DataLoader.GSON.fromJson(jsonData, data.getMapType());
+         decoded = DataLoader.GSON.fromJson(jsonData, data.getMapType());
       }
 
-      Map var4 = (Map)var3;
-      if ((Map)var3 == null) {
+      Map<String, Object> map = (Map<String, Object>)decoded;
+      if (map == null) {
          throw new IllegalStateException("the server's " + directory + " data decodes to nothing");
       } else {
-         return var4;
+         return map;
       }
    }
 
