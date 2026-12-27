@@ -112,14 +112,11 @@ import com.atsuishio.superbwarfare.api.weapon.VehicleReloadAudio;
 import com.atsuishio.superbwarfare.capability.ModCapabilities;
 import com.atsuishio.superbwarfare.capability.energy.SyncedEntityEnergyStorage;
 import com.atsuishio.superbwarfare.capability.player.PlayerVariable;
-import com.atsuishio.superbwarfare.client.VehicleAimPresentationController;
-import com.atsuishio.superbwarfare.client.aircraft.AircraftArmamentClient;
-import com.atsuishio.superbwarfare.client.camera.AircraftChaseCameraOffset;
-import com.atsuishio.superbwarfare.client.camera.HelicopterWtCamera;
 import com.atsuishio.superbwarfare.client.camera.VehicleCameraRequest;
 import com.atsuishio.superbwarfare.client.camera.VehicleCameraResolver;
 import com.atsuishio.superbwarfare.client.particle.CannonMuzzleFlareOption;
 import com.atsuishio.superbwarfare.client.particle.CustomCloudOption;
+import com.atsuishio.superbwarfare.client.vehicle.VehicleEntityClientBridge;
 import com.atsuishio.superbwarfare.client.weapon.HighRateAmmoHud;
 import com.atsuishio.superbwarfare.config.server.MiscConfig;
 import com.atsuishio.superbwarfare.config.server.VehicleConfig;
@@ -167,8 +164,6 @@ import com.atsuishio.superbwarfare.entity.vehicle.utils.VehicleMiscUtils;
 import com.atsuishio.superbwarfare.entity.vehicle.utils.VehicleMotionUtils;
 import com.atsuishio.superbwarfare.entity.vehicle.utils.VehicleVecUtils;
 import com.atsuishio.superbwarfare.entity.vehicle.utils.VehicleWeaponUtils;
-import com.atsuishio.superbwarfare.event.ClientEventHandler;
-import com.atsuishio.superbwarfare.event.ClientMouseHandler;
 import com.atsuishio.superbwarfare.event.GunEventHandler;
 import com.atsuishio.superbwarfare.init.ModDamageTypes;
 import com.atsuishio.superbwarfare.init.ModItems;
@@ -268,9 +263,6 @@ import kotlin.sequences.SequencesKt;
 import kotlin.text.Charsets;
 import kotlin.text.StringsKt;
 import net.minecraft.ChatFormatting;
-import net.minecraft.client.CameraType;
-import net.minecraft.client.Minecraft;
-import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.Holder;
@@ -362,6 +354,7 @@ import net.minecraftforge.common.capabilities.ForgeCapabilities;
 import net.minecraftforge.common.util.FakePlayer;
 import net.minecraftforge.common.util.LazyOptional;
 import net.minecraftforge.energy.IEnergyStorage;
+import net.minecraftforge.fml.loading.FMLEnvironment;
 import net.minecraftforge.items.ItemHandlerHelper;
 import net.minecraftforge.network.NetworkHooks;
 import net.minecraftforge.registries.ForgeRegistries;
@@ -2491,10 +2484,9 @@ public abstract class VehicleEntity extends Entity implements VehiclePropertyMod
          UUID var10001 = super.uuid;
          Intrinsics.checkNotNullExpressionValue(super.uuid, "uuid");
          var10000.invalidateVehicle(var10001);
-         VehicleCameraResolver var2 = VehicleCameraResolver.INSTANCE;
-         var10001 = super.uuid;
-         Intrinsics.checkNotNullExpressionValue(super.uuid, "uuid");
-         var2.invalidateVehicle(var10001);
+         if (FMLEnvironment.dist == Dist.CLIENT) {
+            VehicleEntityClientBridge.invalidateVehicleCamera(var10001);
+         }
       }
 
       this.vehicleFlightController.close();
@@ -2677,11 +2669,10 @@ public abstract class VehicleEntity extends Entity implements VehiclePropertyMod
             var10000.invalidatePassenger(var6);
          }
 
-         if (this.level().isClientSide) {
-            VehicleCameraResolver var5 = VehicleCameraResolver.INSTANCE;
+         if (this.level().isClientSide && FMLEnvironment.dist == Dist.CLIENT) {
             UUID var7 = pPassenger.getUUID();
             Intrinsics.checkNotNullExpressionValue(var7, "getUUID(...)");
-            var5.invalidateController(var7);
+            VehicleEntityClientBridge.invalidateControllerCamera(var7);
          }
 
          this.seatingStateOwner.remove(pPassenger);
@@ -2800,8 +2791,11 @@ public abstract class VehicleEntity extends Entity implements VehiclePropertyMod
 
    @NotNull
    public final Vec3 getThirdPersonCameraPosition() {
-      Vec3 pos = AircraftChaseCameraOffset.INSTANCE.thirdPerson(this.getVehicleType(), this.computed().getThirdPersonCameraPos());
-      return new Vec3(pos.z + ClientMouseHandler.custom3pDistanceLerp, pos.y, pos.x);
+      Vec3 authored = this.computed().getThirdPersonCameraPos();
+      if (FMLEnvironment.dist == Dist.CLIENT) {
+         return VehicleEntityClientBridge.thirdPersonCameraPosition(this.getVehicleType(), authored);
+      }
+      return new Vec3(authored.z, authored.y, authored.x);
    }
 
    private final VehicleFlightAttitude.Angles interpolatedFlightAttitude(float tickDelta) {
@@ -6081,7 +6075,9 @@ public abstract class VehicleEntity extends Entity implements VehiclePropertyMod
       label110: {
          Intrinsics.checkNotNullParameter(controller, "controller");
          seatIndex = this.getSeatIndex(controller);
-         targetingSight = this.level().isClientSide ? AircraftArmamentClient.isSightActive(this) : AircraftArmamentManager.sightActive(this, seatIndex);
+         targetingSight = this.level().isClientSide
+            ? (FMLEnvironment.dist == Dist.CLIENT && VehicleEntityClientBridge.isAircraftSightActive(this))
+            : AircraftArmamentManager.sightActive(this, seatIndex);
          HelicopterWtSuite var10000 = HelicopterWtSuites.of(this);
          if (var10000 != null) {
             HelicopterWtViewData var17 = var10000.wtViewData();
@@ -6112,7 +6108,7 @@ public abstract class VehicleEntity extends Entity implements VehiclePropertyMod
 
       if (suiteGunner == null
          || seatIndex != suiteGunner.getSeat()
-         || this.level().isClientSide && !HelicopterWtCamera.gunnerView(controller instanceof Player ? (Player)controller : null, this)) {
+         || this.level().isClientSide && (FMLEnvironment.dist != Dist.CLIENT || !VehicleEntityClientBridge.isHelicopterGunnerView(controller, this))) {
          if (!zoomed) {
             Vec3 var22 = this.serverSharedSightEye(controller, partialTicks, false);
             if (var22 == null) {
@@ -6507,38 +6503,8 @@ public abstract class VehicleEntity extends Entity implements VehiclePropertyMod
    }
 
    private final void clampZoomSightRotation(Entity entity, int seatIndex, boolean sightView) {
-      if (this.level().isClientSide && entity == Minecraft.getInstance().player) {
-         if (sightView || ClientEventHandler.zoomVehicle) {
-            SeatInfo var10000 = (SeatInfo)CollectionsKt.getOrNull(this.computed().seats(), seatIndex);
-            if (var10000 != null) {
-               CameraPos var12 = var10000.getCameraPos();
-               if (var12 != null) {
-                  CameraPos camera = var12;
-                  Vec2 yawRange = camera.getZoomYawRange();
-                  Vec2 pitchRange = camera.getZoomPitchRange();
-                  if (yawRange == null && pitchRange == null) {
-                     return;
-                  }
-
-                  Vec3 forward = this.getTransformDirectionFromString(1.0F, entity, "Vehicle");
-                  if (pitchRange != null && pitchRange.x <= pitchRange.y) {
-                     float relative = (float)Mth.wrapDegrees(((LocalPlayer)entity).getXRot() - -VehicleVecUtils.getXRotFromVector(forward));
-                     float clamped = Mth.clamp(relative, -pitchRange.y, -pitchRange.x);
-                     entity.xRotO += clamped - relative;
-                     ((LocalPlayer)entity).setXRot(((LocalPlayer)entity).getXRot() + clamped - relative);
-                  }
-
-                  if (yawRange != null && yawRange.x <= yawRange.y) {
-                     float relative = (float)Mth.wrapDegrees(((LocalPlayer)entity).getYRot() - -VehicleVecUtils.getYRotFromVector(forward));
-                     float clamped = Mth.clamp(relative, yawRange.x, yawRange.y);
-                     entity.yRotO += clamped - relative;
-                     ((LocalPlayer)entity).setYRot(((LocalPlayer)entity).getYRot() + clamped - relative);
-                  }
-
-                  return;
-               }
-            }
-         }
+      if (this.level().isClientSide && FMLEnvironment.dist == Dist.CLIENT) {
+         VehicleEntityClientBridge.clampZoomSightRotation(this, entity, seatIndex, sightView);
       }
    }
 
@@ -6594,7 +6560,7 @@ public abstract class VehicleEntity extends Entity implements VehiclePropertyMod
                return;
             }
 
-            if (Minecraft.getInstance().options.getCameraType() != CameraType.FIRST_PERSON) {
+            if (FMLEnvironment.dist != Dist.CLIENT || !VehicleEntityClientBridge.isFirstPersonCamera()) {
                return;
             }
 
@@ -6836,7 +6802,12 @@ public abstract class VehicleEntity extends Entity implements VehiclePropertyMod
 
    @NotNull
    public final Vec3 cameraDirection() {
-      return new Vec3(Minecraft.getInstance().gameRenderer.getMainCamera().getLookVector());
+      if (FMLEnvironment.dist == Dist.CLIENT) {
+         return VehicleEntityClientBridge.cameraDirection();
+      }
+      Vec3 look = this.getLookAngle();
+      Intrinsics.checkNotNullExpressionValue(look, "getLookAngle(...)");
+      return look;
    }
 
    @NotNull
@@ -8314,7 +8285,8 @@ public abstract class VehicleEntity extends Entity implements VehiclePropertyMod
       if (!this.getFlightStrategyOwnsAttitudeThisTick() && this.resolveVehiclePoseProvider() != null) {
          VehiclePoseSnapshot pose = this.getVehiclePoseSnapshot(partialTicks);
          Matrix4d transform = VehicleVecUtils.INSTANCE.getClientVehicleYawOffsetTransform(this, partialTicks);
-         transform.rotate((Quaternionfc)Axis.XP.rotationDegrees((float)(pose.getBasePitchDegrees() + ClientMouseHandler.freeCameraPitch)));
+         double freePitch = FMLEnvironment.dist == Dist.CLIENT ? VehicleEntityClientBridge.freeCameraPitch() : 0.0;
+         transform.rotate((Quaternionfc)Axis.XP.rotationDegrees((float)(pose.getBasePitchDegrees() + freePitch)));
          return pose.applyExtension(transform, this.getRotateOffsetHeight());
       } else {
          return VehicleVecUtils.INSTANCE.getClientVehicleTransform(this, partialTicks);
@@ -8840,27 +8812,9 @@ public abstract class VehicleEntity extends Entity implements VehiclePropertyMod
    }
 
    private final boolean isLocallyOwnedAimPresentation(VehicleAimChannel channel, int seatIndex) {
-      if (!this.level().isClientSide) {
-         return false;
-      } else {
-         LocalPlayer var10000 = Minecraft.getInstance().player;
-         if (var10000 == null) {
-            return false;
-         } else {
-            LocalPlayer player = var10000;
-            if (player.level() == this.level() && player.getVehicle() == this) {
-               int localSeat = this.getSeatIndex((Entity)player);
-               return localSeat == seatIndex
-                  ? true
-                  : channel == VehicleAimChannel.TURRET
-                     && this.hasPassengerWeaponStation()
-                     && localSeat == this.getPassengerWeaponStationControllerIndex()
-                     && seatIndex == this.getTurretControllerIndex();
-            } else {
-               return false;
-            }
-         }
-      }
+      return this.level().isClientSide
+         && FMLEnvironment.dist == Dist.CLIENT
+         && VehicleEntityClientBridge.isLocallyOwnedAimPresentation(this, channel, seatIndex);
    }
 
    @Nullable
@@ -10164,13 +10118,13 @@ public abstract class VehicleEntity extends Entity implements VehiclePropertyMod
    }
 
    private final float clientAimPresentationPartialTicks() {
-      return this.level().isClientSide ? RangesKt.coerceIn(Minecraft.getInstance().getFrameTime(), 0.0F, 1.0F) : 0.0F;
+      return this.level().isClientSide && FMLEnvironment.dist == Dist.CLIENT ? VehicleEntityClientBridge.frameTime() : 0.0F;
    }
 
    public final boolean shouldApplyClientAimChannel$superbwarfare(@NotNull VehicleAimChannel channel) {
       Intrinsics.checkNotNullParameter(channel, "channel");
       return (this.resolveVehiclePoseProvider() == null || this.resolveVehicleFlightStrategy() != null)
-         && !VehicleAimPresentationController.isPredicting(this, channel);
+         && (FMLEnvironment.dist != Dist.CLIENT || !VehicleEntityClientBridge.isPredictingAim(this, channel));
    }
 
    private final void invalidateChassisPresentationCache() {
@@ -10888,7 +10842,7 @@ public abstract class VehicleEntity extends Entity implements VehiclePropertyMod
       Vec3 sensitivity = seat.getSensitivity();
       return zoom
          ? sensitivity.x * original
-         : (Minecraft.getInstance().options.getCameraType().isFirstPerson() ? sensitivity.y * original : sensitivity.z * original);
+         : (FMLEnvironment.dist == Dist.CLIENT && VehicleEntityClientBridge.isFirstPersonCamera() ? sensitivity.y * original : sensitivity.z * original);
    }
 
    @Nullable
