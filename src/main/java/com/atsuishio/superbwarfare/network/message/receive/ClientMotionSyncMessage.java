@@ -1,7 +1,9 @@
 package com.atsuishio.superbwarfare.network.message.receive;
 
+import com.atsuishio.superbwarfare.client.network.ReceiveMessageClientBridge;
+import net.minecraftforge.api.distmarker.Dist;
+import net.minecraftforge.fml.loading.FMLEnvironment;
 import com.atsuishio.superbwarfare.api.projectile.SmoothedBallisticProjectile;
-import com.atsuishio.superbwarfare.client.ClientProjectileTerrainImpacts;
 import com.atsuishio.superbwarfare.network.ClientPacketPayload;
 import com.atsuishio.superbwarfare.tools.MinecraftUtil;
 import java.util.function.Supplier;
@@ -27,7 +29,6 @@ import kotlinx.serialization.internal.PluginExceptionsKt;
 import kotlinx.serialization.internal.PluginGeneratedSerialDescriptor;
 import kotlinx.serialization.internal.SerializationConstructorMarker;
 import kotlinx.serialization.internal.GeneratedSerializer.DefaultImpls;
-import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.phys.Vec3;
 import net.minecraftforge.network.NetworkEvent.Context;
@@ -116,42 +117,8 @@ public final class ClientMotionSyncMessage extends ClientPacketPayload {
    @Override
    public void handler(@NotNull Supplier<Context> $this$handler) {
       Intrinsics.checkNotNullParameter($this$handler, "this");
-      ClientLevel var10000 = MinecraftUtil.getClientLevel();
-      if (var10000 != null) {
-         Entity var10 = var10000.getEntity(this.id);
-         if (var10 != null) {
-            Entity entity = var10;
-            if (ClientProjectileTerrainImpacts.ended(entity)) {
-               return;
-            }
-
-            if (this.positioned && entity instanceof SmoothedBallisticProjectile && ((SmoothedBallisticProjectile)entity).smoothsBallisticFlight()) {
-               double var3 = this.px;
-               if (!Double.isInfinite(var3) && !Double.isNaN(var3)) {
-                  var3 = this.py;
-                  if (!Double.isInfinite(var3) && !Double.isNaN(var3)) {
-                     var3 = this.pz;
-                     if (!Double.isInfinite(var3) && !Double.isNaN(var3)) {
-                        float var7 = this.x;
-                        if (!Float.isInfinite(var7) && !Float.isNaN(var7)) {
-                           float var8 = this.y;
-                           if (!Float.isInfinite(var8) && !Float.isNaN(var8)) {
-                              float var9 = this.z;
-                              if (!Float.isInfinite(var9) && !Float.isNaN(var9)) {
-                                 ((SmoothedBallisticProjectile)entity)
-                                    .acceptBallisticState(this.tick, new Vec3(this.px, this.py, this.pz), new Vec3(this.x, this.y, this.z));
-                                 return;
-                              }
-                           }
-                        }
-                     }
-                  }
-               }
-            }
-
-            entity.lerpMotion(this.x, this.y, this.z);
-            return;
-         }
+      if (FMLEnvironment.dist == Dist.CLIENT) {
+         ReceiveMessageClientBridge.handleClientMotionSync(this);
       }
    }
 

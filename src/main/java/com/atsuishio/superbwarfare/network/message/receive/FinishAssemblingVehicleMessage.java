@@ -1,6 +1,8 @@
 package com.atsuishio.superbwarfare.network.message.receive;
 
-import com.atsuishio.superbwarfare.client.screens.VehicleAssemblingScreen;
+import com.atsuishio.superbwarfare.client.network.ReceiveMessageClientBridge;
+import net.minecraftforge.api.distmarker.Dist;
+import net.minecraftforge.fml.loading.FMLEnvironment;
 import com.atsuishio.superbwarfare.network.ClientPacketPayload;
 import com.atsuishio.superbwarfare.tools.MinecraftUtil;
 import java.util.function.Supplier;
@@ -23,8 +25,6 @@ import kotlinx.serialization.internal.PluginExceptionsKt;
 import kotlinx.serialization.internal.PluginGeneratedSerialDescriptor;
 import kotlinx.serialization.internal.SerializationConstructorMarker;
 import kotlinx.serialization.internal.GeneratedSerializer.DefaultImpls;
-import net.minecraft.client.gui.screens.Screen;
-import net.minecraft.client.player.LocalPlayer;
 import net.minecraftforge.network.NetworkEvent.Context;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
@@ -46,15 +46,8 @@ public final class FinishAssemblingVehicleMessage extends ClientPacketPayload {
    @Override
    public void handler(@NotNull Supplier<Context> $this$handler) {
       Intrinsics.checkNotNullParameter($this$handler, "this");
-      LocalPlayer var10000 = MinecraftUtil.getLocalPlayer();
-      if (var10000 != null) {
-         LocalPlayer player = var10000;
-         if (player.containerMenu.containerId == this.containerId) {
-            Screen screen = MinecraftUtil.getMc().screen;
-            if (screen instanceof VehicleAssemblingScreen) {
-               ((VehicleAssemblingScreen)screen).finishAssembling();
-            }
-         }
+      if (FMLEnvironment.dist == Dist.CLIENT) {
+         ReceiveMessageClientBridge.handleFinishAssemblingVehicle(this);
       }
    }
 

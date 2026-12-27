@@ -1,7 +1,9 @@
 package com.atsuishio.superbwarfare.network.message.receive;
 
+import com.atsuishio.superbwarfare.client.network.ReceiveMessageClientBridge;
+import net.minecraftforge.api.distmarker.Dist;
+import net.minecraftforge.fml.loading.FMLEnvironment;
 import com.atsuishio.superbwarfare.api.projectile.MunitionFlightPlayback;
-import com.atsuishio.superbwarfare.client.MunitionFlightClient;
 import com.atsuishio.superbwarfare.entity.projectile.FastThrowableProjectile;
 import com.atsuishio.superbwarfare.network.ClientPacketPayload;
 import com.atsuishio.superbwarfare.tools.MinecraftUtil;
@@ -27,7 +29,6 @@ import kotlinx.serialization.internal.PluginExceptionsKt;
 import kotlinx.serialization.internal.PluginGeneratedSerialDescriptor;
 import kotlinx.serialization.internal.SerializationConstructorMarker;
 import kotlinx.serialization.internal.GeneratedSerializer.DefaultImpls;
-import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.phys.Vec3;
 import net.minecraftforge.network.NetworkEvent.Context;
@@ -105,18 +106,8 @@ public final class MunitionFlightMessage extends ClientPacketPayload {
    @Override
    public void handler(@NotNull Supplier<Context> $this$handler) {
       Intrinsics.checkNotNullParameter($this$handler, "this");
-      ClientLevel var10000 = MinecraftUtil.getClientLevel();
-      Entity var3 = var10000 != null ? var10000.getEntity(this.id) : null;
-      FastThrowableProjectile var4 = var3 instanceof FastThrowableProjectile ? (FastThrowableProjectile)var3 : null;
-      if ((var3 instanceof FastThrowableProjectile ? (FastThrowableProjectile)var3 : null) != null) {
-         FastThrowableProjectile entity = var4;
-         if (!entity.isRemoved() && entity.interpolatesFlight()) {
-            MunitionFlightClient.INSTANCE
-               .accept(
-                  entity,
-                  new MunitionFlightPlayback.Sample(this.stamp, new Vec3(this.x, this.y, this.z), new Vec3(this.vx, this.vy, this.vz), this.yRot, this.xRot)
-               );
-         }
+      if (FMLEnvironment.dist == Dist.CLIENT) {
+         ReceiveMessageClientBridge.handleMunitionFlight(this);
       }
    }
 

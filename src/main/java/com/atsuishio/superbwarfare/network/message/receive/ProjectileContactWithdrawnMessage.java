@@ -1,7 +1,9 @@
 package com.atsuishio.superbwarfare.network.message.receive;
 
+import com.atsuishio.superbwarfare.client.network.ReceiveMessageClientBridge;
+import net.minecraftforge.api.distmarker.Dist;
+import net.minecraftforge.fml.loading.FMLEnvironment;
 import com.atsuishio.superbwarfare.api.projectile.SmoothedBallisticProjectile;
-import com.atsuishio.superbwarfare.client.ClientProjectileTerrainImpacts;
 import com.atsuishio.superbwarfare.network.ClientPacketPayload;
 import com.atsuishio.superbwarfare.tools.MinecraftUtil;
 import java.util.function.Supplier;
@@ -24,7 +26,6 @@ import kotlinx.serialization.internal.PluginExceptionsKt;
 import kotlinx.serialization.internal.PluginGeneratedSerialDescriptor;
 import kotlinx.serialization.internal.SerializationConstructorMarker;
 import kotlinx.serialization.internal.GeneratedSerializer.DefaultImpls;
-import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.world.entity.Entity;
 import net.minecraftforge.network.NetworkEvent.Context;
 import org.jetbrains.annotations.NotNull;
@@ -53,43 +54,8 @@ public final class ProjectileContactWithdrawnMessage extends ClientPacketPayload
    @Override
    public void handler(@NotNull Supplier<Context> $this$handler) {
       Intrinsics.checkNotNullParameter($this$handler, "this");
-      int entity = this.step;
-      if (1 <= entity ? entity >= 40001 : true) {
-         int $i$a$_check_ProjectileContactWithdrawnMessage$handler$1 = 0;
-         String var10 = "Invalid withdrawn contact step " + this.step + " for entity " + this.id;
-         throw new IllegalStateException(var10.toString());
-      } else {
-         ClientLevel var10000 = MinecraftUtil.getClientLevel();
-         Entity entityx = var10000 != null ? var10000.getEntity(this.id) : null;
-         if (entityx == null || !ClientProjectileTerrainImpacts.ended(entityx)) {
-            if (entityx instanceof SmoothedBallisticProjectile && ((SmoothedBallisticProjectile)entityx).smoothsBallisticFlight()) {
-               ((SmoothedBallisticProjectile)entityx).withdrawPredictedContact(this.step);
-            } else {
-               UnmatchedImpactPoints var11 = null;
-               int var10001;
-               String var10002;
-               label33: {
-                  var11 = UnmatchedImpactPoints.INSTANCE;
-                  var10001 = this.id;
-                  if (entityx != null) {
-                     int var7 = this.id;
-                     UnmatchedImpactPoints var6 = UnmatchedImpactPoints.INSTANCE;
-                     int $i$a$_let_ProjectileContactWithdrawnMessage$handler$2 = 0;
-                     String var8 = entityx.getType() + " (not a client-flown ballistic round)";
-                     var11 = var6;
-                     var10001 = var7;
-                     var10002 = var8;
-                     if (var8 != null) {
-                        break label33;
-                     }
-                  }
-
-                  var10002 = "no such entity";
-               }
-
-               var11.report(var10001, var10002);
-            }
-         }
+      if (FMLEnvironment.dist == Dist.CLIENT) {
+         ReceiveMessageClientBridge.handleProjectileContactWithdrawn(this);
       }
    }
 

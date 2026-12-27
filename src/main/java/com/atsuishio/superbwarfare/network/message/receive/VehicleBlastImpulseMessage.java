@@ -1,5 +1,8 @@
 package com.atsuishio.superbwarfare.network.message.receive;
 
+import com.atsuishio.superbwarfare.client.network.ReceiveMessageClientBridge;
+import net.minecraftforge.api.distmarker.Dist;
+import net.minecraftforge.fml.loading.FMLEnvironment;
 import com.atsuishio.superbwarfare.entity.vehicle.base.VehicleEntity;
 import com.atsuishio.superbwarfare.network.ClientPacketPayload;
 import com.atsuishio.superbwarfare.tools.MinecraftUtil;
@@ -27,7 +30,6 @@ import kotlinx.serialization.internal.PluginExceptionsKt;
 import kotlinx.serialization.internal.PluginGeneratedSerialDescriptor;
 import kotlinx.serialization.internal.SerializationConstructorMarker;
 import kotlinx.serialization.internal.GeneratedSerializer.DefaultImpls;
-import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.world.entity.Entity;
 import net.minecraftforge.network.NetworkEvent.Context;
 import org.jetbrains.annotations.NotNull;
@@ -86,16 +88,8 @@ public final class VehicleBlastImpulseMessage extends ClientPacketPayload {
    @Override
    public void handler(@NotNull Supplier<Context> $this$handler) {
       Intrinsics.checkNotNullParameter($this$handler, "this");
-      if (this.valid()) {
-         ClientLevel var10000 = MinecraftUtil.getClientLevel();
-         Entity var3 = var10000 != null ? var10000.getEntity(this.entityId) : null;
-         VehicleEntity var4 = var3 instanceof VehicleEntity ? (VehicleEntity)var3 : null;
-         if ((var3 instanceof VehicleEntity ? (VehicleEntity)var3 : null) != null) {
-            VehicleEntity vehicle = var4;
-            if (vehicle.isControlledByLocalInstance()) {
-               vehicle.receiveBlastImpulse(this.vx, this.vy, this.vz, this.yawSpin, this.pitchSpin, this.rollSpin);
-            }
-         }
+      if (FMLEnvironment.dist == Dist.CLIENT) {
+         ReceiveMessageClientBridge.handleVehicleBlastImpulse(this);
       }
    }
 

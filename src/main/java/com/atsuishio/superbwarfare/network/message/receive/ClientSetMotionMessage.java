@@ -1,5 +1,8 @@
 package com.atsuishio.superbwarfare.network.message.receive;
 
+import com.atsuishio.superbwarfare.client.network.ReceiveMessageClientBridge;
+import net.minecraftforge.api.distmarker.Dist;
+import net.minecraftforge.fml.loading.FMLEnvironment;
 import com.atsuishio.superbwarfare.network.ClientPacketPayload;
 import com.atsuishio.superbwarfare.serialization.kserializer.Vector3fSerializer;
 import com.atsuishio.superbwarfare.tools.MinecraftUtil;
@@ -25,7 +28,6 @@ import kotlinx.serialization.internal.PluginExceptionsKt;
 import kotlinx.serialization.internal.PluginGeneratedSerialDescriptor;
 import kotlinx.serialization.internal.SerializationConstructorMarker;
 import kotlinx.serialization.internal.GeneratedSerializer.DefaultImpls;
-import net.minecraft.client.player.LocalPlayer;
 import net.minecraftforge.network.NetworkEvent.Context;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
@@ -61,11 +63,8 @@ public final class ClientSetMotionMessage extends ClientPacketPayload {
    @Override
    public void handler(@NotNull Supplier<Context> $this$handler) {
       Intrinsics.checkNotNullParameter($this$handler, "this");
-      LocalPlayer var10000 = MinecraftUtil.getLocalPlayer();
-      if (var10000 != null) {
-         LocalPlayer player = var10000;
-         player.setPos(VectorToolKt.toVec3(this.position));
-         player.setDeltaMovement(VectorToolKt.toVec3(this.motion));
+      if (FMLEnvironment.dist == Dist.CLIENT) {
+         ReceiveMessageClientBridge.handleClientSetMotion(this);
       }
    }
 

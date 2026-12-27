@@ -1,4 +1,4 @@
-# SteelPact SuperbWarfare (`v0.3.18-beta-stable`)
+# SteelPact SuperbWarfare (`v0.3.19-beta-stable`)
 
 [Português (BR)](./README.md) | **[English](./README-en.md)**
 

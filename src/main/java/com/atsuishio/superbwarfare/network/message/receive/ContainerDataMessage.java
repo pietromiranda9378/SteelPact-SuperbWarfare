@@ -1,5 +1,8 @@
 package com.atsuishio.superbwarfare.network.message.receive;
 
+import com.atsuishio.superbwarfare.client.network.ReceiveMessageClientBridge;
+import net.minecraftforge.api.distmarker.Dist;
+import net.minecraftforge.fml.loading.FMLEnvironment;
 import com.atsuishio.superbwarfare.inventory.menu.EnergyMenu;
 import com.atsuishio.superbwarfare.network.ClientPacketPayload;
 import com.atsuishio.superbwarfare.tools.MinecraftUtil;
@@ -28,7 +31,6 @@ import kotlinx.serialization.internal.PluginExceptionsKt;
 import kotlinx.serialization.internal.PluginGeneratedSerialDescriptor;
 import kotlinx.serialization.internal.SerializationConstructorMarker;
 import kotlinx.serialization.internal.GeneratedSerializer.DefaultImpls;
-import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraftforge.network.NetworkEvent.Context;
 import org.jetbrains.annotations.NotNull;
@@ -64,21 +66,8 @@ public final class ContainerDataMessage extends ClientPacketPayload {
    @Override
    public void handler(@NotNull Supplier<Context> $this$handler) {
       Intrinsics.checkNotNullParameter($this$handler, "this");
-      LocalPlayer var10000 = MinecraftUtil.getLocalPlayer();
-      if (var10000 != null) {
-         LocalPlayer localPlayer = var10000;
-         if (localPlayer.containerMenu.containerId == this.containerId) {
-            Iterable $this$forEach$iv = this.data;
-            int $i$f$forEach = 0;
-
-            for (Object element$iv : $this$forEach$iv) {
-               ContainerDataMessage.Pair p = (ContainerDataMessage.Pair)element$iv;
-               int $i$a$_forEach_ContainerDataMessage$handler$1 = 0;
-               AbstractContainerMenu var9 = localPlayer.containerMenu;
-               Intrinsics.checkNotNull(localPlayer.containerMenu, "null cannot be cast to non-null type com.atsuishio.superbwarfare.inventory.menu.EnergyMenu");
-               ((EnergyMenu)var9).setData(p.getId(), p.getData());
-            }
-         }
+      if (FMLEnvironment.dist == Dist.CLIENT) {
+         ReceiveMessageClientBridge.handleContainerData(this);
       }
    }
 

@@ -1,5 +1,8 @@
 package com.atsuishio.superbwarfare.network.message.receive;
 
+import com.atsuishio.superbwarfare.client.network.ReceiveMessageClientBridge;
+import net.minecraftforge.api.distmarker.Dist;
+import net.minecraftforge.fml.loading.FMLEnvironment;
 import com.atsuishio.superbwarfare.capability.ModCapabilities;
 import com.atsuishio.superbwarfare.capability.player.PlayerVariable;
 import com.atsuishio.superbwarfare.data.gun.Ammo;
@@ -35,7 +38,6 @@ import kotlinx.serialization.internal.PluginExceptionsKt;
 import kotlinx.serialization.internal.PluginGeneratedSerialDescriptor;
 import kotlinx.serialization.internal.SerializationConstructorMarker;
 import kotlinx.serialization.internal.GeneratedSerializer.DefaultImpls;
-import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.world.entity.Entity;
 import net.minecraftforge.network.NetworkEvent.Context;
 import org.jetbrains.annotations.NotNull;
@@ -71,29 +73,8 @@ public final class PlayerVariablesSyncMessage extends ClientPacketPayload {
    @Override
    public void handler(@NotNull Supplier<Context> $this$handler) {
       Intrinsics.checkNotNullParameter($this$handler, "this");
-      ClientLevel var10000 = MinecraftUtil.getClientLevel();
-      if (var10000 != null) {
-         Entity var11 = var10000.getEntity(this.target);
-         if (var11 != null) {
-            Entity entity = var11;
-            PlayerVariable variables = (PlayerVariable)entity.getCapability(ModCapabilities.PLAYER_VARIABLE, null).orElse(new PlayerVariable());
-
-            for (Entry entry : (java.util.Set<Entry>)(java.util.Set)this.data.entrySet()) {
-               byte type = ((Number)entry.getKey()).byteValue();
-               if (type == -1) {
-                  variables.setActiveThermalImaging(((Number)entry.getValue()).intValue() == 1);
-               } else {
-                  Collection $this$toTypedArray$iv = (Collection)PlayerVariablesSyncMessage.EntriesMappings.entries$0;
-                  int $i$f$toTypedArray = 0;
-                  Ammo[] types = ((java.util.Collection<Ammo>)$this$toTypedArray$iv).toArray(new Ammo[0]);
-                  if (type < types.length) {
-                     types[type].set(variables, ((Number)entry.getValue()).intValue());
-                  }
-               }
-            }
-
-            return;
-         }
+      if (FMLEnvironment.dist == Dist.CLIENT) {
+         ReceiveMessageClientBridge.handlePlayerVariablesSync(this);
       }
    }
 

@@ -1,9 +1,9 @@
 package com.atsuishio.superbwarfare.network.message.receive;
 
+import com.atsuishio.superbwarfare.client.network.ReceiveMessageClientBridge;
+import net.minecraftforge.api.distmarker.Dist;
+import net.minecraftforge.fml.loading.FMLEnvironment;
 import com.atsuishio.superbwarfare.api.projectile.SmoothedBallisticProjectile;
-import com.atsuishio.superbwarfare.client.ClientProjectileTerrainImpacts;
-import com.atsuishio.superbwarfare.client.ContactEaseClient;
-import com.atsuishio.superbwarfare.client.FarProjectilePlayback;
 import com.atsuishio.superbwarfare.network.ClientPacketPayload;
 import com.atsuishio.superbwarfare.tools.MinecraftUtil;
 import java.util.function.Supplier;
@@ -28,7 +28,6 @@ import kotlinx.serialization.internal.PluginExceptionsKt;
 import kotlinx.serialization.internal.PluginGeneratedSerialDescriptor;
 import kotlinx.serialization.internal.SerializationConstructorMarker;
 import kotlinx.serialization.internal.GeneratedSerializer.DefaultImpls;
-import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.Vec3;
@@ -101,47 +100,8 @@ public final class ProjectileImpactPointMessage extends ClientPacketPayload {
    @Override
    public void handler(@NotNull Supplier<Context> $this$handler) {
       Intrinsics.checkNotNullParameter($this$handler, "this");
-      if (!this.valid()) {
-         int $i$a$_check_ProjectileImpactPointMessage$handler$1 = 0;
-         String var8 = "Invalid projectile impact point for entity " + this.id + ": (" + this.x + ", " + this.y + ", " + this.z + ") step " + this.step;
-         throw new IllegalStateException(var8.toString());
-      } else {
-         ClientLevel var10000 = MinecraftUtil.getClientLevel();
-         Entity entity = var10000 != null ? var10000.getEntity(this.id) : null;
-         if (entity == null || !ClientProjectileTerrainImpacts.ended(entity)) {
-            if (entity instanceof SmoothedBallisticProjectile && ((SmoothedBallisticProjectile)entity).smoothsBallisticFlight()) {
-               var10000 = MinecraftUtil.getClientLevel();
-               Intrinsics.checkNotNull(var10000);
-               ClientLevel level = var10000;
-               if (this.finalFlag) {
-                  ContactEaseClient.exactPointArrived((Level)level, entity, (SmoothedBallisticProjectile)entity);
-                  FarProjectilePlayback.INSTANCE.finalImpactArrived(entity);
-                  ((SmoothedBallisticProjectile)entity).acceptImpactPoint(new Vec3(this.x, this.y, this.z), this.step);
-                  ClientProjectileTerrainImpacts.INSTANCE.confirmedNative$superbwarfare(level, entity, this.step);
-               } else {
-                  ContactEaseClient.predictionArrived((Level)level, entity, (SmoothedBallisticProjectile)entity, this.step, new Vec3(this.x, this.y, this.z));
-                  ((SmoothedBallisticProjectile)entity).acceptPredictedContact(this.step, new Vec3(this.x, this.y, this.z));
-               }
-            } else {
-               ProjectileImpactPointMessage var9 = null;
-               String var10001;
-               label31: {
-                  var9 = this;
-                  if (entity != null) {
-                     int $i$a$_let_ProjectileImpactPointMessage$handler$2 = 0;
-                     var10001 = entity.getType() + " (not a client-flown ballistic round)";
-                     var9 = this;
-                     if (var10001 != null) {
-                        break label31;
-                     }
-                  }
-
-                  var10001 = "no such entity";
-               }
-
-               var9.unmatched(var10001);
-            }
-         }
+      if (FMLEnvironment.dist == Dist.CLIENT) {
+         ReceiveMessageClientBridge.handleProjectileImpactPoint(this);
       }
    }
 

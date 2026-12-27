@@ -1,12 +1,11 @@
 package com.atsuishio.superbwarfare.network.message.receive;
 
-import com.atsuishio.superbwarfare.Mod;
-import com.atsuishio.superbwarfare.client.sound.AttributedVehicleSound;
-import com.atsuishio.superbwarfare.event.ClientEventHandler;
+import com.atsuishio.superbwarfare.client.network.ReceiveMessageClientBridge;
 import com.atsuishio.superbwarfare.network.ClientPacketPayload;
 import com.atsuishio.superbwarfare.serialization.kserializer.ResourceLocationSerializer;
 import com.atsuishio.superbwarfare.serialization.kserializer.UUIDSerializer;
-import com.atsuishio.superbwarfare.tools.MinecraftUtil;
+import net.minecraftforge.api.distmarker.Dist;
+import net.minecraftforge.fml.loading.FMLEnvironment;
 import java.util.UUID;
 import java.util.function.Supplier;
 import kotlin.Deprecated;
@@ -33,18 +32,7 @@ import kotlinx.serialization.internal.PluginGeneratedSerialDescriptor;
 import kotlinx.serialization.internal.SerializationConstructorMarker;
 import kotlinx.serialization.internal.StringSerializer;
 import kotlinx.serialization.internal.GeneratedSerializer.DefaultImpls;
-import net.minecraft.client.CameraType;
-import net.minecraft.client.Minecraft;
-import net.minecraft.client.player.LocalPlayer;
-import net.minecraft.client.resources.sounds.SoundInstance;
-import net.minecraft.client.resources.sounds.SoundInstance.Attenuation;
-import net.minecraft.client.sounds.SoundManager;
 import net.minecraft.resources.ResourceLocation;
-import net.minecraft.sounds.SoundEvent;
-import net.minecraft.sounds.SoundSource;
-import net.minecraft.util.RandomSource;
-import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.phys.Vec3;
 import net.minecraftforge.network.NetworkEvent.Context;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
@@ -162,102 +150,8 @@ public final class SoundClientMessage extends ClientPacketPayload {
    @Override
    public void handler(@NotNull Supplier<Context> $this$handler) {
       Intrinsics.checkNotNullParameter($this$handler, "this");
-      LocalPlayer var10000 = MinecraftUtil.getLocalPlayer();
-      if (var10000 != null) {
-         LocalPlayer player = var10000;
-         if ((this.sourceWeapon == null || this.sourceWeapon.length() <= 128) && (this.channel == null || this.channel.length() <= 96)) {
-            if (!Intrinsics.areEqual(player.getUUID(), this.sender)
-               || MinecraftUtil.getOptions().getCameraType() != CameraType.FIRST_PERSON && !ClientEventHandler.zoomVehicle) {
-               SoundEvent sound = SoundEvent.createVariableRangeEvent(this.location);
-               double distance = player.position().distanceTo(new Vec3(this.x, this.y, this.z));
-               int delay$iv = (int)(distance / 17);
-               int $i$f$queueClientWorkIfDelayed = 0;
-               if (delay$iv > 0) {
-                  final LocalPlayer _player = player;
-                  final SoundEvent _sound = sound;
-                  Mod.Companion.queueClientWork(delay$iv, () -> {
-                     if (Minecraft.getInstance().level == _player.level()) {
-                        if (this.getSourceEntity() == null) {
-                           _player.level()
-                              .playSound((Player)_player, this.getX(), this.getY(), this.getZ(), _sound, SoundSource.BLOCKS, this.getRadius(), this.getPitch());
-                        } else {
-                           SoundManager var21 = Minecraft.getInstance().getSoundManager();
-                           ResourceLocation var9 = _sound.getLocation();
-                           SoundSource var10 = SoundSource.BLOCKS;
-                           float var11 = this.getRadius();
-                           float var12 = this.getPitch();
-                           RandomSource var13 = RandomSource.create();
-                           Attenuation var14 = Attenuation.LINEAR;
-                           double var15 = this.getX();
-                           double var17 = this.getY();
-                           double var19 = this.getZ();
-                           var21.play((SoundInstance)(new AttributedSimpleSound(var9, var10, var11, var12, var13, false, 0, var14, var15, var17, var19) {
-                              @Override
-                              public UUID eliteSourceEntity() {
-                                 return SoundClientMessage.this.getSourceEntity();
-                              }
-
-                              @Override
-                              public String eliteWeapon() {
-                                 return SoundClientMessage.this.getSourceWeapon();
-                              }
-
-                              @Override
-                              public String eliteChannel() {
-                                 String var10000x = SoundClientMessage.this.getChannel();
-                                 if (var10000x == null) {
-                                    var10000x = "vehicle_sound";
-                                 }
-
-                                 return var10000x;
-                              }
-                           }));
-                        }
-                     }
-                  });
-               } else {
-                  int $i$a$_queueClientWorkIfDelayed_SoundClientMessage$handler$1 = 0;
-                  if (Minecraft.getInstance().level == player.level()) {
-                     if (this.getSourceEntity() == null) {
-                        player.level()
-                           .playSound((Player)player, this.getX(), this.getY(), this.getZ(), sound, SoundSource.BLOCKS, this.getRadius(), this.getPitch());
-                     } else {
-                        SoundManager var21 = Minecraft.getInstance().getSoundManager();
-                        ResourceLocation var9 = sound.getLocation();
-                        SoundSource var10 = SoundSource.BLOCKS;
-                        float var11 = this.getRadius();
-                        float var12 = this.getPitch();
-                        RandomSource var13 = RandomSource.create();
-                        Attenuation var14 = Attenuation.LINEAR;
-                        double var15 = this.getX();
-                        double var17 = this.getY();
-                        double var19 = this.getZ();
-                        var21.play((SoundInstance)(new AttributedSimpleSound(var9, var10, var11, var12, var13, false, 0, var14, var15, var17, var19) {
-                           @Override
-                           public UUID eliteSourceEntity() {
-                              return SoundClientMessage.this.getSourceEntity();
-                           }
-
-                           @Override
-                           public String eliteWeapon() {
-                              return SoundClientMessage.this.getSourceWeapon();
-                           }
-
-                           @Override
-                           public String eliteChannel() {
-                              String var10000x = SoundClientMessage.this.getChannel();
-                              if (var10000x == null) {
-                                 var10000x = "vehicle_sound";
-                              }
-
-                              return var10000x;
-                           }
-                        }));
-                     }
-                  }
-               }
-            }
-         }
+      if (FMLEnvironment.dist == Dist.CLIENT) {
+         ReceiveMessageClientBridge.handleSoundClient(this);
       }
    }
 
@@ -692,12 +586,6 @@ public final class SoundClientMessage extends ClientPacketPayload {
       // $VF: synthetic method
       public Companion(DefaultConstructorMarker $constructor_marker) {
          this();
-      }
-   }
-
-   private static abstract class AttributedSimpleSound extends net.minecraft.client.resources.sounds.SimpleSoundInstance implements AttributedVehicleSound {
-      AttributedSimpleSound(ResourceLocation loc, SoundSource src, float vol, float pitch, RandomSource rng, boolean loop, int delay, Attenuation att, double x, double y, double z) {
-         super(loc, src, vol, pitch, rng, loop, delay, att, x, y, z, false);
       }
    }
 }

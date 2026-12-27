@@ -1,5 +1,8 @@
 package com.atsuishio.superbwarfare.network.message.receive;
 
+import com.atsuishio.superbwarfare.client.network.ReceiveMessageClientBridge;
+import net.minecraftforge.api.distmarker.Dist;
+import net.minecraftforge.fml.loading.FMLEnvironment;
 import com.atsuishio.superbwarfare.Mod;
 import com.atsuishio.superbwarfare.api.vehicle.presentation.VehicleScreenEffects;
 import com.atsuishio.superbwarfare.config.client.DisplayConfig;
@@ -30,7 +33,6 @@ import kotlinx.serialization.internal.PluginExceptionsKt;
 import kotlinx.serialization.internal.PluginGeneratedSerialDescriptor;
 import kotlinx.serialization.internal.SerializationConstructorMarker;
 import kotlinx.serialization.internal.GeneratedSerializer.DefaultImpls;
-import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.player.Player;
@@ -120,65 +122,8 @@ public final class ShakeClientMessage extends ClientPacketPayload {
    @Override
    public void handler(@NotNull Supplier<Context> $this$handler) {
       Intrinsics.checkNotNullParameter($this$handler, "this");
-      LocalPlayer player = MinecraftUtil.getLocalPlayer();
-      if (!MinecraftUtil.isNullOrSpector((Player)player)) {
-         if (!(this.getShakeStrength() <= 0.0F)) {
-            double distance = player.position().distanceTo(new Vec3(this.x, this.y, this.z));
-            int delay$iv = (int)(distance / 17);
-            int $i$f$queueClientWorkIfDelayed = 0;
-            if (delay$iv > 0) {
-               Mod.Companion.queueClientWork(delay$iv, () -> {
-                  if (EliteDiagnostics.isClientEnabled()) {
-                     long var10000 = player.level().getGameTime();
-                     Object[] var2 = new Object[]{
-                        "time", this.getTime(),
-                        "radius", this.getRadius(),
-                        "amplitude", this.getAmplitude(),
-                        "scale", this.getShakeStrength(),
-                        "x", this.x, "y", this.y, "z", this.z
-                     };
-                     EliteDiagnostics.recordClient(var10000, "fx.screen", "shake", var2);
-                  }
-                  ClientEventHandler.shakeTime = this.getTime();
-                  ClientEventHandler.shakeRadius = this.getRadius();
-                  ClientEventHandler.shakeAmplitude = this.getAmplitude() * (float)(Math.PI / 180.0) * this.getShakeStrength();
-                  ClientEventHandler.shakePos[0] = this.x;
-                  ClientEventHandler.shakePos[1] = this.y;
-                  ClientEventHandler.shakePos[2] = this.z;
-                  ClientEventHandler.shakeType = 2 * (Math.random() - 0.5);
-               });
-            } else {
-               int $i$a$_queueClientWorkIfDelayed_ShakeClientMessage$handler$1 = 0;
-               if (EliteDiagnostics.isClientEnabled()) {
-                  long var10000 = player.level().getGameTime();
-                  Object[] var8 = new Object[]{
-                     "time",
-                     this.getTime(),
-                     "radius",
-                     this.getRadius(),
-                     "amplitude",
-                     this.getAmplitude(),
-                     "scale",
-                     access$getShakeStrength(this),
-                     "x",
-                     this.getX(),
-                     "y",
-                     this.getY(),
-                     "z",
-                     this.getZ()
-                  };
-                  EliteDiagnostics.recordClient(var10000, "fx.screen", "shake", var8);
-               }
-
-               ClientEventHandler.shakeTime = this.getTime();
-               ClientEventHandler.shakeRadius = this.getRadius();
-               ClientEventHandler.shakeAmplitude = this.getAmplitude() * (float) (Math.PI / 180.0) * access$getShakeStrength(this);
-               ClientEventHandler.shakePos[0] = this.getX();
-               ClientEventHandler.shakePos[1] = this.getY();
-               ClientEventHandler.shakePos[2] = this.getZ();
-               ClientEventHandler.shakeType = 2 * (Math.random() - 0.5);
-            }
-         }
+      if (FMLEnvironment.dist == Dist.CLIENT) {
+         ReceiveMessageClientBridge.handleShakeClient(this);
       }
    }
 

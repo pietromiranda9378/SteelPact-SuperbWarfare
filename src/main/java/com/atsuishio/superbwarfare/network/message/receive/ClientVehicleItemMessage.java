@@ -1,5 +1,8 @@
 package com.atsuishio.superbwarfare.network.message.receive;
 
+import com.atsuishio.superbwarfare.client.network.ReceiveMessageClientBridge;
+import net.minecraftforge.api.distmarker.Dist;
+import net.minecraftforge.fml.loading.FMLEnvironment;
 import com.atsuishio.superbwarfare.entity.vehicle.base.VehicleEntity;
 import com.atsuishio.superbwarfare.network.ClientPacketPayload;
 import com.atsuishio.superbwarfare.serialization.kserializer.TagSerializer;
@@ -26,7 +29,6 @@ import kotlinx.serialization.internal.PluginExceptionsKt;
 import kotlinx.serialization.internal.PluginGeneratedSerialDescriptor;
 import kotlinx.serialization.internal.SerializationConstructorMarker;
 import kotlinx.serialization.internal.GeneratedSerializer.DefaultImpls;
-import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.Tag;
 import net.minecraft.world.entity.Entity;
@@ -61,17 +63,8 @@ public final class ClientVehicleItemMessage extends ClientPacketPayload {
    @Override
    public void handler(@NotNull Supplier<Context> $this$handler) {
       Intrinsics.checkNotNullParameter($this$handler, "this");
-      ClientLevel var10000 = MinecraftUtil.getClientLevel();
-      Entity var4 = var10000 != null ? var10000.getEntity(this.id) : null;
-      VehicleEntity var6 = var4 instanceof VehicleEntity ? (VehicleEntity)var4 : null;
-      if ((var4 instanceof VehicleEntity ? (VehicleEntity)var4 : null) != null) {
-         VehicleEntity entity = var6;
-         Tag var5 = this.tag;
-         CompoundTag var7 = var5 instanceof CompoundTag ? (CompoundTag)var5 : null;
-         if ((var5 instanceof CompoundTag ? (CompoundTag)var5 : null) != null) {
-            CompoundTag tag = var7;
-            entity.getInventory().deserializeNBT(tag);
-         }
+      if (FMLEnvironment.dist == Dist.CLIENT) {
+         ReceiveMessageClientBridge.handleClientVehicleItem(this);
       }
    }
 

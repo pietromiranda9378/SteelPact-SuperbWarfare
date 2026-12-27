@@ -1,5 +1,8 @@
 package com.atsuishio.superbwarfare.network.message.receive;
 
+import com.atsuishio.superbwarfare.client.network.ReceiveMessageClientBridge;
+import net.minecraftforge.api.distmarker.Dist;
+import net.minecraftforge.fml.loading.FMLEnvironment;
 import com.atsuishio.superbwarfare.config.client.KillMessageConfig;
 import com.atsuishio.superbwarfare.event.KillMessageHandler;
 import com.atsuishio.superbwarfare.network.ClientPacketPayload;
@@ -29,7 +32,6 @@ import kotlinx.serialization.internal.PluginExceptionsKt;
 import kotlinx.serialization.internal.PluginGeneratedSerialDescriptor;
 import kotlinx.serialization.internal.SerializationConstructorMarker;
 import kotlinx.serialization.internal.GeneratedSerializer.DefaultImpls;
-import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.damagesource.DamageType;
 import net.minecraft.world.entity.Entity;
@@ -85,33 +87,8 @@ public final class LivingGunKillMessage extends ClientPacketPayload {
    @Override
    public void handler(@NotNull Supplier<Context> $this$handler) {
       Intrinsics.checkNotNullParameter($this$handler, "this");
-      ClientLevel var10000 = MinecraftUtil.getClientLevel();
-      if (var10000 != null) {
-         ClientLevel level = var10000;
-         Entity target = level.getEntity(this.attackerId);
-         LivingEntity var10 = target instanceof LivingEntity ? (LivingEntity)target : null;
-         if ((target instanceof LivingEntity ? (LivingEntity)target : null) != null) {
-            LivingEntity entity = var10;
-            int $i$a$_takeIf_LivingGunKillMessage$handler$attacker$1 = 0;
-            LivingEntity var11 = entity instanceof Player || entity instanceof OwnableEntity && ((OwnableEntity)entity).getOwner() instanceof Player
-               ? entity
-               : null;
-            if (var11 != null) {
-               LivingEntity attacker = var11;
-               Entity var12 = level.getEntity(this.targetId);
-               if (var12 != null) {
-                  target = var12;
-                  if (KillMessageHandler.INSTANCE.getQUEUE().size() >= ((Number)KillMessageConfig.KILL_MESSAGE_COUNT.get()).intValue()) {
-                     KillMessageHandler.INSTANCE.getQUEUE().poll();
-                  }
-
-                  Queue var13 = KillMessageHandler.INSTANCE.getQUEUE();
-                  ItemStack var10005 = attacker.getMainHandItem();
-                  Intrinsics.checkNotNullExpressionValue(var10005, "getMainHandItem(...)");
-                  var13.offer(new LivingKillRecord(attacker, target, var10005, this.headshot, this.damageType));
-               }
-            }
-         }
+      if (FMLEnvironment.dist == Dist.CLIENT) {
+         ReceiveMessageClientBridge.handleLivingGunKill(this);
       }
    }
 
