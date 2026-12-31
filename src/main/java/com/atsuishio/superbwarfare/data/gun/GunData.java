@@ -111,6 +111,9 @@ public final class GunData implements DefaultDataSupplier<DefaultGunData> {
    @Nullable
    public transient String vehicleWeaponIdentity;
    @Nullable
+   public transient String lastResolvedBeltItemId;
+   public transient int lastResolvedBeltOffset;
+   @Nullable
    private GunData.VehiclePropertyKey vehiclePropertyKey;
    @JvmField
    @NotNull
@@ -499,7 +502,15 @@ public final class GunData implements DefaultDataSupplier<DefaultGunData> {
             return new ProjectileBeltResolution(ProjectileBeltResolutionStatus.INVALID, null, null, null, ProjectileBeltResolutionFailure.INVALID_PROFILE, 0);
          } else {
             int slot = this.projectileBeltSlot();
-            ProjectileBeltRound var34 = belt.roundAt(ProjectileBeltFeed.roundIndex(this.projectileBeltPhase.get(), slot));
+            MixedBeltAmmoPool.SkipResolution skipped = MixedBeltAmmoPool.resolveNextRoundWithSkip(this, this.projectileBeltPhase.get(), slot);
+            ProjectileBeltRound var34 = skipped != null ? skipped.round : belt.roundAt(ProjectileBeltFeed.roundIndex(this.projectileBeltPhase.get(), slot));
+            if (skipped != null) {
+               this.lastResolvedBeltItemId = skipped.itemId;
+               this.lastResolvedBeltOffset = skipped.effectiveOffset;
+            } else {
+               this.lastResolvedBeltItemId = null;
+               this.lastResolvedBeltOffset = 0;
+            }
             if (var34 == null) {
                return new ProjectileBeltResolution(ProjectileBeltResolutionStatus.INVALID, null, null, null, ProjectileBeltResolutionFailure.INVALID_PHASE, 0);
             } else {
@@ -610,7 +621,8 @@ public final class GunData implements DefaultDataSupplier<DefaultGunData> {
          return this.projectileBeltPhase.get();
       } else {
          ProjectileBeltProfile belt = var10000;
-         return ProjectileBeltFeed.phaseAfterShot(this.projectileBeltPhase.get(), firedSlot, this.projectileBeltBarrels(), belt.cycleLength());
+         int effectivePhase = this.projectileBeltPhase.get() + this.lastResolvedBeltOffset;
+         return ProjectileBeltFeed.phaseAfterShot(effectivePhase, firedSlot, this.projectileBeltBarrels(), belt.cycleLength());
       }
    }
 
@@ -632,6 +644,7 @@ public final class GunData implements DefaultDataSupplier<DefaultGunData> {
          } else {
             this.projectileBeltPhase.set(this.projectileBeltPhaseAfterShot(firedSlot));
          }
+         this.lastResolvedBeltOffset = 0;
       }
    }
 
@@ -987,6 +1000,9 @@ public final class GunData implements DefaultDataSupplier<DefaultGunData> {
 
    public final int countBackupAmmoWithoutCreative(@NotNull Entity entity) {
       Intrinsics.checkNotNullParameter(entity, "entity");
+      if (MixedBeltAmmoPool.isMixedBelt(this)) {
+         return MixedBeltAmmoPool.countBackupTotal(this, entity, null);
+      }
       return Math.toIntExact(
          Math.min(
             (long)this.countBackupAmmoItem(entity) * selectedAmmoConsumer$default(this, null, 1, null).getLoadAmount() + this.virtualAmmo.get(), 2147483647L
@@ -996,8 +1012,11 @@ public final class GunData implements DefaultDataSupplier<DefaultGunData> {
 
    public final int countBackupAmmo(@Nullable IItemHandler handler) {
       if (handler == null) {
-         return this.virtualAmmo.get();
+         return MixedBeltAmmoPool.isMixedBelt(this) ? MixedBeltAmmoPool.totalBuffer(this) : this.virtualAmmo.get();
       } else {
+         if (MixedBeltAmmoPool.isMixedBelt(this)) {
+            return MixedBeltAmmoPool.countBackupTotal(this, null, handler);
+         }
          return InventoryTool.hasCreativeAmmoBox(handler)
             ? Integer.MAX_VALUE
             : Math.toIntExact(
@@ -1115,6 +1134,12 @@ public final class GunData implements DefaultDataSupplier<DefaultGunData> {
    @JvmOverloads
    public final void reloadAmmo(@Nullable Entity entity, boolean extraOne) {
       if (!this.useBackpackAmmo()) {
+         if (MixedBeltAmmoPool.isMixedBelt(this) && MixedBeltAmmoPool.reloadMixedBelt(this, entity, extraOne)) {
+            if (this.get(GunProp.BOLT_ACTION_TIME).intValue() > 0 && this.ammo.get() == 0) {
+               this.bolt.needed.set(false);
+            }
+            return;
+         }
          int mag = this.get(GunProp.MAGAZINE).intValue();
          int ammo = this.ammo.get();
          int ammoNeeded = mag - ammo + (extraOne ? 1 : 0);
@@ -1189,6 +1214,9 @@ public final class GunData implements DefaultDataSupplier<DefaultGunData> {
 
    public final void withdrawAmmo(@NotNull IItemHandler handler) {
       Intrinsics.checkNotNullParameter(handler, "handler");
+      if (MixedBeltAmmoPool.withdrawMixedBelt(this, null, handler)) {
+         return;
+      }
       long maxRounds$iv = Long.MAX_VALUE;
       int $i$f$withdrawRepresentableAmmo = 0;
       AmmoConsumer consumer$iv = selectedAmmoConsumer$default(this, null, 1, null);
@@ -1207,6 +1235,12 @@ public final class GunData implements DefaultDataSupplier<DefaultGunData> {
 
    public final int withdrawAmmoRounds(@NotNull Entity ammoSupplier, int maxRounds) {
       Intrinsics.checkNotNullParameter(ammoSupplier, "ammoSupplier");
+      if (MixedBeltAmmoPool.hasActivePool(this) || MixedBeltAmmoPool.totalBuffer(this) > 0) {
+         int before = MixedBeltAmmoPool.totalLoaded(this) + MixedBeltAmmoPool.totalBuffer(this);
+         MixedBeltAmmoPool.withdrawMixedBelt(this, ammoSupplier, null);
+         int after = MixedBeltAmmoPool.totalLoaded(this) + MixedBeltAmmoPool.totalBuffer(this);
+         return Math.max(0, before - after);
+      }
       long maxRounds$iv = RangesKt.coerceAtLeast(maxRounds, 0);
       int $i$f$withdrawRepresentableAmmo = 0;
       AmmoConsumer consumer$iv = selectedAmmoConsumer$default(this, null, 1, null);
@@ -1228,6 +1262,12 @@ public final class GunData implements DefaultDataSupplier<DefaultGunData> {
    }
 
    private final long withdrawAmmoWithResult(Entity ammoSupplier) {
+      if (MixedBeltAmmoPool.hasActivePool(this) || MixedBeltAmmoPool.totalBuffer(this) > 0) {
+         int before = MixedBeltAmmoPool.totalLoaded(this) + MixedBeltAmmoPool.totalBuffer(this);
+         MixedBeltAmmoPool.withdrawMixedBelt(this, ammoSupplier, null);
+         int after = MixedBeltAmmoPool.totalLoaded(this) + MixedBeltAmmoPool.totalBuffer(this);
+         return Math.max(0L, before - after);
+      }
       long maxRounds$iv = Long.MAX_VALUE;
       int $i$f$withdrawRepresentableAmmo = 0;
       AmmoConsumer consumer$iv = selectedAmmoConsumer$default(this, null, 1, null);

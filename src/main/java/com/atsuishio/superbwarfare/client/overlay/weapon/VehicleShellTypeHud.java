@@ -151,6 +151,32 @@ public final class VehicleShellTypeHud {
                               true
                            );
                         }
+
+                        // Compact per-type counter for mixed belts (Option 2)
+                        List<com.atsuishio.superbwarfare.data.gun.MixedBeltAmmoPool.HudEntry> mixEntries =
+                           com.atsuishio.superbwarfare.data.gun.MixedBeltAmmoPool.getHudEntries(data);
+                        if (!mixEntries.isEmpty()) {
+                           int pillY = $i$a$_takeIf_VehicleShellTypeHud$render$text$1 + lines.size() * font.lineHeight + 3;
+                           int totalW = 0;
+                           for (int mi = 0; mi < mixEntries.size(); mi++) {
+                              var me = mixEntries.get(mi);
+                              String txt = me.shortLabel + " " + me.loaded;
+                              totalW += font.width(txt) + (mi > 0 ? 7 : 0);
+                           }
+                           int cx = right - totalW;
+                           graphics.fill(cx - 3, pillY - 1, right + 2, pillY + font.lineHeight, 0xA012161E);
+                           for (int mi = 0; mi < mixEntries.size(); mi++) {
+                              var me = mixEntries.get(mi);
+                              if (mi > 0) {
+                                 graphics.drawString(font, "|", cx, pillY, 0xFF64748B, false);
+                                 cx += font.width("|") + 3;
+                              }
+                              String txt = me.shortLabel + " " + me.loaded;
+                              int col = me.loaded > 0 ? 0xFFF1F5F9 : 0xFFEF4444;
+                              graphics.drawString(font, txt, cx, pillY, col, true);
+                              cx += font.width(txt) + 4;
+                           }
+                        }
                      }
                   }
                }

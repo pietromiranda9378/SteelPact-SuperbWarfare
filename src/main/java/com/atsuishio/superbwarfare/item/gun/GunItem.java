@@ -576,7 +576,10 @@ public abstract class GunItem extends Item implements ItemScreenProvider, Proper
       Entity ammoSupplier = parameters.ammoSupplier;
       MinecraftUtil.postEvent(new ShootEvent.Post(parameters));
       if (!data.useBackpackAmmo()) {
-         data.ammo.set(data.ammo.get() - data.get(GunProp.AMMO_COST_PER_SHOOT).intValue());
+         int cost = data.get(GunProp.AMMO_COST_PER_SHOOT).intValue();
+         if (!com.atsuishio.superbwarfare.data.gun.MixedBeltAmmoPool.consumeShot(data, data.lastResolvedBeltItemId, ammoSupplier, cost)) {
+            data.ammo.set(data.ammo.get() - cost);
+         }
       } else {
          data.consumeBackupAmmo(ammoSupplier, data.get(GunProp.AMMO_COST_PER_SHOOT).intValue());
       }
@@ -780,7 +783,9 @@ public abstract class GunItem extends Item implements ItemScreenProvider, Proper
             $i$f$withProjectileCollector = AircraftRoundConsolidation.extraAmmo(roundWeight, data.get(GunProp.AMMO_COST_PER_SHOOT).intValue());
             if ($i$f$withProjectileCollector > 0) {
                if (!data.useBackpackAmmo()) {
-                  data.ammo.set(data.ammo.get() - $i$f$withProjectileCollector);
+                  if (!com.atsuishio.superbwarfare.data.gun.MixedBeltAmmoPool.consumeShot(data, data.lastResolvedBeltItemId, ammoSupplier, $i$f$withProjectileCollector)) {
+                     data.ammo.set(data.ammo.get() - $i$f$withProjectileCollector);
+                  }
                } else {
                   data.consumeBackupAmmo(ammoSupplier, $i$f$withProjectileCollector);
                }

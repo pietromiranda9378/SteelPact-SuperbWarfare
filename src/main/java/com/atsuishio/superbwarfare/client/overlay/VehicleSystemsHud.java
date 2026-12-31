@@ -357,6 +357,32 @@ public final class VehicleSystemsHud {
          String deg = (int)Math.rint(profile.angleDegrees(sweep)) + "°";
          aircraft$line(g, font, x, width, "WING", status, deg, top + 36, moving ? -12443 : -1380364);
       }
+
+      // Compact per-type counter for mixed aircraft/heli belts (Option 2)
+      int seatIdx = v.getSeatIndex((net.minecraft.world.entity.Entity)p);
+      if (seatIdx >= 0) {
+         com.atsuishio.superbwarfare.data.gun.GunData pData = v.getGunData(seatIdx, v.getPrimaryWeaponIndex(seatIdx));
+         if (pData != null) {
+            java.util.List<com.atsuishio.superbwarfare.data.gun.MixedBeltAmmoPool.HudEntry> mixEntries =
+               com.atsuishio.superbwarfare.data.gun.MixedBeltAmmoPool.getHudEntries(pData);
+            if (!mixEntries.isEmpty()) {
+               int mixY = top + (var56 != null ? 50 : 38);
+               int cx = x;
+               g.fill(x - 3, mixY - 1, x + Math.min(width, 190), mixY + font.lineHeight, 0xA012161E);
+               for (int mi = 0; mi < mixEntries.size(); mi++) {
+                  var me = mixEntries.get(mi);
+                  if (mi > 0) {
+                     g.drawString(font, "|", cx, mixY, 0xFF64748B, false);
+                     cx += font.width("|") + 3;
+                  }
+                  String txt = me.shortLabel + " " + me.loaded;
+                  int col = me.loaded > 0 ? 0xFFF1F5F9 : 0xFFEF4444;
+                  g.drawString(font, txt, cx, mixY, col, true);
+                  cx += font.width(txt) + 4;
+               }
+            }
+         }
+      }
    }
 
    private static final void aircraft$line(GuiGraphics $g, Font font, int x, int width, String label, String value, String detail, int y, int color) {

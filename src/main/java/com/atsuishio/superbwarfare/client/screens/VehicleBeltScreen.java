@@ -295,6 +295,7 @@ public final class VehicleBeltScreen extends Screen {
       int y = 40;
       int perPage = this.rowsPerPage();
       ItemStack hoveredAmmo = ItemStack.EMPTY;
+      List<Component> hoveredMixTooltip = null;
 
       for (VehicleBeltScreen.Row row : CollectionsKt.take(CollectionsKt.drop(this.rows, this.page * perPage), perPage)) {
          graphics.fill(left - 6, y - 4, left + 328, y + 79, 0xA012161E);
@@ -316,7 +317,9 @@ public final class VehicleBeltScreen extends Screen {
                graphics.renderOutline(ix - 1, iy - 1, 18, 18, 0xFF64748B);
                graphics.renderItem(pIcon, ix, iy);
                if (mouseX >= ix && mouseX <= ix + 16 && mouseY >= iy && mouseY <= iy + 16) {
-                  hoveredAmmo = pIcon;
+                  List<Component> mixTip = buildMixedBeltTooltip(rowGunData, p);
+                  if (mixTip != null) hoveredMixTooltip = mixTip;
+                  else hoveredAmmo = pIcon;
                }
             }
             graphics.drawCenteredString(super.font, this.display(p.getName()), left + 195, y + 18, 0xFFFFE070);
@@ -331,7 +334,9 @@ public final class VehicleBeltScreen extends Screen {
                   graphics.renderOutline(ix - 1, iy - 1, 18, 18, 0xFF64748B);
                   graphics.renderItem(sIcon, ix, iy);
                   if (mouseX >= ix && mouseX <= ix + 16 && mouseY >= iy && mouseY <= iy + 16) {
-                     hoveredAmmo = sIcon;
+                     List<Component> mixTip = buildMixedBeltTooltip(rowGunData, s);
+                     if (mixTip != null) hoveredMixTooltip = mixTip;
+                     else hoveredAmmo = sIcon;
                   }
                }
             }
@@ -365,9 +370,35 @@ public final class VehicleBeltScreen extends Screen {
       }
 
       super.render(graphics, mouseX, mouseY, partialTick);
-      if (!hoveredAmmo.isEmpty()) {
+      if (hoveredMixTooltip != null && !hoveredMixTooltip.isEmpty()) {
+         graphics.renderComponentTooltip(super.font, hoveredMixTooltip, mouseX, mouseY);
+      } else if (!hoveredAmmo.isEmpty()) {
          graphics.renderTooltip(super.font, hoveredAmmo, mouseX, mouseY);
       }
+   }
+
+   @Nullable
+   private final List<Component> buildMixedBeltTooltip(@Nullable GunData data, @Nullable VehicleBeltSelection.Belt belt) {
+      if (data == null || belt == null || belt.getRounds().size() <= 1) return null;
+      List<AmmoConsumer> comp = data.get(GunProp.PROJECTILE_BELT_AMMO_TYPE);
+      if (comp == null || comp.isEmpty()) return null;
+      java.util.Map<String, Integer> weights = new java.util.LinkedHashMap<>();
+      int total = 0;
+      for (VehicleBeltSelection.BeltRound r : belt.getRounds()) {
+         String label = this.display(r.getLabel());
+         int shots = Math.max(1, r.getShots());
+         weights.merge(label, shots, Integer::sum);
+         total += shots;
+      }
+      if (weights.size() <= 1 || total <= 0) return null;
+      List<Component> lines = new ArrayList<>();
+      lines.add(Component.literal(this.display(belt.getName())).withStyle(net.minecraft.ChatFormatting.GOLD, net.minecraft.ChatFormatting.BOLD));
+      lines.add(Component.literal("Consumo por tipo (pulo automático se acabar):").withStyle(net.minecraft.ChatFormatting.GRAY));
+      for (java.util.Map.Entry<String, Integer> e : weights.entrySet()) {
+         int pct = (int)Math.round(100.0 * e.getValue() / total);
+         lines.add(Component.literal(" • " + e.getValue() + "x " + e.getKey() + " (" + pct + "%)").withStyle(net.minecraft.ChatFormatting.AQUA));
+      }
+      return lines;
    }
 
    private final ItemStack resolveBeltItem(@Nullable GunData data, @Nullable VehicleBeltSelection.Belt belt) {
