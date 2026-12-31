@@ -1,8 +1,14 @@
 package com.atsuishio.superbwarfare.client.screens;
 
 import com.atsuishio.superbwarfare.api.vehicle.weapon.VehicleBeltSelection;
+import com.atsuishio.superbwarfare.data.gun.AmmoConsumer;
 import com.atsuishio.superbwarfare.data.gun.GunData;
 import com.atsuishio.superbwarfare.data.gun.GunProp;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
+import net.minecraftforge.registries.ForgeRegistries;
 import com.atsuishio.superbwarfare.entity.vehicle.base.VehicleEntity;
 import com.atsuishio.superbwarfare.init.ModKeyMappings;
 import com.atsuishio.superbwarfare.network.message.send.VehicleBeltSelectMessage;
@@ -288,10 +294,12 @@ public final class VehicleBeltScreen extends Screen {
       int left = super.width / 2 - 160;
       int y = 40;
       int perPage = this.rowsPerPage();
+      ItemStack hoveredAmmo = ItemStack.EMPTY;
 
       for (VehicleBeltScreen.Row row : CollectionsKt.take(CollectionsKt.drop(this.rows, this.page * perPage), perPage)) {
          graphics.fill(left - 6, y - 4, left + 328, y + 79, 0xA012161E);
          graphics.renderOutline(left - 6, y - 4, 334, 83, 0xFF334155);
+         GunData rowGunData = this.vehicle.getGunData(row.getWeapon());
 
          VehicleBeltSelection.Belt s;
          String var18;
@@ -301,10 +309,32 @@ public final class VehicleBeltScreen extends Screen {
             graphics.drawString(super.font, row.getName(), left, y, 0xFFF8FAFC);
             VehicleBeltSelection.Belt p = row.getBelts().get(row.getPrimary());
             graphics.drawString(super.font, "Primary", left, y + 18, 0xFF94A3B8);
+            ItemStack pIcon = resolveBeltItem(rowGunData, p);
+            if (!pIcon.isEmpty()) {
+               int ix = left + 50, iy = y + 14;
+               graphics.fill(ix - 1, iy - 1, ix + 17, iy + 17, 0xCC1E293B);
+               graphics.renderOutline(ix - 1, iy - 1, 18, 18, 0xFF64748B);
+               graphics.renderItem(pIcon, ix, iy);
+               if (mouseX >= ix && mouseX <= ix + 16 && mouseY >= iy && mouseY <= iy + 16) {
+                  hoveredAmmo = pIcon;
+               }
+            }
             graphics.drawCenteredString(super.font, this.display(p.getName()), left + 195, y + 18, 0xFFFFE070);
             s = (VehicleBeltSelection.Belt)CollectionsKt.getOrNull(row.getBelts(), row.getSecondary());
             this.drawBeltStrip(graphics, p, left + 72, y + 34, 246);
             graphics.drawString(super.font, "Secondary", left, y + 52, 0xFF94A3B8);
+            if (s != null) {
+               ItemStack sIcon = resolveBeltItem(rowGunData, s);
+               if (!sIcon.isEmpty()) {
+                  int ix = left + 50, iy = y + 48;
+                  graphics.fill(ix - 1, iy - 1, ix + 17, iy + 17, 0xCC1E293B);
+                  graphics.renderOutline(ix - 1, iy - 1, 18, 18, 0xFF64748B);
+                  graphics.renderItem(sIcon, ix, iy);
+                  if (mouseX >= ix && mouseX <= ix + 16 && mouseY >= iy && mouseY <= iy + 16) {
+                     hoveredAmmo = sIcon;
+                  }
+               }
+            }
             var10000 = graphics;
             var10001 = super.font;
             if (s != null) {
@@ -335,6 +365,29 @@ public final class VehicleBeltScreen extends Screen {
       }
 
       super.render(graphics, mouseX, mouseY, partialTick);
+      if (!hoveredAmmo.isEmpty()) {
+         graphics.renderTooltip(super.font, hoveredAmmo, mouseX, mouseY);
+      }
+   }
+
+   private final ItemStack resolveBeltItem(@Nullable GunData data, @Nullable VehicleBeltSelection.Belt belt) {
+      if (data == null || belt == null) return ItemStack.EMPTY;
+      List<AmmoConsumer> consumers = data.get(GunProp.AMMO_CONSUMER);
+      if (consumers == null || belt.getIndex() < 0 || belt.getIndex() >= consumers.size()) return ItemStack.EMPTY;
+      AmmoConsumer c = consumers.get(belt.getIndex());
+      if (c == null) return ItemStack.EMPTY;
+      String cons = c.getConsumptionItem();
+      if (cons != null && !cons.isBlank()) {
+         ResourceLocation rl = ResourceLocation.tryParse(cons.trim());
+         if (rl != null) {
+            Item item = ForgeRegistries.ITEMS.getValue(rl);
+            if (item != null && item != Items.AIR) {
+               return new ItemStack(item);
+            }
+         }
+      }
+      ItemStack st = c.stack();
+      return (st != null && !st.isEmpty() && st.getItem() != Items.AIR) ? st : ItemStack.EMPTY;
    }
 
    private final void drawBeltStrip(GuiGraphics graphics, VehicleBeltSelection.Belt belt, int x, int y, int maxWidth) {

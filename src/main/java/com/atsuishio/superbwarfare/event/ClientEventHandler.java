@@ -1066,47 +1066,51 @@ public final class ClientEventHandler {
                   }
                }
             } else if (data.get(GunProp.SEEK_TYPE) == SeekType.HOLD_ZOOM) {
-               if (seekingTime > lockTime + 2 && !lockOn) {
+               if (seekingTime > lockTime + 2 && !lockOn && seekingEntity != null) {
                   lockingEntity = seekingEntity;
                   lockOn = true;
                }
 
-               label192:
-               if (seekingEntity != null) {
-                  Vec3 var10000 = player.getLookAngle();
-                  Intrinsics.checkNotNullExpressionValue(var10000, "getLookAngle(...)");
-                  Vec3 var10001 = player.getEyePosition();
-                  Entity var10002 = seekingEntity;
-                  Intrinsics.checkNotNull(seekingEntity);
-                  var10001 = var10001.vectorTo(VectorTool.lerpGetEntityBoundingBoxCenter(var10002, 1.0F));
-                  Intrinsics.checkNotNullExpressionValue(var10001, "vectorTo(...)");
-                  if (!(VectorToolKt.angleTo(var10000, var10001) > seekAngle) && SeekTool.NOT_IN_SMOKE.test(seekingEntity)) {
-                     Entity var30 = (Entity)player;
-                     var10002 = seekingEntity;
-                     Intrinsics.checkNotNull(seekingEntity);
-                     if (this.noClip(var30, var10002)) {
-                        break label192;
-                     }
-                  }
-
-                  this.seekFailure(player);
-               }
-
                if (zoomTime > 0.7) {
-                  if (seekingEntity == null) {
+                  if (seekingEntity == null && nearestEntity != null) {
                      seekingEntity = nearestEntity;
+                     manpadsLostGraceTicks = 0;
                   }
 
-                  if (nearestEntity != null && data.hasEnoughAmmoToShoot((Entity)player)) {
-                     int resultx = seekingTime++;
-                     Entity var21 = seekingEntity;
-                     Intrinsics.checkNotNull(seekingEntity);
-                     if ((!var21.passengers.isEmpty() || seekingEntity instanceof VehicleEntity) && player.tickCount % 3 == 0 && !lockOn) {
-                        Entity var10003 = seekingEntity;
-                        Intrinsics.checkNotNull(seekingEntity);
-                        UUID var45 = var10003.getUUID();
-                        Intrinsics.checkNotNullExpressionValue(var45, "getUUID(...)");
-                        MinecraftUtil.sendPacketToServer(new SeekingWeaponWarningMessage(false, var45));
+                  boolean targetValid = false;
+                  if (seekingEntity != null) {
+                     Entity tracked = seekingEntity;
+                     boolean alive = tracked.isAlive() && !tracked.isRemoved();
+                     double distSq = tracked.distanceToSqr(player.getEyePosition());
+                     boolean inRange = distSq <= range * range;
+                     Vec3 look = player.getLookAngle();
+                     Vec3 toTarget = player.getEyePosition().vectorTo(VectorTool.lerpGetEntityBoundingBoxCenter(tracked, 1.0F));
+                     // Hysteresis: keep slightly wider cone while tracking an active lock so brief jitter does not wipe progress
+                     double activeAngle = seekingTime > 0 ? seekAngle * 1.45 : seekAngle;
+                     boolean inAngle = VectorToolKt.angleTo(look, toTarget) <= activeAngle;
+                     boolean notSmoked = SeekTool.NOT_IN_SMOKE.test(tracked);
+                     boolean clearLos = this.noClip(player, tracked);
+                     boolean isDecoy = tracked.getType().is(ModTags.EntityTypes.DECOY);
+                     targetValid = alive && inRange && inAngle && notSmoked && clearLos && !isDecoy;
+                  }
+
+                  if (targetValid && seekingEntity != null) {
+                     manpadsLostGraceTicks = 0;
+                     if (data.hasEnoughAmmoToShoot((Entity)player)) {
+                        int resultx = seekingTime++;
+                        Entity var21 = seekingEntity;
+                        if ((!var21.passengers.isEmpty() || var21 instanceof VehicleEntity) && player.tickCount % 3 == 0 && !lockOn) {
+                           UUID var45 = var21.getUUID();
+                           Intrinsics.checkNotNullExpressionValue(var45, "getUUID(...)");
+                           MinecraftUtil.sendPacketToServer(new SeekingWeaponWarningMessage(false, var45));
+                        }
+                     }
+                  } else if (seekingEntity != null) {
+                     // Grace window: tolerate brief LOS/FOV/entity-tracking flickers without resetting seekingTime to 0
+                     if (!seekingEntity.isAlive() || seekingEntity.isRemoved() || seekingEntity.distanceToSqr(player.getEyePosition()) > range * range) {
+                        this.seekFailure(player);
+                     } else if (++manpadsLostGraceTicks > MANPADS_MAX_GRACE_TICKS) {
+                        this.seekFailure(player);
                      }
                   }
                } else {
@@ -1129,9 +1133,8 @@ public final class ClientEventHandler {
             this.seekFailure(player);
          }
 
-         if (nearestEntity != null) {
+         if (nearestEntity != null && seekingEntity == null) {
             Entity var26 = nearestEntity;
-            Intrinsics.checkNotNull(nearestEntity);
             if (var26.getType().is(ModTags.EntityTypes.DECOY)) {
                this.seekFailure(player);
             }
@@ -1337,8 +1340,12 @@ public final class ClientEventHandler {
       }
    }
 
+   private static int manpadsLostGraceTicks = 0;
+   private static final int MANPADS_MAX_GRACE_TICKS = 18;
+
    public final void seekFailure(@NotNull Player player) {
       Intrinsics.checkNotNullParameter(player, "player");
+      manpadsLostGraceTicks = 0;
       seekingTimeVehicle = 0;
       lockOnVehicle = false;
       lockingEntityVehicle = null;
