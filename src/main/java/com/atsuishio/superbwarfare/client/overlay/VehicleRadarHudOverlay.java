@@ -22,7 +22,7 @@ public final class VehicleRadarHudOverlay implements IGuiOverlay {
     public static final VehicleRadarHudOverlay INSTANCE = new VehicleRadarHudOverlay();
     public static final String ID = "vehicle_radar_hud";
 
-    private static final int SIZE = 92;
+    private static final int SIZE = 80;
 
     private VehicleRadarHudOverlay() {
     }
@@ -47,8 +47,10 @@ public final class VehicleRadarHudOverlay implements IGuiOverlay {
         double scale = ClientVehicleRadar.getActiveScale(vehicle);
         List<ClientVehicleRadar.Contact> contacts = ClientVehicleRadar.scan(vehicle, partialTick);
 
-        int x = 10;
-        int y = Math.max(12, screenHeight - SIZE - 62);
+        // Anchor cleanly in middle-right so bottom-left vehicle hull/stats/health HUD,
+        // top-right minimap/weapon info, and bottom-right ammo/weapon slots never overlap.
+        int x = Math.max(8, screenWidth - SIZE - 10);
+        int y = Math.max(18, Math.min(screenHeight - 120 - SIZE, (screenHeight - SIZE) / 2));
         int cx = x + SIZE / 2;
         int cy = y + SIZE / 2;
         int radius = SIZE / 2 - 4;
@@ -60,7 +62,7 @@ public final class VehicleRadarHudOverlay implements IGuiOverlay {
         // Header
         Font font = mc.font;
         String hdr = "RDR " + ClientVehicleRadar.formatScale(scale) + " " + ClientVehicleRadar.getModeLabel();
-        g.drawString(font, hdr, x + 2, y - 10, 0xFF4ADE80, false);
+        drawScaledCentered(g, font, hdr, cx, y - 9, 0xFF4ADE80, SIZE);
 
         // Crosshairs & rings
         g.fill(cx - radius, cy, cx + radius + 1, cy + 1, 0x5522C55E);
@@ -94,7 +96,17 @@ public final class VehicleRadarHudOverlay implements IGuiOverlay {
         String hKey = VehicleTerminalKeys.OPEN.getKey().getDisplayName().getString().toUpperCase(java.util.Locale.ROOT);
         String rKey = ModKeyMappings.RADAR_CYCLE_RANGE.getKey().getDisplayName().getString().toUpperCase(java.util.Locale.ROOT);
         String footer = "[" + hKey + "] TERM [" + rKey + "] RNG";
-        g.drawString(font, footer, x + 2, y + SIZE + 2, 0xCCBBF7D0, false);
+        drawScaledCentered(g, font, footer, cx, y + SIZE + 2, 0xCCBBF7D0, SIZE);
+    }
+
+    private static void drawScaledCentered(GuiGraphics g, Font font, String text, int cx, int y, int col, int maxWidth) {
+        int tw = font.width(text);
+        float scale = tw > maxWidth ? Math.max(0.6F, (float) maxWidth / (float) tw) : 1.0F;
+        g.pose().pushPose();
+        g.pose().translate(cx, y, 0.0F);
+        g.pose().scale(scale, scale, 1.0F);
+        g.drawString(font, text, -tw / 2, 0, col, false);
+        g.pose().popPose();
     }
 
     public static void drawBorder(GuiGraphics g, int x, int y, int w, int h, int col) {

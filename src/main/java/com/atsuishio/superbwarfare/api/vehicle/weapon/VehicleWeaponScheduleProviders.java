@@ -227,27 +227,30 @@ public final class VehicleWeaponScheduleProviders {
          cadence, null, 0, 0, 0, 0, var16, false, false, 0, rocketRpm, 0.0F, 0.0F, 0.0F, false, 0, 0, 64991, null
       );
       String projId = projectile.getItemId() != null ? projectile.getItemId() : "";
-      if (!this.isAtgm(selection) && !projId.contains("cannon_shell") && !projId.endsWith(":projectile")) {
-         int var10001 = resolved.getEventRpm();
-         String[] var18 = new String[]{
-            selection.getWeaponName(), selection.getGunData().getDefault().getName(), profileId != null ? profileId.toString() : null, projectile.getItemId()
-         };
-         rocketRpm = this.rocketEventRpm$superbwarfare(var10001, var18);
-         VehicleWeaponScheduleProfile var27;
-         if (rocketRpm != resolved.getEventRpm()) {
-            var10 = this.bulletRpm(rocketRpm, resolved.getProjectilesPerEvent());
-            byte var22 = 1;
-            Integer var26 = VehicleFixedGunBanks.INSTANCE.eventCapacity$superbwarfare(rocketRpm);
-            int var13 = var26 != null ? var26 : 1;
-            int it = Math.max(var22, var13);
-            var27 = VehicleWeaponScheduleProfile.copy$default(
-               resolved, null, var10, rocketRpm, 0, 0, null, false, false, 0, it, 0.0F, 0.0F, 0.0F, false, 0, 0, 65017, null
-            );
+      if (!this.isAtgm(selection)) {
+         VehicleWeaponScheduleProfile adjustedx;
+         if (!projId.contains("cannon_shell") && !projId.endsWith(":projectile")) {
+            int var10001 = resolved.getEventRpm();
+            String[] var18 = new String[]{
+               selection.getWeaponName(), selection.getGunData().getDefault().getName(), profileId != null ? profileId.toString() : null, projectile.getItemId()
+            };
+            rocketRpm = this.rocketEventRpm$superbwarfare(var10001, var18);
+            if (rocketRpm != resolved.getEventRpm()) {
+               var10 = this.bulletRpm(rocketRpm, resolved.getProjectilesPerEvent());
+               byte var22 = 1;
+               Integer var26 = VehicleFixedGunBanks.INSTANCE.eventCapacity$superbwarfare(rocketRpm);
+               int var13 = var26 != null ? var26 : 1;
+               int it = Math.max(var22, var13);
+               adjustedx = VehicleWeaponScheduleProfile.copy$default(
+                  resolved, null, var10, rocketRpm, 0, 0, null, false, false, 0, it, 0.0F, 0.0F, 0.0F, false, 0, 0, 65017, null
+               );
+            } else {
+               adjustedx = resolved;
+            }
          } else {
-            var27 = resolved;
+            adjustedx = resolved;
          }
 
-         VehicleWeaponScheduleProfile adjustedx = var27;
          return this.consolidate(selection, adjustedx, projectile.getItemId());
       } else {
          rocketRpm = this.atgmEventRpm$superbwarfare(resolved.getEventRpm(), this.airborne(selection.getVehicle()));
