@@ -226,7 +226,8 @@ public final class VehicleWeaponScheduleProviders {
       VehicleWeaponScheduleProfile resolved = VehicleWeaponScheduleProfile.copy$default(
          cadence, null, 0, 0, 0, 0, var16, false, false, 0, rocketRpm, 0.0F, 0.0F, 0.0F, false, 0, 0, 64991, null
       );
-      if (!this.isAtgm(selection)) {
+      String projId = projectile.getItemId() != null ? projectile.getItemId() : "";
+      if (!this.isAtgm(selection) && !projId.contains("cannon_shell") && !projId.endsWith(":projectile")) {
          int var10001 = resolved.getEventRpm();
          String[] var18 = new String[]{
             selection.getWeaponName(), selection.getGunData().getDefault().getName(), profileId != null ? profileId.toString() : null, projectile.getItemId()

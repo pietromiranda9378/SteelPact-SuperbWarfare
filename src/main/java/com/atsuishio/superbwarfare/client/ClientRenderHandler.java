@@ -823,6 +823,7 @@ public final class ClientRenderHandler {
       event.registerBelowAll(SodayoRocketInfoOverlay.INSTANCE.getID(), SodayoRocketInfoOverlay.INSTANCE);
       event.registerAboveAll(IncomingMissileOverlay.INSTANCE.getID(), IncomingMissileOverlay.INSTANCE);
       event.registerAboveAll(AoaLimitOverlay.INSTANCE.getID(), AoaLimitOverlay.INSTANCE);
+      event.registerAboveAll(com.atsuishio.superbwarfare.client.overlay.VehicleRadarHudOverlay.INSTANCE.getID(), com.atsuishio.superbwarfare.client.overlay.VehicleRadarHudOverlay.INSTANCE);
    }
 
    @SubscribeEvent

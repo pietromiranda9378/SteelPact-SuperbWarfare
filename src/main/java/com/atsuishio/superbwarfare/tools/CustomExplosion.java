@@ -595,7 +595,7 @@ public class CustomExplosion extends Explosion {
                   } else if (resolved > 0.0F) {
                      ResolvedVehicleDamageResult result = ((VehicleEntity)entity)
                         .applyResolvedDamage(
-                           new ResolvedVehicleDamageRequest(this.damageSource, resolved, null, null, false, heavyBlast.lethal(distance, ((VehicleEntity)entity).getVehicleType()))
+                           new ResolvedVehicleDamageRequest(this.damageSource, resolved, ResolvedVehicleModulePolicy.APPLY_NATIVE, null, false, heavyBlast.lethal(distance, ((VehicleEntity)entity).getVehicleType()))
                         );
                      hit = hit || result.getAccepted();
                   }
@@ -614,7 +614,7 @@ public class CustomExplosion extends Explosion {
                   if (resolved > 0.0F) {
                      float healthBefore = ((VehicleEntity)entity).getHealth();
                      ResolvedVehicleDamageResult result = ((VehicleEntity)entity)
-                        .applyResolvedDamage(new ResolvedVehicleDamageRequest(this.damageSource, resolved, null, null, false, lethal));
+                        .applyResolvedDamage(new ResolvedVehicleDamageRequest(this.damageSource, resolved, ResolvedVehicleModulePolicy.APPLY_NATIVE, null, false, lethal));
                      hit = hit || result.getAccepted();
                      if (diagnostics) {
                         Object[] var85 = new Object[]{
@@ -945,7 +945,7 @@ public class CustomExplosion extends Explosion {
          Set struckIds = direct != null ? AircraftProjectileDamage.directlyStruck(this.pSource, vehicle) : SetsKt.emptySet();
          hit = AircraftDamageSections.blast(vehicle, center, damage, plan.getRadii().getSevere(), this.damageSource, struckIds) > 0.0;
       } else if (damage > 0.0F) {
-         hit = vehicle.applyResolvedDamage(new ResolvedVehicleDamageRequest(this.damageSource, damage, null, null, false, lethal)).getAccepted();
+         hit = vehicle.applyResolvedDamage(new ResolvedVehicleDamageRequest(this.damageSource, damage, ResolvedVehicleModulePolicy.APPLY_NATIVE, null, false, lethal)).getAccepted();
       }
 
       if (vehicle.isAlive()) {

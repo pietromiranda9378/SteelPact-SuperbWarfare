@@ -129,8 +129,9 @@ public final class HeadUpDisplay {
       modelView.setIdentity();
       RenderSystem.applyModelViewMatrix();
       RenderSystem.setShader(GameRenderer::getPositionTexColorShader);
+      RenderSystem.setShaderColor(1.0F, 1.0F, 1.0F, 1.0F);
       RenderSystem.enableBlend();
-      RenderSystem.blendFunc(SourceFactor.SRC_ALPHA, DestFactor.ONE);
+      RenderSystem.blendFuncSeparate(SourceFactor.SRC_ALPHA, DestFactor.ONE, SourceFactor.ZERO, DestFactor.ONE);
       RenderSystem.enableDepthTest();
       RenderSystem.depthMask(false);
       RenderSystem.disableCull();
@@ -891,7 +892,7 @@ public final class HeadUpDisplay {
 
    private final RenderTarget createPixels(ResourceLocation location, int pixels) {
       TextureTarget target = new TextureTarget(pixels, pixels, false, Minecraft.ON_OSX);
-      target.setClearColor(0.0F, 0.0F, 0.0F, 1.0F);
+      target.setClearColor(0.0F, 0.0F, 0.0F, 0.0F);
       target.setFilterMode(9729);
       GlStateManager._bindTexture(target.getColorTextureId());
       GL11.glTexParameteri(3553, 10242, 33069);

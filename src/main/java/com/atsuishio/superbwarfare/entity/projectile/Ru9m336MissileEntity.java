@@ -49,7 +49,7 @@ public class Ru9m336MissileEntity extends MissileProjectile implements BasicGeoP
          Intrinsics.checkNotNullExpressionValue(var10000, "level(...)");
          Entity entity = EntityFindUtil.findEntity(var10000, this.getTargetUUID());
          if (!this.distracted) {
-            Entity var6 = SeekTool.seekDecoy((Entity)this, 32.0, 90.0);
+            Entity var6 = SeekTool.seekDecoy((Entity)this, 42.0, 110.0);
             if (var6 != null) {
                Entity e = var6;
                int $i$a$_let_Ru9m336MissileEntity$tick$1 = 0;
@@ -81,15 +81,20 @@ public class Ru9m336MissileEntity extends MissileProjectile implements BasicGeoP
             if (super.tickCount > 1) {
                Vec3 var10001 = this.getDeltaMovement();
                Intrinsics.checkNotNullExpressionValue(var10001, "getDeltaMovement(...)");
-               this.lostTarget = VectorTool.calculateAngle(var10001, toVec) > 120.0 && !this.lostTarget;
+               if (!this.distracted) {
+                  this.lostTarget = VectorTool.calculateAngle(var10001, toVec) > 135.0 && !this.lostTarget;
+               } else {
+                  this.lostTarget = false;
+               }
                if (!this.lostTarget) {
-                  this.turn(toVec, RangesKt.coerceIn((super.tickCount - 1) * 0.5F, 0.0F, 15.0F));
+                  float turnLimit = this.distracted ? 22.0F : RangesKt.coerceIn(6.0F + (super.tickCount - 1) * 0.85F, 6.0F, 18.0F);
+                  this.turn(toVec, turnLimit);
                   NativeMissileThrust var8 = NativeMissileThrust.INSTANCE;
                   var10002 = this.getDeltaMovement();
                   Intrinsics.checkNotNullExpressionValue(var10002, "getDeltaMovement(...)");
                   Vec3 var10003 = this.getLookAngle();
                   Intrinsics.checkNotNullExpressionValue(var10003, "getLookAngle(...)");
-                  this.setDeltaMovement(var8.step(var10002, var10003, super.tickCount, 8.4, 0.24));
+                  this.setDeltaMovement(var8.step(var10002, var10003, super.tickCount, 8.8, 0.28));
                }
 
                if (this.lostTarget) {

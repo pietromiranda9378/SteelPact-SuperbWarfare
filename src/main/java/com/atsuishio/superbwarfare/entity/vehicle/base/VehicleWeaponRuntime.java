@@ -721,7 +721,7 @@ public final class VehicleWeaponRuntime {
       } else {
          int primary = this.resolvedPrimaryIndex(seatIndex, ordered);
          Integer secondary = this.resolvedSecondaryIndex(seatIndex, ordered, primary);
-         Integer blocked = slot == VehicleWeaponSlot.PRIMARY ? secondary : primary;
+         Integer blocked = slot == VehicleWeaponSlot.PRIMARY ? secondary : Integer.valueOf(primary);
          Iterable $this$filter$iv = ordered;
          int $i$f$filter = 0;
          var destination$iv$iv = new ArrayList();

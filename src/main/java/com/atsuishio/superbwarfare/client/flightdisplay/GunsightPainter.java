@@ -105,7 +105,7 @@ public final class GunsightPainter {
       Intrinsics.checkNotNullParameter(pointRing, "pointRing");
       int color = 0xFF000000 | rgb & 16777215;
       int dimColor = this.scaleBrightness(color, 0.58F);
-      c.clear(-16777216);
+      c.clear(0);
       HudPainter.StrokeStyle stroke = f.getStrokeStyle();
       float k = f.getPxPerDeg();
       float bx = f.getBoreX();

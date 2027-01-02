@@ -79,7 +79,7 @@ public final class CockpitHudPainter {
       Intrinsics.checkNotNullParameter(style, "style");
       int col = 0xFF000000 | rgb & 16777215;
       int dim = this.dimColor(col, 0.65F);
-      c.clear(-16777216);
+      c.clear(0);
       HudPainter.StrokeStyle st = f.getStrokeStyle();
       float wMain = st.width(2.5F);
       float wThin = st.width(1.8F);

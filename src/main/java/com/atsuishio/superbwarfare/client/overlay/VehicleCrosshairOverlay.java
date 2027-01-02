@@ -564,7 +564,7 @@ public final class VehicleCrosshairOverlay extends CommonOverlay {
                      && VectorToolKt.canSee(pos)
                      && (
                         ((VehicleEntity)entity).getVehicleType() != VehicleType.AIRPLANE && ((VehicleEntity)entity).getVehicleType() != VehicleType.HELICOPTER
-                           || $this$render.getPlayer() != ((VehicleEntity)entity).getFirstPassenger()
+                           || ((VehicleEntity)entity).getSeatIndex((Entity)$this$render.getPlayer()) != 0
                      )) {
                      float x = (float)p.x;
                      float y = (float)p.y;
@@ -581,7 +581,7 @@ public final class VehicleCrosshairOverlay extends CommonOverlay {
                      Font var10004 = $this$render.getMc().font;
                      Intrinsics.checkNotNullExpressionValue(var10004, "font");
                      VehicleMainWeaponHudOverlay.renderWeaponInfoThird(var66, var67, var10002, data, var10004);
-                     if ($this$render.getPlayer() == ((VehicleEntity)entity).getFirstPassenger() && ((VehicleEntity)entity).hasDecoy()) {
+                     if (((VehicleEntity)entity).getSeatIndex((Entity)$this$render.getPlayer()) == 0 && ((VehicleEntity)entity).hasDecoy()) {
                         if (((VehicleEntity)entity).getDecoyReady()) {
                            $this$render.getGuiGraphics()
                               .drawString(

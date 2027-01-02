@@ -531,7 +531,25 @@ public final class ClientEventHandler {
             this.handleLungeAttack(var10001, stack);
             this.handleGunMelee((Player)player, stack);
             this.weaponZooming(stack);
-            this.lockWeaponSeeking((Player)player, stack);
+         this.lockWeaponSeeking((Player)player, stack);
+         // Drive seamless client-side MANPADS audio tones (active/locking/locked) with zero silent gap
+         if (player.getMainHandItem().is(ModItems.IGLA_9K38.get())) {
+            int stage = lockOn ? 2 : (seekingTime >= 2 ? 1 : 0);
+            com.atsuishio.superbwarfare.client.sound.ManpadsSoundLoop.setStage(player, stage);
+         } else {
+            com.atsuishio.superbwarfare.client.sound.ManpadsSoundLoop.stopAll();
+         }
+         // Allow radar range cycle keybind (default ';') to update the 2D radar HUD even outside 3D cockpit MFDs
+         if (player.getVehicle() instanceof VehicleEntity radarVeh
+            && com.atsuishio.superbwarfare.client.radar.ClientVehicleRadar.hasRadar(radarVeh)) {
+            while (ModKeyMappings.RADAR_CYCLE_RANGE.consumeClick()) {
+               if (net.minecraft.client.gui.screens.Screen.hasShiftDown()) {
+                  com.atsuishio.superbwarfare.client.radar.ClientVehicleRadar.toggleMode();
+               } else {
+                  com.atsuishio.superbwarfare.client.radar.ClientVehicleRadar.cycleRange();
+               }
+            }
+         }
             this.vehicleWeaponSeeking((Player)player);
             this.handleThermalImaging((Player)player);
             this.handleShootDelay((Player)player, stack);
@@ -1376,11 +1394,11 @@ public final class ClientEventHandler {
       SoundInfo soundInfo = data.get(GunProp.SOUND_INFO);
       SoundEvent sound = soundInfo.getLocking();
       if (sound == ModSounds.IGLA_LOCKING.get()) {
-         if (iglaSoundStage != 1) {
-            iglaLockSoundActive = true;
-            iglaSoundStage = 1;
-            lastIglaLockedSoundTick = 0L;
-            MinecraftUtil.sendPacketToServer(new ManpadsSoundMessage(1));
+         iglaLockSoundActive = true;
+         iglaSoundStage = 1;
+         lastIglaLockedSoundTick = 0L;
+         if (player instanceof LocalPlayer lp) {
+            com.atsuishio.superbwarfare.client.sound.ManpadsSoundLoop.setStage(lp, 1);
          }
       } else {
          player.playSound(sound, 2.0F, 1.0F);
@@ -1394,11 +1412,10 @@ public final class ClientEventHandler {
       SoundEvent sound = soundInfo.getLocked();
       if (sound == ModSounds.IGLA_LOCKED.get()) {
          iglaLockSoundActive = true;
-         long now = player.level().getGameTime();
-         if (iglaSoundStage != 2 || now - lastIglaLockedSoundTick >= 74L) {
-            iglaSoundStage = 2;
-            lastIglaLockedSoundTick = now;
-            MinecraftUtil.sendPacketToServer(new ManpadsSoundMessage(2));
+         iglaSoundStage = 2;
+         lastIglaLockedSoundTick = player.level().getGameTime();
+         if (player instanceof LocalPlayer lp) {
+            com.atsuishio.superbwarfare.client.sound.ManpadsSoundLoop.setStage(lp, 2);
          }
       } else {
          player.playSound(sound, 2.0F, 1.0F);
@@ -2076,7 +2093,7 @@ public final class ClientEventHandler {
             GunItem item = var16;
             Entity vehicle = player.getVehicle();
             if (!(vehicle instanceof VehicleEntity)
-               || !Intrinsics.areEqual(player, ((VehicleEntity)vehicle).getFirstPassenger())
+               || ((VehicleEntity)vehicle).getSeatIndex((Entity)player) != 0
                || !((VehicleEntity)vehicle).hidePassenger((Entity)player)) {
                Intrinsics.checkNotNull(stack);
                GunData data = GunData.from(stack);

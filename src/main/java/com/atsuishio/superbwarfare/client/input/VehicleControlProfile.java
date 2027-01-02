@@ -68,7 +68,7 @@ public enum VehicleControlProfile {
          if (player.isAlive() && !player.isSpectator()) {
             Entity var3 = player.getVehicle();
             VehicleEntity vehicle = var3 instanceof VehicleEntity ? (VehicleEntity)var3 : null;
-            if (vehicle == null || vehicle.getFirstPassenger() != player) {
+            if (vehicle == null || vehicle.getSeatIndex((Entity)player) != 0) {
                return this.controlsLinkedDrone(player) ? VehicleControlProfile.DRONE : null;
             } else {
                return !vehicle.isRemoved() && !vehicle.isWreck() ? this.classify(vehicle.getVehicleType(), vehicle.isFixedWingFlightVehicle()) : null;

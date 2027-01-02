@@ -58,22 +58,9 @@ public class IglaItem extends GunGeoItem {
             return;
         }
         var tag = player.getPersistentData();
-        boolean holdingIgla = player.getMainHandItem() == stack;
-        if (holdingIgla) {
-            int soundState = tag.getInt(ManpadsSoundMessage.TAG_SOUND_STATE);
-            if (soundState == 0) {
-                long now = serverLevel.getGameTime();
-                if (!tag.getBoolean("sbw_igla_active") || now - tag.getLong("sbw_igla_active_tick") >= 58L) {
-                    tag.putBoolean("sbw_igla_active", true);
-                    tag.putLong("sbw_igla_active_tick", now);
-                    ManpadsSoundMessage.Companion.stopNearby(serverLevel, player.getX(), player.getY(), player.getZ(), ModSounds.IGLA_LOCKING.get());
-                    ManpadsSoundMessage.Companion.stopNearby(serverLevel, player.getX(), player.getY(), player.getZ(), ModSounds.IGLA_LOCKED.get());
-                    serverLevel.playSound(null, player.getX(), player.getY(), player.getZ(), ModSounds.IGLA_ACTIVE.get(), SoundSource.PLAYERS, 1.1F, 1.0F);
-                }
-            } else {
-                tag.putBoolean("sbw_igla_active", true);
-            }
-        } else if (tag.getBoolean("sbw_igla_active") && !player.getMainHandItem().is(ModItems.IGLA_9K38.get())) {
+        // Seeker tones (active/locking/locked) are now played seamlessly client-side via ManpadsSoundLoop
+        // so there is zero silent gap and zero server-position fadeout.
+        if (tag.getBoolean("sbw_igla_active") && !player.getMainHandItem().is(ModItems.IGLA_9K38.get())) {
             tag.putBoolean("sbw_igla_active", false);
             tag.putInt(ManpadsSoundMessage.TAG_SOUND_STATE, 0);
             ManpadsSoundMessage.Companion.stopAll(serverLevel, player.getX(), player.getY(), player.getZ());

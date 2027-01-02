@@ -95,8 +95,9 @@ public class IglaMissileEntity extends MissileProjectile implements BasicGeoProj
                      this.distracted = true;
                   }
                }
-            } else {
-               Entity var13 = SeekTool.seekDecoy((Entity)this, 32.0, 90.0);
+            }
+            if (!this.distracted) {
+               Entity var13 = SeekTool.seekDecoy((Entity)this, 42.0, 110.0);
                if (var13 != null) {
                   Entity e = var13;
                   int $i$a$_let_IglaMissileEntity$tick$2 = 0;
@@ -147,40 +148,23 @@ public class IglaMissileEntity extends MissileProjectile implements BasicGeoProj
             if (super.tickCount > 1) {
                Vec3 var10001 = this.getDeltaMovement();
                Intrinsics.checkNotNullExpressionValue(var10001, "getDeltaMovement(...)");
-               this.lostTarget = VectorToolKt.angleTo(var10001, toVec) > 120.0 && !this.lostTarget;
-               Entity owner = this.getOwner();
-               if (owner instanceof Player && ((Player)owner).getMainHandItem().is((Item)ModItems.IGLA_9K38.get()) && !this.lost) {
-                  boolean var19 = false;
-                  label88: {
-                     ItemStack handItem = ((Player)owner).getMainHandItem();
-                     GunData.Companion var17 = GunData.Companion;
-                     Intrinsics.checkNotNull(handItem);
-                     GunData data = GunData.Companion.from$default(var17, handItem, null, 2, null);
-                     if (data.zooming.get()) {
-                        var10001 = ((Player)owner).getEyePosition();
-                        Intrinsics.checkNotNullExpressionValue(var10001, "getEyePosition(...)");
-                        Level var10003 = this.level();
-                        Intrinsics.checkNotNullExpressionValue(var10003, "level(...)");
-                        if (VectorTool.checkNoClip(var10001, targetPos, var10003)) {
-                           var19 = false;
-                           break label88;
-                        }
-                     }
-
-                     var19 = true;
-                  }
-
-                  this.lost = var19;
+               // IR MANPADS are fire-and-forget: never require the shooter to stay zoomed/holding the launcher or maintain LOS.
+               // Only drop lock if the target exceeds the seeker gimbal cone (unless already pulled onto a flare decoy).
+               if (!this.distracted) {
+                  this.lostTarget = VectorToolKt.angleTo(var10001, toVec) > 135.0 && !this.lostTarget;
+               } else {
+                  this.lostTarget = false;
                }
 
                if (!this.lostTarget && !this.lost) {
-                  this.turn(toVec, RangesKt.coerceIn((super.tickCount - 1) * 0.5F, 0.0F, 15.0F));
+                  float turnLimit = this.distracted ? 22.0F : RangesKt.coerceIn(6.0F + (super.tickCount - 1) * 0.85F, 6.0F, 18.0F);
+                  this.turn(toVec, turnLimit);
                   NativeMissileThrust var20 = NativeMissileThrust.INSTANCE;
                   var10002 = this.getDeltaMovement();
                   Intrinsics.checkNotNullExpressionValue(var10002, "getDeltaMovement(...)");
                   Vec3 var22 = this.getLookAngle();
                   Intrinsics.checkNotNullExpressionValue(var22, "getLookAngle(...)");
-                  this.setDeltaMovement(var20.step(var10002, var22, super.tickCount, 8.4, 0.24));
+                  this.setDeltaMovement(var20.step(var10002, var22, super.tickCount, 8.8, 0.28));
                }
 
                if (this.lostTarget) {

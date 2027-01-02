@@ -165,7 +165,7 @@ public final class ClientMouseHandler {
                            FixedWingMouseAimInput.INSTANCE.clear((Player)player);
                         }
 
-                        boolean isAircraftOperator = Intrinsics.areEqual(player, heldFreeCameraVehicle.getFirstPassenger())
+                        boolean isAircraftOperator = heldFreeCameraVehicle.getSeatIndex((Entity)player) == 0
                            && (
                               heldFreeCameraVehicle.getVehicleType() == VehicleType.AIRPLANE
                                  || heldFreeCameraVehicle.getVehicleType() == VehicleType.HELICOPTER
@@ -217,7 +217,7 @@ public final class ClientMouseHandler {
                            } else {
                               FixedWingMouseAimInput.clear$default(FixedWingMouseAimInput.INSTANCE, null, 1, null);
                               if (vehicle instanceof VehicleEntity
-                                 && Intrinsics.areEqual(player, ((VehicleEntity)vehicle).getFirstPassenger())
+                                 && ((VehicleEntity)vehicle).getSeatIndex((Entity)player) == 0
                                  && (
                                     ((VehicleEntity)vehicle).getVehicleType() == VehicleType.AIRPLANE
                                        || ((VehicleEntity)vehicle).getVehicleType() == VehicleType.HELICOPTER
@@ -412,7 +412,7 @@ public final class ClientMouseHandler {
          } else {
             VehicleEntity vehicle = var3;
             if ((vehicle.getVehicleType() == VehicleType.AIRPLANE || vehicle.getVehicleType() == VehicleType.HELICOPTER)
-               && Intrinsics.areEqual(vehicle.getFirstPassenger(), player)) {
+               && vehicle.getSeatIndex((Entity)player) == 0) {
                return ControlConfig.INVERT_AIRCRAFT_CONTROL.get() ? -1 : 1;
             } else {
                return 1;

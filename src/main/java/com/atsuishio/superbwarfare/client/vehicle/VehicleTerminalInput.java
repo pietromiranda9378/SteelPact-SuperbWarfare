@@ -51,7 +51,8 @@ public final class VehicleTerminalInput {
          if (mc.screen == null && mc.isWindowActive() && player.isAlive() && !player.isSpectator() && player.isPassenger()) {
             VehicleTerminalInput.Api var10000 = this.getApi();
             if (var10000 == null) {
-               return false;
+               return player.getVehicle() instanceof com.atsuishio.superbwarfare.entity.vehicle.base.VehicleEntity v
+                  && com.atsuishio.superbwarfare.client.radar.ClientVehicleRadar.hasRadar(v);
             } else {
                VehicleTerminalInput.Api bridge = var10000;
 
@@ -78,14 +79,22 @@ public final class VehicleTerminalInput {
 
    private final boolean press(Key input, int action) {
       if (action == 1 && VehicleTerminalKeys.OPEN.isActiveAndMatches(input)) {
+         VehicleTerminalInput.Api var10000 = this.getApi();
+         if (var10000 == null) {
+            Minecraft mc = Minecraft.getInstance();
+            if (mc.screen == null && mc.player != null && mc.player.getVehicle() instanceof com.atsuishio.superbwarfare.entity.vehicle.base.VehicleEntity v) {
+               if (com.atsuishio.superbwarfare.client.radar.ClientVehicleRadar.hasRadar(v)) {
+                  mc.setScreen(new com.atsuishio.superbwarfare.client.screen.VehicleRadarScreen(v));
+                  return true;
+               }
+            }
+            return false;
+         }
          boolean var3;
          try {
-            VehicleTerminalInput.Api var10000 = this.getApi();
-            if (var10000 != null) {
-               Method var7 = var10000.getRequestOpen();
-               if (var7 != null) {
-                  var7.invoke(null);
-               }
+            Method var7 = var10000.getRequestOpen();
+            if (var7 != null) {
+               var7.invoke(null);
             }
 
             var3 = true;

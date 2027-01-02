@@ -145,7 +145,7 @@ public final class OldAircraftHud {
       Intrinsics.checkNotNullParameter(player, "player");
       Intrinsics.checkNotNullParameter(gui, "gui");
       Intrinsics.checkNotNullParameter(guiGraphics, "guiGraphics");
-      if (player == vehicle.getFirstPassenger()) {
+      if (vehicle.getSeatIndex((Entity)player) == 0) {
          if (!vehicle.isFixedWingFlightVehicle() && vehicle.getVehicleType() != VehicleType.AIRPLANE) {
             Camera camera = MinecraftUtil.getMc().gameRenderer.getMainCamera();
             Vec3 cameraPos = camera.getPosition();

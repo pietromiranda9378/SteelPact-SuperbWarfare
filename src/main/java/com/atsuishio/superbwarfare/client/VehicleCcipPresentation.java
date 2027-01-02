@@ -82,7 +82,7 @@ public final class VehicleCcipPresentation {
 
    @JvmStatic
    public static final boolean impactIndicatorsEnabled() {
-      return false;
+      return true;
    }
 
    @JvmStatic
@@ -631,11 +631,22 @@ public final class VehicleCcipPresentation {
    }
 
    private final boolean ccipEligible(VehicleEntity vehicle, int seatIndex, int selectedWeaponIndex) {
-      return seatIndex >= 0
-         && selectedWeaponIndex >= 0
-         && !vehicle.isFixedWingFlightVehicle()
-         && vehicle.getVehicleType() != VehicleType.AIRPLANE
-         && vehicle.resolveVehicleFlightStrategy() != null;
+      if (seatIndex < 0 || selectedWeaponIndex < 0) {
+         return false;
+      }
+      com.atsuishio.superbwarfare.data.gun.GunData data = vehicle.getGunData(seatIndex, selectedWeaponIndex);
+      if (data == null) {
+         return false;
+      }
+      // Show CCIP reticle for guns, rockets, and unguided bombs on fixed-wing jets, planes, and helicopters
+      if (data.get(com.atsuishio.superbwarfare.data.gun.GunProp.SEEK_WEAPON_INFO) != null) {
+         return false;
+      }
+      VehicleType type = vehicle.getVehicleType();
+      return vehicle.isFixedWingFlightVehicle()
+         || type == VehicleType.AIRPLANE
+         || type == VehicleType.HELICOPTER
+         || vehicle.resolveVehicleFlightStrategy() != null;
    }
 
    static {

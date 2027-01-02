@@ -23,6 +23,7 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.FormattedText;
 import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.phys.Vec3;
 import net.minecraftforge.api.distmarker.Dist;
@@ -90,7 +91,7 @@ public final class AircraftHud {
       Intrinsics.checkNotNullParameter(player, "player");
       Intrinsics.checkNotNullParameter(gui, "gui");
       Intrinsics.checkNotNullParameter(guiGraphics, "guiGraphics");
-      if (player == vehicle.getFirstPassenger()
+      if (vehicle.getSeatIndex((Entity)player) == 0
          && MinecraftUtil.getMc().options.getCameraType().isFirstPerson()
          && vehicle.getVehicleType() != VehicleType.HELICOPTER
          && !AircraftArmamentClient.isPodActive(vehicle)
@@ -121,7 +122,7 @@ public final class AircraftHud {
       Intrinsics.checkNotNullParameter(vehicle, "vehicle");
       Intrinsics.checkNotNullParameter(player, "player");
       Intrinsics.checkNotNullParameter(graphics, "graphics");
-      if (player == vehicle.getFirstPassenger()
+      if (vehicle.getSeatIndex((Entity)player) == 0
          && vehicle.usesPilotIntentSteering()
          && !AircraftArmamentClient.isPodActive(vehicle)
          && !AircraftTvClient.active()) {
